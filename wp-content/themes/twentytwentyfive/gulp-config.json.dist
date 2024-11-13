@@ -1,9 +1,9 @@
 {
-    "proxy"      : "https://tarampa.local/",
+    "proxy"      : "https://sandbox.local/",
     "https"      : "true",
     "port"       : "3030",
-    "browser"    : "firefox",
-    "logPrefix"  : "Tarampa",
+    "browser"    : "chrome",
+    "logPrefix"  : "Sandbox",
     "open"       : "local",
     "logSnippet" : "true",
     "ghostMode"  : "true"
