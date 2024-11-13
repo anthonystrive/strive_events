@@ -1,0 +1,10 @@
+{
+    "proxy"      : "https://tarampa.local/",
+    "https"      : "true",
+    "port"       : "3030",
+    "browser"    : "firefox",
+    "logPrefix"  : "Tarampa",
+    "open"       : "local",
+    "logSnippet" : "true",
+    "ghostMode"  : "true"
+}

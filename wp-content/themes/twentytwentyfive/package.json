@@ -1,0 +1,47 @@
+{
+  "name": "sandbox",
+  "version": "1.0.0",
+  "description": "The streaming build system - building, compiling, minifying all assets",
+  "main": "gulpfile.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Sandbox",
+  "license": "ISC",
+  "dependencies": {
+    "@accessible360/accessible-slick": "^1.0.1",
+    "fs": "0.0.1-security",
+    "gulp-real-favicon": "^0.3.2"
+  },
+  "devDependencies": {
+    "babel-preset-env": "^1.6.1",
+    "browser-sync": "^2.27.5",
+    "del": "^2.2.2",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^3.1.1",
+    "gulp-babel": "^6.1.3",
+    "gulp-clean": "^0.4.0",
+    "gulp-clean-css": "^2.3.2",
+    "gulp-concat": "^2.6.1",
+    "gulp-filesize": "0.0.6",
+    "gulp-filter": "^4.0.0",
+    "gulp-jshint": "^2.1.0",
+    "gulp-less": "^3.5.0",
+    "gulp-notify": "^2.2.0",
+    "gulp-order": "^1.1.1",
+    "gulp-plumber": "^1.2.1",
+    "gulp-rename": "^1.2.2",
+    "gulp-replace": "^0.5.4",
+    "gulp-sourcemaps": "^1.12.1",
+    "gulp-uglify": "^2.1.2",
+    "gulp-usemin": "^0.3.27",
+    "gulp-util": "^3.0.8",
+    "imagemin": "^5.1.3",
+    "intersection-observer": "^0.5.0",
+    "jshint": "^2.9.2",
+    "jshint-stylish": "^2.2.0",
+    "lozad": "^1.3.0",
+    "main-bower-files": "^2.13.1",
+    "path": "^0.12.7"
+  }
+}
