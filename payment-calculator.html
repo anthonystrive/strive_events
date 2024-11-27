@@ -11,6 +11,15 @@
             margin: 0;
             background-color: #f4f4f9;
         }
+
+        h2 {
+            color: #6c4993;
+        }
+
+        h3 {
+            color: #bc8c98;
+        }
+
         .container {
             max-width: 400px;
             margin: 0 auto;
@@ -128,10 +137,12 @@
     <!-- Client Logo (replace with your actual logo image URL) -->
     <img src="http://sandbox.local/wp-content/uploads/2024/11/StriveLogo.png" alt="Client Logo" class="logo">
 
+    <h2>Repayment Calculator</h2>
+    <h3>Patient Details</h3>
     <!-- Client Name Input -->
     <div class="input-group">
-        <label for="clientName">Client Name:</label>
-        <input type="text" id="clientName" placeholder="Enter client's name" required>
+        <label for="clientName">Patient Name:</label>
+        <input type="text" id="clientName" placeholder="Enter patient's name" required>
     </div>
 
     <!-- Treatment Description Input -->
@@ -142,14 +153,14 @@
 
     <!-- Payment Plan Selector -->
     <div class="input-group">
-        <label for="paymentOption">Select Payment Option:</label>
+        <label for="paymentOption">Preferred Payment Option:</label>
         <select id="paymentOption" onchange="toggleFields()">
-            <option value="paymentPlan">Payment Plan</option>
+            <option value="paymentPlan">Interest Free Payment Plan</option>
             <option value="payInFull">Pay in Full</option>
         </select>
     </div>
 
-    <h2>Repayment Calculator</h2>
+    <h3>Repayment Options</h3>
 
     <div class="input-group">
         <label for="treatmentTotal">Treatment Total ($):</label>
@@ -175,7 +186,7 @@
 
     <!-- Display Results -->
     <div class="result" id="result" style="display:none;">
-        <p><strong>Quote prepared for:</strong> <span id="clientNameResult"></span></p>
+        <p><strong>Patient Name:</strong> <span id="clientNameResult"></span></p>
         <p><strong>Treatment Description:</strong> <span id="treatmentDescriptionResult"></span></p>
         <p id="totalAmountDue" class="bold"></p>
         <p id="finalAmountDue" class="bold"></p>
