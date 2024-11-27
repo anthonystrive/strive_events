@@ -20,6 +20,10 @@
             color: #bc8c98;
         }
 
+        span.optional {
+            color: #bc8c98;
+        }
+
         .container {
             max-width: 400px;
             margin: 0 auto;
@@ -168,12 +172,12 @@
     </div>
 
     <div class="input-group">
-        <label for="discount">Discount Amount ($) [Optional]:</label>
+        <label for="discount">Discount Amount ($) <span class="optional">[Optional]</span>:</label>
         <input type="number" id="discount" placeholder="Enter discount amount (optional)">
     </div>
 
     <div class="input-group">
-        <label for="deposit">Deposit ($) [Optional]:</label>
+        <label for="deposit">Deposit ($) <span class="optional">[Optional]</span>:</label>
         <input type="number" id="deposit" placeholder="Enter deposit amount (optional)">
     </div>
 
