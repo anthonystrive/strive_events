@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repayment Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        h2 {
+            color: #1F4196;
+        }
+
+        h3 {
+            color: #50C8F3;
+        }
+
+        span.optional {
+            color: #50C8F3;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            text-align: left;
+        }
+
+        .logo {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1F4196;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background-color: #1F4196;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e7f5e7;
+            border: 1px solid #d4edda;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .result p {
+            margin: 8px 0;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .copyright span {
+            font-weight: normal;
+        }
+
+        .copyright-logo {
+            width: 24px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Styling for the Save to PDF Button */
+        #saveToPdf {
+            background-color: #4CAF50;
+        }
+
+        #saveToPdf:hover {
+            background-color: #45a049; /* Darker red on hover */
+        }
+
+    </style>
+
+    <!-- Include jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <!-- Client Logo (replace with your actual logo image URL) -->
+    <img src="https://www.toowoombaorthodontists.com.au/wp-content/uploads/toowoomba-orthodontists-logo.png" alt="Client Logo" class="logo">
+
+    <h2>Repayment Calculator</h2>
+    <h3>Patient Details</h3>
+    <!-- Client Name Input -->
+    <div class="input-group">
+        <label for="clientName">Patient Name:</label>
+        <input type="text" id="clientName" placeholder="Enter patient's name" required>
+    </div>
+
+    <!-- Treatment Description Input -->
+    <div class="input-group">
+        <label for="treatmentDescription">Treatment Description:</label>
+        <input type="text" id="treatmentDescription" placeholder="Enter treatment description" required>
+    </div>
+
+    <!-- Payment Plan Selector -->
+    <div class="input-group">
+        <label for="paymentOption">Preferred Payment Option:</label>
+        <select id="paymentOption" onchange="toggleFields()">
+            <option value="paymentPlan">Interest Free Payment Plan</option>
+            <option value="payInFull">Pay in Full</option>
+        </select>
+    </div>
+
+    <h3>Repayment Options</h3>
+
+    <div class="input-group">
+        <label for="treatmentTotal">Treatment Total ($):</label>
+        <input type="number" id="treatmentTotal" placeholder="Enter total cost" required>
+    </div>
+
+    <div class="input-group">
+        <label for="discount">Discount Amount ($) <span class="optional">[Optional]</span>:</label>
+        <input type="number" id="discount" placeholder="Enter discount amount (optional)">
+    </div>
+
+    <div class="input-group">
+        <label for="deposit">Deposit ($) <span class="optional">[Optional]</span>:</label>
+        <input type="number" id="deposit" placeholder="Enter deposit amount (optional)">
+    </div>
+
+    <div class="input-group">
+        <label for="planLength">Length of Plan (Months):</label>
+        <input type="number" id="planLength" placeholder="Enter repayment duration in months" required>
+    </div>
+
+    <button id="calculateBtn" onclick="calculateRepayment()">Calculate Monthly Repayment</button>
+
+    <!-- Display Results -->
+    <div class="result" id="result" style="display:none;">
+        <p><strong>Patient Name:</strong> <span id="clientNameResult"></span></p>
+        <p><strong>Treatment Description:</strong> <span id="treatmentDescriptionResult"></span></p>
+        <p id="totalAmountDue" class="bold"></p>
+        <p id="finalAmountDue" class="bold"></p>
+        <p id="monthlyPayment" class="bold"></p>
+
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <p><em>Quote valid for 30 days from today's date: <span id="quoteValidityDate"></span></em></p>
+        </div>
+    </div>
+
+    <!-- Save to PDF Button -->
+    <button id="saveToPdf" onclick="saveToPDF()" style="display:none;">Save to PDF</button>
+
+    <!-- Copyright Notice with logo -->
+    <div class="copyright">
+        <img src="http://sandbox.local/wp-content/uploads/2024/11/StriveLogo.png" alt="Brand Logo" class="copyright-logo">
+        <span id="copyrightText"></span>
+    </div>
+</div>
+
+<script>
+    // Function to automatically inject the current year into the copyright notice
+    function updateCopyrightYear() {
+        const currentYear = new Date().getFullYear();
+        const copyrightText = document.getElementById('copyrightText');
+        copyrightText.innerHTML = `&copy; ${currentYear} Strive Practice Consulting.`;
+    }
+
+    // Function to toggle the fields based on the payment option selected
+    function toggleFields() {
+        const paymentOption = document.getElementById('paymentOption').value;
+        const depositField = document.getElementById('deposit');
+        const planLengthField = document.getElementById('planLength');
+        const calculateBtn = document.getElementById('calculateBtn');
+
+        if (paymentOption === "payInFull") {
+            depositField.disabled = true;
+            planLengthField.disabled = true;
+            calculateBtn.textContent = "Calculate";  // Change button text to "Calculate"
+        } else {
+            depositField.disabled = false;
+            planLengthField.disabled = false;
+            calculateBtn.textContent = "Calculate Monthly Repayment";  // Reset to default button text
+        }
+    }
+
+    function calculateRepayment() {
+        // Get values from input fields
+        const clientName = document.getElementById('clientName').value;
+        const treatmentDescription = document.getElementById('treatmentDescription').value;
+        const treatmentTotal = parseFloat(document.getElementById('treatmentTotal').value);
+        const discount = parseFloat(document.getElementById('discount').value) || 0;
+        const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+        const planLength = parseInt(document.getElementById('planLength').value);
+        const paymentOption = document.getElementById('paymentOption').value;
+
+        // Validate inputs
+        if (isNaN(treatmentTotal) || treatmentTotal <= 0 || !clientName || !treatmentDescription) {
+            alert('Please enter valid values for treatment total, plan length, and client name and description.');
+            return;
+        }
+
+        // If Pay in Full is selected, no need to calculate monthly repayment
+        if (paymentOption === 'payInFull') {
+            const finalAmountDue = treatmentTotal - discount - deposit;
+
+            // Display results for Pay in Full
+            const resultElement = document.getElementById('result');
+            resultElement.style.display = 'block';
+
+            document.getElementById('clientNameResult').textContent = clientName;
+            document.getElementById('treatmentDescriptionResult').textContent = treatmentDescription;
+            document.getElementById('totalAmountDue').textContent = `Total Amount Due: $${(treatmentTotal - discount).toFixed(2)}`;
+            document.getElementById('finalAmountDue').textContent = `Final Amount Due (after deposit): $${finalAmountDue.toFixed(2)}`;
+            document.getElementById('monthlyPayment').textContent = "Monthly Repayment Not Applicable (Pay in Full)";
+            document.getElementById('quoteValidityDate').textContent = new Date().toLocaleDateString();
+
+            // Show Save to PDF button
+            document.getElementById('saveToPdf').style.display = 'block';
+        } else {
+            // Payment Plan Calculation
+            const discountedPrice = treatmentTotal - discount;
+            const finalAmountDue = discountedPrice - deposit;
+            const monthlyRepayment = finalAmountDue / planLength;
+
+            const resultElement = document.getElementById('result');
+            resultElement.style.display = 'block';
+
+            document.getElementById('clientNameResult').textContent = clientName;
+            document.getElementById('treatmentDescriptionResult').textContent = treatmentDescription;
+            document.getElementById('totalAmountDue').textContent = `Total Amount Due (after discount): $${discountedPrice.toFixed(2)}`;
+            document.getElementById('finalAmountDue').textContent = `Final Amount Due (after deposit): $${finalAmountDue.toFixed(2)}`;
+            document.getElementById('monthlyPayment').textContent = `Monthly Repayment Amount: $${monthlyRepayment.toFixed(2)}`;
+            document.getElementById('quoteValidityDate').textContent = new Date().toLocaleDateString();
+
+            // Show Save to PDF button
+            document.getElementById('saveToPdf').style.display = 'block';
+        }
+    }
+
+    function saveToPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Get the result text
+    const clientName = document.getElementById('clientNameResult').textContent;
+    const treatmentDescription = document.getElementById('treatmentDescriptionResult').textContent;
+    const totalAmountDue = document.getElementById('totalAmountDue').textContent;
+    const finalAmountDue = document.getElementById('finalAmountDue').textContent;
+    const monthlyPayment = document.getElementById('monthlyPayment').textContent;
+    const quoteValidityDate = document.getElementById('quoteValidityDate').textContent;
+
+    // Image URL (placeholder for testing)
+    const logoUrl = 'https://www.toowoombaorthodontists.com.au/wp-content/uploads/toowoomba-orthodontists-logo.png'; // Use actual logo URL
+
+    // Create an image element and load the image
+    const img = new Image();
+    
+    img.onload = function() {
+        try {
+            // Calculate the aspect ratio of the logo
+            const imgWidth = img.width;
+            const imgHeight = img.height;
+            const aspectRatio = imgWidth / imgHeight;
+
+            // Set desired width for the logo in the PDF (e.g., 180 units)
+            const logoWidth = 30;
+            const logoHeight = logoWidth / aspectRatio;  // Maintain the aspect ratio
+
+            // Add image to the PDF with calculated dimensions
+            doc.addImage(img, 'PNG', 10, 10, logoWidth, logoHeight);  // Add image with maintained aspect ratio
+
+            // Add text to the PDF
+            doc.text(`Quote prepared for: ${clientName}`, 10, 110);
+            doc.text(`Treatment Description: ${treatmentDescription}`, 10, 120);
+            doc.text(totalAmountDue, 10, 130);
+            doc.text(finalAmountDue, 10, 140);
+            doc.text(monthlyPayment, 10, 150);
+            doc.text(`Quote valid for 30 days from today's date: ${quoteValidityDate}`, 10, 160);
+
+            // Save the PDF
+            doc.save(`${clientName}_Repayment_Quote.pdf`);
+        } catch (error) {
+            console.error("Error generating PDF:", error);
+            alert("There was an error generating the PDF. Please check the console for details.");
+        }
+    };
+
+    // Handle image loading errors
+    img.onerror = function() {
+        console.error("Image failed to load:", logoUrl);
+        alert("The logo image failed to load. Please check the URL.");
+    };
+
+    // Set image source
+    img.src = logoUrl;  // Set the logo URL to load the image
+}
+
+
+
+
+    // Update copyright year when page loads
+    window.onload = function() {
+        updateCopyrightYear();
+        toggleFields();  // Set the default state of fields based on Payment Plan being selected
+    }
+
+</script>
+
+</body>
+</html>
