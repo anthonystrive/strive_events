@@ -51,7 +51,7 @@
             border: 1px solid #ccc;
             border-radius: 5px;
             margin-top: 5px;
-            box-sizing: border-box; /* Ensures padding is included in width calculation */
+            box-sizing: border-box;
         }
 
         .columns {
@@ -66,8 +66,19 @@
             background-color: #f9f9f9;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
+        }
+
+        .payInFullColumn {
+            background-color: #e0f7fa;
+        }
+
+        .interestFreeColumn {
+            background-color: #eee8f5;
+        }
+
+        .noDepositColumn {
+            background-color: #fff3e0;
         }
 
         .column.selected {
@@ -78,7 +89,6 @@
 
         .column h3 {
             text-align: center;
-            color: #6c4993;
         }
 
         .column label {
@@ -129,48 +139,57 @@
             font-weight: normal;
             color: #333;
         }
+
+        .total {
+            color: green;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #interestFreeMonthly, #noDepositMonthly {
+            display: none;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header">
-        <!-- Logo placeholder -->
-        <img src="" alt="Logo">
+        <img src="http://sandbox.local/wp-content/uploads/2024/11/StriveLogo.png" alt="Logo">
         <h1>Treatment Payment Option Calculator</h1>
     </div>
 
     <div class="form-group">
         <label for="treatmentAmount">Treatment Amount ($)</label>
-        <input type="number" id="treatmentAmount" placeholder="Enter treatment amount" oninput="calculate()">
+        <input type="number" id="treatmentAmount" placeholder="Enter treatment amount" oninput="calculate()" required>
     </div>
 
     <div class="form-group">
         <label for="treatmentDescription">Treatment Description</label>
-        <input type="text" id="treatmentDescription" placeholder="Enter treatment description">
+        <input type="text" id="treatmentDescription" placeholder="Enter treatment description" required>
     </div>
 
     <div class="form-group">
         <label for="patientName">Patient Name</label>
-        <input type="text" id="patientName" placeholder="Enter patient name">
+        <input type="text" id="patientName" placeholder="Enter patient name" required>
     </div>
 
     <div class="columns">
         <!-- Pay in Full Section -->
-        <div class="column" id="payInFullColumn">
+        <div class="column payInFullColumn" id="payInFullColumn">
             <h3>Pay in Full</h3>
             <div class="form-group">
                 <label for="discountPayInFull">Discount Amount ($)</label>
                 <input type="number" id="discountPayInFull" placeholder="Enter discount amount" oninput="calculate()">
             </div>
             <div class="output">
-                <span id="payInFullOutput">$0.00</span>
+                Total: <span id="payInFullOutput">$0.00</span>
             </div>
             <button class="pick-btn" onclick="selectPlan('payInFull')">Pick This Option</button>
         </div>
 
         <!-- Interest Free Payment Plan Section -->
-        <div class="column" id="interestFreeColumn">
+        <div class="column interestFreeColumn" id="interestFreeColumn">
             <h3>Interest Free Payment Plan</h3>
             <div class="form-group">
                 <label for="discountInterestPlan">Discount Amount ($)</label>
@@ -184,14 +203,17 @@
                 <label for="lengthOfPlan">Length of Plan (Months)</label>
                 <input type="number" id="lengthOfPlan" placeholder="Enter length of plan" oninput="calculate()">
             </div>
-            <div class="output">
-                <span id="interestFreeOutput">$0.00 / month</span>
+            <div class="output total">
+                Total: <span id="interestFreeTotal">$0.00</span>
+            </div>
+            <div class="output" id="interestFreeMonthly">
+                <span>$0.00 / month</span>
             </div>
             <button class="pick-btn" onclick="selectPlan('interestFree')">Pick This Option</button>
         </div>
 
         <!-- No Deposit Payment Plan Section -->
-        <div class="column" id="noDepositColumn">
+        <div class="column noDepositColumn" id="noDepositColumn">
             <h3>No Deposit Payment Plan</h3>
             <div class="form-group">
                 <label for="discountNoDeposit">Discount Amount ($)</label>
@@ -201,8 +223,11 @@
                 <label for="lengthOfPlanNoDeposit">Length of Plan (Months)</label>
                 <input type="number" id="lengthOfPlanNoDeposit" placeholder="Enter length of plan" oninput="calculate()">
             </div>
-            <div class="output">
-                <span id="noDepositOutput">$0.00 / month</span>
+            <div class="output total">
+                Total: <span id="noDepositTotal">$0.00</span>
+            </div>
+            <div class="output" id="noDepositMonthly">
+                <span>$0.00 / month</span>
             </div>
             <button class="pick-btn" onclick="selectPlan('noDeposit')">Pick This Option</button>
         </div>
@@ -213,95 +238,132 @@
 
 <!-- Footer -->
 <div class="footer">
-    <!-- Logo placeholder -->
-    <img src="" alt="Logo">
+    <img src="http://sandbox.local/wp-content/uploads/2024/11/StriveLogo.png" alt="Logo">
     <p>&copy; 2024 Strive Practice Consulting</p>
 </div>
 
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@0.4.2/dist/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
-    let selectedPlan = null;
+    let selectedPlan = '';
 
     function calculate() {
-        const treatmentAmount = parseFloat(document.getElementById('treatmentAmount').value) || 0;
-        const discountPayInFull = parseFloat(document.getElementById('discountPayInFull').value) || 0;
-        const discountInterestPlan = parseFloat(document.getElementById('discountInterestPlan').value) || 0;
-        const deposit = parseFloat(document.getElementById('deposit').value) || 0;
-        const lengthOfPlan = parseInt(document.getElementById('lengthOfPlan').value) || 0;
-        const discountNoDeposit = parseFloat(document.getElementById('discountNoDeposit').value) || 0;
-        const lengthOfPlanNoDeposit = parseInt(document.getElementById('lengthOfPlanNoDeposit').value) || 0;
+        const treatmentAmount = parseFloat(document.getElementById("treatmentAmount").value) || 0;
 
-        // Pay in full calculation
-        const payInFull = treatmentAmount - discountPayInFull;
-        document.getElementById('payInFullOutput').textContent = `$${payInFull.toFixed(2)}`;
+        // Pay in Full Calculation
+        const discountPayInFull = parseFloat(document.getElementById("discountPayInFull").value) || 0;
+        document.getElementById("payInFullOutput").textContent = `$${(treatmentAmount - discountPayInFull).toFixed(2)}`;
 
-        // Interest free plan calculation
-        const amountAfterDiscount = treatmentAmount - discountInterestPlan - deposit;
-        const interestFreeMonthly = lengthOfPlan ? amountAfterDiscount / lengthOfPlan : 0;
-        document.getElementById('interestFreeOutput').textContent = `$${interestFreeMonthly.toFixed(2)} / month`;
+        // Interest-Free Payment Plan Calculation
+        const discountInterestPlan = parseFloat(document.getElementById("discountInterestPlan").value) || 0;
+        const deposit = parseFloat(document.getElementById("deposit").value) || 0;
+        const lengthOfPlan = parseInt(document.getElementById("lengthOfPlan").value) || 0;
 
-        // No deposit plan calculation
-        const amountAfterNoDepositDiscount = treatmentAmount - discountNoDeposit;
-        const noDepositMonthly = lengthOfPlanNoDeposit ? amountAfterNoDepositDiscount / lengthOfPlanNoDeposit : 0;
-        document.getElementById('noDepositOutput').textContent = `$${noDepositMonthly.toFixed(2)} / month`;
+        const interestFreeTotal = (treatmentAmount - discountInterestPlan) - deposit;
+        document.getElementById("interestFreeTotal").textContent = `$${interestFreeTotal.toFixed(2)}`;
+
+        const monthlyPayment = lengthOfPlan > 0 ? interestFreeTotal / lengthOfPlan : 0;
+        document.getElementById("interestFreeMonthly").style.display = lengthOfPlan > 0 ? 'block' : 'none';
+        document.getElementById("interestFreeMonthly").textContent = `Repayment: $${monthlyPayment.toFixed(2)} / month`;
+
+        // No Deposit Payment Plan Calculation
+        const discountNoDeposit = parseFloat(document.getElementById("discountNoDeposit").value) || 0;
+        const lengthOfPlanNoDeposit = parseInt(document.getElementById("lengthOfPlanNoDeposit").value) || 0;
+
+        const noDepositTotal = treatmentAmount - discountNoDeposit;
+        document.getElementById("noDepositTotal").textContent = `$${noDepositTotal.toFixed(2)}`;
+
+        const noDepositMonthlyPayment = lengthOfPlanNoDeposit > 0 ? noDepositTotal / lengthOfPlanNoDeposit : 0;
+        document.getElementById("noDepositMonthly").style.display = lengthOfPlanNoDeposit > 0 ? 'block' : 'none';
+        document.getElementById("noDepositMonthly").textContent = `Repayment: $${noDepositMonthlyPayment.toFixed(2)} / month`;
     }
 
     function selectPlan(plan) {
-        // Reset the styles
-        document.getElementById('payInFullColumn').classList.remove('selected');
-        document.getElementById('interestFreeColumn').classList.remove('selected');
-        document.getElementById('noDepositColumn').classList.remove('selected');
-
-        // Highlight the selected plan
-        if (plan === 'payInFull') {
-            document.getElementById('payInFullColumn').classList.add('selected');
-        } else if (plan === 'interestFree') {
-            document.getElementById('interestFreeColumn').classList.add('selected');
-        } else if (plan === 'noDeposit') {
-            document.getElementById('noDepositColumn').classList.add('selected');
-        }
-
         selectedPlan = plan;
+
+        document.getElementById("payInFullColumn").classList.remove("selected");
+        document.getElementById("interestFreeColumn").classList.remove("selected");
+        document.getElementById("noDepositColumn").classList.remove("selected");
+
+        document.getElementById(plan + "Column").classList.add("selected");
     }
 
-    document.getElementById('saveToPdf').addEventListener('click', () => {
-        if (!selectedPlan) {
-            alert('Please select a payment plan first!');
+    document.getElementById("saveToPdf").addEventListener("click", function () {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const logoUrl = 'http://sandbox.local/wp-content/uploads/2024/11/StriveLogo.png';
+
+    // Load the logo image to get its natural dimensions
+    const logoImage = new Image();
+    logoImage.src = logoUrl;
+
+    logoImage.onload = function () {
+        const logoWidth = 50; // Desired logo width in PDF (change as needed)
+        const aspectRatio = logoImage.naturalHeight / logoImage.naturalWidth;
+        const logoHeight = logoWidth * aspectRatio;
+
+        // Add the logo with the correct aspect ratio
+        doc.addImage(logoUrl, 'PNG', 10, 10, logoWidth, logoHeight, undefined, 'FAST');
+
+        // Add other details to the PDF
+        doc.setFontSize(16);
+        doc.text('Treatment Payment Option Summary', 10, logoHeight + 20);
+
+        const treatmentAmount = parseFloat(document.getElementById("treatmentAmount").value) || 0;
+        const treatmentDescription = document.getElementById("treatmentDescription").value;
+        const patientName = document.getElementById("patientName").value;
+
+        if (!patientName || !treatmentDescription) {
+            alert("Please fill in all required fields.");
             return;
         }
 
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
+        doc.setFontSize(12);
+        doc.text(`Patient Name: ${patientName}`, 10, logoHeight + 30);
+        doc.text(`Treatment Description: ${treatmentDescription}`, 10, logoHeight + 40);
+        doc.text(`Treatment Amount: $${treatmentAmount.toFixed(2)}`, 10, logoHeight + 50);
 
-        const logo = ''; // Replace with your actual logo path
-        doc.addImage(logo, 'PNG', 10, 10, 50, 50);  // Adjust logo position
+        const discountAmount = parseFloat(document.getElementById("discountInterestPlan").value) || 0;
+        const depositAmount = parseFloat(document.getElementById("deposit").value) || 0;
 
-        const yStart = 70;  // Start the content after the logo, with some space
-        doc.text('Payment Plan Summary', 70, yStart);
-        doc.text(`Patient: ${document.getElementById('patientName').value}`, 20, yStart + 10);
-        doc.text(`Treatment: ${document.getElementById('treatmentDescription').value}`, 20, yStart + 20);
-        doc.text(`Treatment Amount: $${document.getElementById('treatmentAmount').value}`, 20, yStart + 30);
+        doc.text(`Discount Amount: $${discountAmount ? discountAmount.toFixed(2) : 'N/A'}`, 10, logoHeight + 60);
+        doc.text(`Deposit: $${depositAmount ? depositAmount.toFixed(2) : 'N/A'}`, 10, logoHeight + 70);
 
-        // Add selected plan details to the PDF
         if (selectedPlan === 'payInFull') {
-            doc.text('Pay in Full', 20, yStart + 40);
-            doc.text(`Amount Due: $${document.getElementById('payInFullOutput').textContent.replace('$', '')}`, 20, yStart + 50);
+            const discountPayInFull = parseFloat(document.getElementById("discountPayInFull").value) || 0;
+            doc.text(`Pay in Full (Discount): $${(treatmentAmount - discountPayInFull).toFixed(2)}`, 10, logoHeight + 80);
         } else if (selectedPlan === 'interestFree') {
-            doc.text('Interest Free Payment Plan', 20, yStart + 40);
-            doc.text(`Amount Due: $${document.getElementById('interestFreeOutput').textContent.replace('$', '')}`, 20, yStart + 50);
+            const lengthOfPlan = parseInt(document.getElementById("lengthOfPlan").value) || 1;
+            const interestFreeTotal = (treatmentAmount - discountAmount) - depositAmount;
+            const monthlyPayment = interestFreeTotal / lengthOfPlan;
+
+            doc.text(`Interest-Free Plan Total: $${interestFreeTotal.toFixed(2)}`, 10, logoHeight + 80);
+            doc.text(`Monthly Payment: $${monthlyPayment.toFixed(2)}`, 10, logoHeight + 90);
         } else if (selectedPlan === 'noDeposit') {
-            doc.text('No Deposit Payment Plan', 20, yStart + 40);
-            doc.text(`Amount Due: $${document.getElementById('noDepositOutput').textContent.replace('$', '')}`, 20, yStart + 50);
+            const discountNoDeposit = parseFloat(document.getElementById("discountNoDeposit").value) || 0;
+            const lengthOfPlanNoDeposit = parseInt(document.getElementById("lengthOfPlanNoDeposit").value) || 1;
+
+            const noDepositTotal = treatmentAmount - discountNoDeposit;
+            const noDepositMonthlyPayment = noDepositTotal / lengthOfPlanNoDeposit;
+
+            doc.text(`No Deposit Plan Total: $${noDepositTotal.toFixed(2)}`, 10, logoHeight + 80);
+            doc.text(`Monthly Payment: $${noDepositMonthlyPayment.toFixed(2)}`, 10, logoHeight + 90);
         }
 
-        // Add signature fields
-        doc.text('Practice Manager Signature:', 20, yStart + 70);
-        doc.text('Date:', 160, yStart + 70);
-        doc.text('Patient Signature:', 20, yStart + 90);
-        doc.text('Date:', 160, yStart + 90);
+        doc.text(`Date: ${new Date().toLocaleDateString()}`, 10, logoHeight + 100);
 
-        doc.save('payment_plan_summary.pdf');
-    });
+        doc.text('Patient Signature: ________________________    Date: __________', 10, logoHeight + 110);
+        doc.text('Practice Manager Signature: ________________________    Date: __________', 10, logoHeight + 120);
+
+        doc.text(`Quote valid for 30 days from today's date: ${new Date().toLocaleDateString()}`, 10, logoHeight + 130);
+
+        doc.save('Payment_Plan_Summary.pdf');
+    };
+});
+
 </script>
 
 </body>
