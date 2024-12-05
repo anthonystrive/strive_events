@@ -1,0 +1,2 @@
+<?php
+return ['x-generator'=>'GlotPress/4.0.1','translation-revision-date'=>'2023-09-05 16:17:47+0000','plural-forms'=>'nplurals=2; plural=n != 1;','project-id-version'=>'Plugins - Admin and Site Enhancements (ASE) - Stable (latest release)','language'=>'en_AU','messages'=>['Easily enable enhancements and features that usually require multiple plugins.'=>'Easily enable enhancements and features that usually require multiple plugins.']];
