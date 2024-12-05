@@ -1,6 +1,0 @@
-{
-    "proxy" :  "http://sandbox.local",
-    "port": "80",
-    "logPrefix" : "sandbox",
-    "browser": "chrome"
-}
