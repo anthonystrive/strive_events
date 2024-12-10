@@ -60,9 +60,9 @@ function my_login_logo() { ?>
 
 add_action( 'login_enqueue_scripts', 'my_login_logo' );
 
-/*-----------------------------------------------------------
+/*----------------------------------------------------------
 Install Google Tag Manager Header Script
------------------------------------------------------------*/
+
 if ( !function_exists( 'strive_gtm_head_code' ) ) {
 function strive_gtm_head_code(){
 ?>
@@ -71,22 +71,23 @@ function strive_gtm_head_code(){
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N2N7J5JL');</script>
+})(window,document,'script','dataLayer','XXX-XXXXXXXX');</script>
 <!-- End Google Tag Manager -->
 <?php 
 }
 add_action('wp_head', 'strive_gtm_head_code');
 }
-	
-/*-----------------------------------------------------------
-Install Google Tag Manager Body Script
 -----------------------------------------------------------*/
+
+/*----------------------------------------------------------
+Install Google Tag Manager Body Script
+
 if ( !function_exists( 'strive_gtm_body_code' ) ) {
 
 function strive_gtm_body_code() { 
 ?>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2N7J5JL"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=XXX-XXXXXXXX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <?php 
@@ -94,3 +95,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 add_action( 'wp_body_open', 'strive_gtm_body_code' );
 }
+-----------------------------------------------------------*/
