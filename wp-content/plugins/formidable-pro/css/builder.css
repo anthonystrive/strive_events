@@ -190,8 +190,13 @@
 	color: var(--primary-500);
 }
 
-.frm_add_watch_lookup_row .frm_add_tag:before {
+.frm_add_watch_lookup_row .frm_add_tag:before,
+.frm_logic_row .frm_remove_tag:before {
 	content: "";
+}
+
+.frm_logic_row .frm_remove_tag .frmsvg {
+	vertical-align: text-bottom;
 }
 
 .with_frm_style.frm_form_builder input[type=range]::-webkit-slider-runnable-track {

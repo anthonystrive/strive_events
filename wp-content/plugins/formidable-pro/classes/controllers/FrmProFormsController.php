@@ -378,6 +378,10 @@ class FrmProFormsController {
 			$i                         = 1;
 			require FrmProAppHelper::plugin_path() . '/classes/views/frmpro-forms/form_page_options.php';
 		}
+
+		// Print the hidden inputs for backward compatibility.
+		self::add_form_button_options( $values );
+		self::add_form_style_tab_options( $values );
 	}
 
 	/**
@@ -422,11 +426,12 @@ class FrmProFormsController {
 	 * @return void
 	 */
 	public static function add_form_button_options( $values ) {
-		global $frm_vars;
-		$page_field        = FrmProFormsHelper::has_field( 'break', $values['id'], true );
-		$post_types        = FrmProAppHelper::get_custom_post_types();
-		$submit_conditions = $values['submit_conditions'];
-		require FrmProAppHelper::plugin_path() . '/classes/views/frmpro-forms/add_form_button_options.php';
+		FrmProFormsHelper::array_to_hidden_inputs(
+			array(
+				'submit_conditions' => $values['submit_conditions'],
+			),
+			'options'
+		);
 	}
 
 	/**
@@ -436,7 +441,12 @@ class FrmProFormsController {
 	 * @return void
 	 */
 	public static function add_form_style_tab_options( $values ) {
-		include FrmProAppHelper::plugin_path() . '/classes/views/frmpro-forms/add_form_style_options.php';
+		FrmProFormsHelper::array_to_hidden_inputs(
+			array(
+				'transition' => $values['transition'],
+			),
+			'options'
+		);
 	}
 
 	/**
@@ -541,14 +551,14 @@ class FrmProFormsController {
 			$user_ID = get_current_user_id();
 			if ( $user_ID ) {
 				$frm_vars['editing_entry'] = FrmDb::get_var(
-                    $wpdb->prefix . 'frm_items',
-                    array(
+					$wpdb->prefix . 'frm_items',
+					array(
 						'form_id' => $atts['id'],
 						'user_id' => $user_ID,
-                    ),
-                    'id',
-                    array( 'order_by' => 'created_at DESC' ) 
-                );
+					),
+					'id',
+					array( 'order_by' => 'created_at DESC' )
+				);
 			}
 		} elseif ( $atts['entry_id'] ) {
 			$frm_vars['editing_entry'] = $atts['entry_id'];
@@ -732,7 +742,7 @@ class FrmProFormsController {
 				case 'deletelink':
 					$replace_with = FrmProEntriesController::entry_delete_link( $atts );
 					break;
-                case 'back_label':
+				case 'back_label':
 					global $frm_vars;
 					if ( isset( $frm_vars['frm_prev_label'] ) ) {
 						$replace_with = $frm_vars['frm_prev_label'];

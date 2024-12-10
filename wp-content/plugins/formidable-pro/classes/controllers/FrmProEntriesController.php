@@ -1017,8 +1017,8 @@ class FrmProEntriesController {
 	 *     'submit_text', and 'show_form'
 	 */
 	private static function update_global_vars_for_entry_editing( &$args ) {
-		if ( isset( $args['form']->options['show_form'] ) && $args['form']->options['show_form'] ) {
-			//Do nothing because JavaScript is already loaded
+		if ( ! empty( $args['form']->options['show_form'] ) ) {
+			// Do nothing because JavaScript is already loaded
 			// Make sure Formidable CSS is loaded
 			global $frm_vars;
 			if ( $args['values']['custom_style'] ) {

@@ -99,6 +99,11 @@ class FrmProFormActionsController {
 	 * @return bool
 	 */
 	public static function action_conditions_met( $action, $entry ) {
+		if ( empty( $entry->parent_entry ) && self::has_repeater_actions_support( $action->post_excerpt ) && self::get_child_form_from_action( $action ) ) {
+			// Skip this check if the action is a repeater action. We will check later before running trigger hook.
+			return false;
+		}
+
 		$notification = $action->post_content;
 		$stop         = false;
 		$met          = array();
@@ -432,7 +437,7 @@ class FrmProFormActionsController {
 					'fi.form_id'  => $form_id,
 					'fi.type not' => FrmField::no_save_fields(),
                 ),
-                'field_order' 
+                'field_order'
             );
         }
         $echo = false;
@@ -531,7 +536,7 @@ class FrmProFormActionsController {
 					'fi.form_id' => $form_id,
 					'fi.type'    => array( 'checkbox', 'radio', 'select', 'tag', 'data' ),
                 ),
-                'field_order' 
+                'field_order'
             );
             $values['id']     = $form_id;
         }
@@ -875,11 +880,11 @@ class FrmProFormActionsController {
 	 *
 	 * @since 6.10.1
 	 *
-	 * @param bool   $skip        Skip default trigger.
-	 * @param object $form_action Form action object.
-	 * @param object $entry       Entry object.
-	 * @param object $form        Form object.
-	 * @param string $event       Event ('create' or 'update').
+	 * @param bool    $skip        Skip default trigger.
+	 * @param WP_Post $form_action Form action object.
+	 * @param object  $entry       Entry object.
+	 * @param object  $form        Form object.
+	 * @param string  $event       Event ('create' or 'update').
 	 * @return bool
 	 */
 	public static function custom_trigger( $skip, $form_action, $entry, $form, $event ) {
@@ -901,6 +906,11 @@ class FrmProFormActionsController {
 
 			$sub_entry->metas       += $entry->metas;
 			$sub_entry->parent_entry = $entry;
+
+			$stop = self::action_conditions_met( $form_action, $sub_entry );
+			if ( $stop ) {
+				continue;
+			}
 
 			do_action( 'frm_trigger_' . $form_action->post_excerpt . '_action', $form_action, $sub_entry, $form, $event );
 			do_action( 'frm_trigger_' . $form_action->post_excerpt . '_' . $event . '_action', $form_action, $sub_entry, $form );

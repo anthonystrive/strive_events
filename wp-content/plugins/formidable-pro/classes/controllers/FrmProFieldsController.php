@@ -618,7 +618,7 @@ class FrmProFieldsController {
 			'frmshow' => '#calc-for-',
 		);
 
-		if ( ! isset( $atts['display']['calc'] ) || ! $atts['display']['calc'] ) {
+		if ( empty( $atts['display']['calc'] ) ) {
 			unset( $types['calc'] );
 		}
 
@@ -629,7 +629,7 @@ class FrmProFieldsController {
 			'frmhide' => '.frm-inline-modal,.default-value-section-',
 		);
 
-		if ( ! isset( $atts['display']['autopopulate'] ) || ! $atts['display']['autopopulate'] ) {
+		if ( empty( $atts['display']['autopopulate'] ) ) {
 			unset( $types['get_values_field'] );
 		}
 

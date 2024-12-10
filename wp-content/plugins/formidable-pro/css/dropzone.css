@@ -178,6 +178,7 @@
 
 .frm_dropzone .dz-preview .dz-column {
 	flex-grow: 1;
+	max-width: 100%;
 }
 
 .frm_dropzone .dz-preview .dz-image {

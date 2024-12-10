@@ -21,7 +21,7 @@ class FrmProHooksController {
 		}
 
 		add_action( 'admin_init', 'FrmProAppController::admin_init' );
-		add_action( 'plugins_loaded', 'FrmProAppController::load_lang' );
+		add_action( 'init', 'FrmProAppController::load_lang', 0 );
 
 		global $frm_vars;
 		if ( ! $frm_vars['pro_is_authorized'] ) {
@@ -263,6 +263,10 @@ class FrmProHooksController {
 
 		// License expired email.
 		add_action( 'frm_daily_event', 'FrmProEmailLicenseExpiredController::maybe_send' );
+
+		// Usage
+		add_filter( 'frm_usage_settings', 'FrmProUsageController::settings' );
+		add_filter( 'frm_usage_form', 'FrmProUsageController::form', 10, 2 );
 	}
 
 	public static function load_admin_hooks() {
@@ -365,8 +369,6 @@ class FrmProHooksController {
 			add_action( 'frm_add_form_settings_section', 'FrmProFormsController::form_settings_sections' );
 			add_action( 'frm_add_form_perm_options', 'FrmProFormsController::add_form_page_options', 100 );
 			add_action( 'frm_add_form_ajax_options', 'FrmProFormsController::add_form_ajax_options' );
-			add_action( 'frm_add_form_button_options', 'FrmProFormsController::add_form_button_options' );
-			add_action( 'frm_add_form_style_tab_options', 'FrmProFormsController::add_form_style_tab_options' );
 			add_action( 'admin_enqueue_scripts', 'FrmProAppController::load_admin_js_assets' );
 		}
 
@@ -442,10 +444,6 @@ class FrmProHooksController {
 		// Time Controller
 		add_action( 'wp_ajax_frm_fields_ajax_time_options', 'FrmProTimeFieldsController::ajax_time_options' );
 		add_action( 'wp_ajax_nopriv_frm_fields_ajax_time_options', 'FrmProTimeFieldsController::ajax_time_options' );
-
-		// Usage
-		add_filter( 'frm_usage_settings', 'FrmProUsageController::settings' );
-		add_filter( 'frm_usage_form', 'FrmProUsageController::form', 10, 2 );
 
 		// Summary field
 		add_action( 'frm_before_create_field', 'FrmProFieldSummary::maybeAddBreakFieldBeforeSummary', 10, 2 );

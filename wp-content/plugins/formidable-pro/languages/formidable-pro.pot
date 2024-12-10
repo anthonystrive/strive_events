@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Formidable Forms Pro plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formidable Forms Pro 6.16.2\n"
+"Project-Id-Version: Formidable Forms Pro 6.16.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formidable-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-11-20T18:24:03+00:00\n"
+"POT-Creation-Date: 2024-12-10T14:44:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: formidable-pro\n"
@@ -67,7 +67,7 @@ msgstr ""
 
 #: classes/controllers/FrmProAddressesController.php:179
 #: classes/controllers/FrmProAddressesController.php:208
-#: classes/helpers/FrmProFieldsHelper.php:4531
+#: classes/helpers/FrmProFieldsHelper.php:4539
 #: classes/models/fields/FrmProFieldAddress.php:108
 #: classes/models/fields/FrmProFieldAddress.php:119
 msgid "Country"
@@ -320,8 +320,8 @@ msgid "Delete"
 msgstr ""
 
 #: classes/controllers/FrmProEntriesController.php:2474
-#: classes/controllers/FrmProFormsController.php:1077
-#: classes/controllers/FrmProFormsController.php:1135
+#: classes/controllers/FrmProFormsController.php:1087
+#: classes/controllers/FrmProFormsController.php:1145
 #: classes/helpers/FrmProEntriesListHelper.php:97
 msgid "Search"
 msgstr ""
@@ -482,32 +482,32 @@ msgstr ""
 msgid "this action if"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:669
-#: classes/controllers/FrmProFormActionsController.php:697
+#: classes/controllers/FrmProFormActionsController.php:674
+#: classes/controllers/FrmProFormActionsController.php:702
 msgid "Post type is empty"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:719
+#: classes/controllers/FrmProFormActionsController.php:724
 msgid "Forms to PDF"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:734
+#: classes/controllers/FrmProFormActionsController.php:739
 msgid "Attach PDF of entry to email"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:760
+#: classes/controllers/FrmProFormActionsController.php:765
 msgid "ACF integration"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:775
+#: classes/controllers/FrmProFormActionsController.php:780
 msgid "Map form fields to Advanced Custom Fields"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:858
+#: classes/controllers/FrmProFormActionsController.php:863
 msgid "Run this action for"
 msgstr ""
 
-#: classes/controllers/FrmProFormActionsController.php:860
+#: classes/controllers/FrmProFormActionsController.php:865
 msgid "Main entry"
 msgstr ""
 
@@ -520,553 +520,553 @@ msgstr ""
 msgid "Logged-out Users"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:415
+#: classes/controllers/FrmProFormsController.php:419
 msgid "Button Label"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:471
+#: classes/controllers/FrmProFormsController.php:481
 msgid "Current Date"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:472
+#: classes/controllers/FrmProFormsController.php:482
 msgid "Current Time"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:473
-#: classes/helpers/FrmProFieldsHelper.php:4534
+#: classes/controllers/FrmProFormsController.php:483
+#: classes/helpers/FrmProFieldsHelper.php:4542
 msgid "Email"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:474
+#: classes/controllers/FrmProFormsController.php:484
 msgid "Login"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:475
+#: classes/controllers/FrmProFormsController.php:485
 msgid "Display Name"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:476
+#: classes/controllers/FrmProFormsController.php:486
 msgid "First Name"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:477
+#: classes/controllers/FrmProFormsController.php:487
 msgid "Last Name"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:478
+#: classes/controllers/FrmProFormsController.php:488
 #: classes/models/FrmProForm.php:662
 msgid "User ID"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:479
+#: classes/controllers/FrmProFormsController.php:489
 msgid "User Meta"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:480
+#: classes/controllers/FrmProFormsController.php:490
 msgid "User Role"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:481
-#: classes/helpers/FrmProFieldsHelper.php:3553
+#: classes/controllers/FrmProFormsController.php:491
+#: classes/helpers/FrmProFieldsHelper.php:3561
 #: classes/views/xml/map_csv_fields.php:116
 msgid "Post ID"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:482
+#: classes/controllers/FrmProFormsController.php:492
 #: classes/views/frmpro-form-actions/post_options.php:34
 msgid "Post Title"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:483
+#: classes/controllers/FrmProFormsController.php:493
 msgid "Author Email"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:484
+#: classes/controllers/FrmProFormsController.php:494
 msgid "Post Meta"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:485
+#: classes/controllers/FrmProFormsController.php:495
 #: classes/views/frmpro-forms/add_form_options.php:37
 #: classes/views/xml/map_csv_fields.php:130
 msgid "IP Address"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:486
+#: classes/controllers/FrmProFormsController.php:496
 msgid "Increment"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:488
+#: classes/controllers/FrmProFormsController.php:498
 msgid "GET/POST"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:489
+#: classes/controllers/FrmProFormsController.php:499
 msgid "A variable from the URL or value posted from previous page."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:489
+#: classes/controllers/FrmProFormsController.php:499
 msgid "Replace 'whatever' with the parameter name. In url.com?product=form, the variable is 'product'. You would use [get param=product] in your field."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:493
+#: classes/controllers/FrmProFormsController.php:503
 msgid "A variable from the PHP SERVER array."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:493
+#: classes/controllers/FrmProFormsController.php:503
 msgid "Replace 'whatever' with the parameter name. To get the url of the current page, use [server param=\"REQUEST_URI\"] in your field."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:742
+#: classes/controllers/FrmProFormsController.php:752
 #: classes/models/fields/FrmProFieldBreak.php:49
 msgid "Previous"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:762
+#: classes/controllers/FrmProFormsController.php:772
 #: classes/helpers/FrmProFormsHelper.php:740
 #: classes/views/frmpro-forms/save-draft-options.php:49
 msgid "Save Draft"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:785
+#: classes/controllers/FrmProFormsController.php:795
 #: classes/models/fields/FrmProFieldSubmit.php:29
-#: classes/views/frmpro-forms/add_form_button_options.php:86
+#: classes/views/frmpro-forms/add_form_button_options.php:92
 msgid "Start Over"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:830
+#: classes/controllers/FrmProFormsController.php:840
 msgid "Equals"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:831
+#: classes/controllers/FrmProFormsController.php:841
 msgid "Does not equal"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:832
+#: classes/controllers/FrmProFormsController.php:842
 msgid "Contains"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:833
+#: classes/controllers/FrmProFormsController.php:843
 msgid "Does not contain"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:834
+#: classes/controllers/FrmProFormsController.php:844
 msgid "Is greater than"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:835
+#: classes/controllers/FrmProFormsController.php:845
 msgid "Is greater than or equal to"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:836
+#: classes/controllers/FrmProFormsController.php:846
 msgid "Is less than"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:837
+#: classes/controllers/FrmProFormsController.php:847
 msgid "Is less than or equal to"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:848
+#: classes/controllers/FrmProFormsController.php:858
 msgid "Clickable Links"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:850
+#: classes/controllers/FrmProFormsController.php:860
 msgid "Remove Links"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:851
+#: classes/controllers/FrmProFormsController.php:861
 msgid "Removes the automatic links to category pages"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:854
+#: classes/controllers/FrmProFormsController.php:864
 msgid "Sanitize"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:855
+#: classes/controllers/FrmProFormsController.php:865
 msgid "Replaces spaces with dashes and lowercases all. Use if adding an HTML class or ID"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:858
+#: classes/controllers/FrmProFormsController.php:868
 msgid "Sanitize URL"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:859
+#: classes/controllers/FrmProFormsController.php:869
 msgid "Replaces all HTML entities with a URL safe string."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:862
+#: classes/controllers/FrmProFormsController.php:872
 msgid "Truncate"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:863
+#: classes/controllers/FrmProFormsController.php:873
 msgid "Truncate text with a link to view more. If using Both (dynamic), the link goes to the detail page. Otherwise, it will show in-place."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:865
+#: classes/controllers/FrmProFormsController.php:875
 msgid "More Text"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:867
+#: classes/controllers/FrmProFormsController.php:877
 msgid "Time Ago"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:868
+#: classes/controllers/FrmProFormsController.php:878
 msgid "How long ago a date was in minutes, hours, days, months, or years."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:871
+#: classes/controllers/FrmProFormsController.php:881
 msgid "Date Offset"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:872
+#: classes/controllers/FrmProFormsController.php:882
 msgid "Add or remove time from the selected date for date calculations."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:874
+#: classes/controllers/FrmProFormsController.php:884
 msgid "# Format"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:876
+#: classes/controllers/FrmProFormsController.php:886
 #: classes/views/frmpro-fields/back-end/product-single-option.php:19
 msgid "Saved Value"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:877
+#: classes/controllers/FrmProFormsController.php:887
 msgid "Show the saved value for fields with separate values."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:880
+#: classes/controllers/FrmProFormsController.php:890
 msgid "Remove HTML"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:881
+#: classes/controllers/FrmProFormsController.php:891
 msgid "Remove all HTML added into your form before display"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:884
+#: classes/controllers/FrmProFormsController.php:894
 msgid "Keep JS"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:885
+#: classes/controllers/FrmProFormsController.php:895
 msgid "Javascript from your form entries are automatically removed. Add this option only if you trust those submitting entries."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1073
+#: classes/controllers/FrmProFormsController.php:1083
 msgid "Graph"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1074
+#: classes/controllers/FrmProFormsController.php:1084
 msgid "Insert a Graph"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1078
+#: classes/controllers/FrmProFormsController.php:1088
 msgid "Add a Search Form"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1081
+#: classes/controllers/FrmProFormsController.php:1091
 msgid "Single Entry"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1082
+#: classes/controllers/FrmProFormsController.php:1092
 msgid "Display a Single Entry"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1085
+#: classes/controllers/FrmProFormsController.php:1095
 msgid "List of Entries"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1086
+#: classes/controllers/FrmProFormsController.php:1096
 msgid "Display a List of Entries"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1114
+#: classes/controllers/FrmProFormsController.php:1124
 msgid "Make read-only fields editable"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1132
+#: classes/controllers/FrmProFormsController.php:1142
 msgid "Use Formidable styling"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1136
+#: classes/controllers/FrmProFormsController.php:1146
 msgid "Customize search button"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1141
+#: classes/controllers/FrmProFormsController.php:1151
 msgid "The ID of the page with the search results"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1160
+#: classes/controllers/FrmProFormsController.php:1170
 msgid "Select a form and field:"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1163
+#: classes/controllers/FrmProFormsController.php:1173
 #: classes/views/frmpro-fields/options-form-before.php:31
 #: classes/views/lookup-fields/back-end/get-options-from.php:14
 msgid "Select Form"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1166
+#: classes/controllers/FrmProFormsController.php:1176
 msgid "(no title)"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1179
+#: classes/controllers/FrmProFormsController.php:1189
 msgid "Graph Type"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1182
+#: classes/controllers/FrmProFormsController.php:1192
 msgid "Column"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1183
+#: classes/controllers/FrmProFormsController.php:1193
 msgid "Horizontal Bar"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1184
+#: classes/controllers/FrmProFormsController.php:1194
 msgid "Pie"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1185
+#: classes/controllers/FrmProFormsController.php:1195
 msgid "Line"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1186
+#: classes/controllers/FrmProFormsController.php:1196
 msgid "Area"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1187
+#: classes/controllers/FrmProFormsController.php:1197
 msgid "Scatter"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1188
+#: classes/controllers/FrmProFormsController.php:1198
 msgid "Histogram"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1189
+#: classes/controllers/FrmProFormsController.php:1199
 msgid "Table"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1190
+#: classes/controllers/FrmProFormsController.php:1200
 msgid "Stepped Area"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1191
+#: classes/controllers/FrmProFormsController.php:1201
 msgid "Geographical Map"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1196
+#: classes/controllers/FrmProFormsController.php:1206
 msgid "Data Type"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1202
+#: classes/controllers/FrmProFormsController.php:1212
 msgid "Height"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1207
+#: classes/controllers/FrmProFormsController.php:1217
 msgid "Width"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1212
-#: classes/controllers/FrmProFormsController.php:1294
+#: classes/controllers/FrmProFormsController.php:1222
+#: classes/controllers/FrmProFormsController.php:1304
 msgid "Background color"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1217
+#: classes/controllers/FrmProFormsController.php:1227
 msgid "Graph title"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1222
+#: classes/controllers/FrmProFormsController.php:1232
 msgid "Title font size"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1227
+#: classes/controllers/FrmProFormsController.php:1237
 msgid "Title font name"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1232
+#: classes/controllers/FrmProFormsController.php:1242
 msgid "Turn your pie graph three-dimensional"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1237
+#: classes/controllers/FrmProFormsController.php:1247
 msgid "When using dates for the x_axis parameter, you can include dates with a zero value."
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1241
+#: classes/controllers/FrmProFormsController.php:1251
 msgid "Include a legend with the graph"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1249
+#: classes/controllers/FrmProFormsController.php:1259
 msgid "Insert an entry ID/key:"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1258
+#: classes/controllers/FrmProFormsController.php:1268
 msgid "Include user info like browser and IP"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1262
+#: classes/controllers/FrmProFormsController.php:1272
 msgid "Include rows for blank fields"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1266
+#: classes/controllers/FrmProFormsController.php:1276
 msgid "Do not include any HTML"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1270
+#: classes/controllers/FrmProFormsController.php:1280
 msgid "Use RTL format"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1274
+#: classes/controllers/FrmProFormsController.php:1284
 msgid "Font size"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1279
+#: classes/controllers/FrmProFormsController.php:1289
 msgid "Text color"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1284
+#: classes/controllers/FrmProFormsController.php:1294
 msgid "Border width"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1289
+#: classes/controllers/FrmProFormsController.php:1299
 msgid "Border color"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1299
+#: classes/controllers/FrmProFormsController.php:1309
 msgid "Alternate background color"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1311
+#: classes/controllers/FrmProFormsController.php:1321
 msgid "Field ID/key for labels"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1315
+#: classes/controllers/FrmProFormsController.php:1325
 msgid "Display format"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1318
+#: classes/controllers/FrmProFormsController.php:1328
 #: classes/controllers/FrmProLookupFieldsController.php:27
 #: classes/models/fields/FrmProFieldData.php:71
 msgid "List"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1319
+#: classes/controllers/FrmProFormsController.php:1329
 msgid "Drop down"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1320
+#: classes/controllers/FrmProFormsController.php:1330
 msgid "Expanding archive"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1326
+#: classes/controllers/FrmProFormsController.php:1336
 msgid "Privacy"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1328
+#: classes/controllers/FrmProFormsController.php:1338
 msgid "Only include the entries the current user created"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1329
+#: classes/controllers/FrmProFormsController.php:1339
 msgid "Include all entries"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1334
+#: classes/controllers/FrmProFormsController.php:1344
 msgid "The ID of the page to link to"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1340
+#: classes/controllers/FrmProFormsController.php:1350
 msgid "Link action"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1342
+#: classes/controllers/FrmProFormsController.php:1352
 msgid "Edit if allowed"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1343
+#: classes/controllers/FrmProFormsController.php:1353
 msgid "View only"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1348
+#: classes/controllers/FrmProFormsController.php:1358
 msgid "Delete link label"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1353
+#: classes/controllers/FrmProFormsController.php:1363
 msgid "Delete confirmation message"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1359
+#: classes/controllers/FrmProFormsController.php:1369
 msgid "Send users to"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1361
+#: classes/controllers/FrmProFormsController.php:1371
 msgid "A page"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1362
+#: classes/controllers/FrmProFormsController.php:1372
 msgid "An anchor on the page with id=\"[key]\""
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1363
+#: classes/controllers/FrmProFormsController.php:1373
 msgid "The entry in the back-end"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1368
+#: classes/controllers/FrmProFormsController.php:1378
 msgid "URL parameter (?entry=5)"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1374
+#: classes/controllers/FrmProFormsController.php:1384
 msgid "Identify the entry by"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1376
+#: classes/controllers/FrmProFormsController.php:1386
 msgid "Entry key"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1377
+#: classes/controllers/FrmProFormsController.php:1387
 #: classes/helpers/FrmProEntriesListHelper.php:129
-#: classes/helpers/FrmProFieldsHelper.php:3551
+#: classes/helpers/FrmProFieldsHelper.php:3559
 #: classes/views/xml/map_csv_fields.php:135
 #: classes/views/xml/map_csv_fields.php:136
 msgid "Entry ID"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1382
+#: classes/controllers/FrmProFormsController.php:1392
 msgid "Add HTML classes"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1387
+#: classes/controllers/FrmProFormsController.php:1397
 msgid "Label on first option in the dropdown"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1392
+#: classes/controllers/FrmProFormsController.php:1402
 msgid "Include draft entries"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1407
+#: classes/controllers/FrmProFormsController.php:1417
 msgid "Detail Link"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1408
+#: classes/controllers/FrmProFormsController.php:1418
 msgid "Edit Entry Link"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1409
+#: classes/controllers/FrmProFormsController.php:1419
 msgid "Entry Count"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1410
+#: classes/controllers/FrmProFormsController.php:1420
 msgid "Entry Position"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1411
+#: classes/controllers/FrmProFormsController.php:1421
 msgid "Even/Odd"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1412
+#: classes/controllers/FrmProFormsController.php:1422
 msgid "Draft status"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1413
+#: classes/controllers/FrmProFormsController.php:1423
 msgid "Calendar Date"
 msgstr ""
 
-#: classes/controllers/FrmProFormsController.php:1666
+#: classes/controllers/FrmProFormsController.php:1676
 msgid "Application"
 msgstr ""
 
@@ -1658,7 +1658,7 @@ msgid "All Fields"
 msgstr ""
 
 #: classes/helpers/FrmProEntriesListHelper.php:128
-#: classes/helpers/FrmProFieldsHelper.php:3555
+#: classes/helpers/FrmProFieldsHelper.php:3563
 msgid "Entry creation date"
 msgstr ""
 
@@ -1674,237 +1674,237 @@ msgstr ""
 msgid "No Categories"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:2875
+#: classes/helpers/FrmProFieldsHelper.php:2883
 msgid "Confirm"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3145
+#: classes/helpers/FrmProFieldsHelper.php:3153
 msgid "Edit Uploaded File"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3549
+#: classes/helpers/FrmProFieldsHelper.php:3557
 msgid "Select a value to insert into the box below"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3552
+#: classes/helpers/FrmProFieldsHelper.php:3560
 #: classes/views/xml/map_csv_fields.php:138
 #: classes/views/xml/map_csv_fields.php:139
 msgid "Entry Key"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3554
+#: classes/helpers/FrmProFieldsHelper.php:3562
 msgid "User IP"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3556
+#: classes/helpers/FrmProFieldsHelper.php:3564
 msgid "Entry update date"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3558
+#: classes/helpers/FrmProFieldsHelper.php:3566
 msgid "Form Fields"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3574
-#: classes/helpers/FrmProFieldsHelper.php:3605
+#: classes/helpers/FrmProFieldsHelper.php:3582
+#: classes/helpers/FrmProFieldsHelper.php:3613
 #: classes/views/frmpro-entries/table.php:10
 #: classes/views/frmpro-entries/table.php:89
 msgid "ID"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3575
-#: classes/helpers/FrmProFieldsHelper.php:3606
+#: classes/helpers/FrmProFieldsHelper.php:3583
+#: classes/helpers/FrmProFieldsHelper.php:3614
 msgid "Key"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3578
+#: classes/helpers/FrmProFieldsHelper.php:3586
 msgid "Thumbnail"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3581
+#: classes/helpers/FrmProFieldsHelper.php:3589
 #: classes/models/FrmProImages.php:81
 msgid "Medium"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3584
+#: classes/helpers/FrmProFieldsHelper.php:3592
 #: classes/models/FrmProImages.php:82
 msgid "Large"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3587
+#: classes/helpers/FrmProFieldsHelper.php:3595
 msgid "Full Size"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3618
+#: classes/helpers/FrmProFieldsHelper.php:3626
 msgid "Helpers"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3619
+#: classes/helpers/FrmProFieldsHelper.php:3627
 msgid "Admin link to edit the entry"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3622
+#: classes/helpers/FrmProFieldsHelper.php:3630
 msgid "Link to view single page if showing dynamic entries"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3630
+#: classes/helpers/FrmProFieldsHelper.php:3638
 msgid "Add a rotating 'even' or 'odd' class"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3634
+#: classes/helpers/FrmProFieldsHelper.php:3642
 msgid "Default Email Message"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3637
+#: classes/helpers/FrmProFieldsHelper.php:3645
 msgid "Site URL"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:3638
+#: classes/helpers/FrmProFieldsHelper.php:3646
 msgid "Site Name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4524
+#: classes/helpers/FrmProFieldsHelper.php:4532
 msgid "On"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4525
+#: classes/helpers/FrmProFieldsHelper.php:4533
 msgid "Off"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4526
+#: classes/helpers/FrmProFieldsHelper.php:4534
 msgid "Additional name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4527
+#: classes/helpers/FrmProFieldsHelper.php:4535
 msgid "Birthday"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4528
+#: classes/helpers/FrmProFieldsHelper.php:4536
 msgid "Birthday day"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4529
+#: classes/helpers/FrmProFieldsHelper.php:4537
 msgid "Birthday month"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4530
+#: classes/helpers/FrmProFieldsHelper.php:4538
 msgid "Birthday year"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4532
+#: classes/helpers/FrmProFieldsHelper.php:4540
 msgid "Country name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4533
+#: classes/helpers/FrmProFieldsHelper.php:4541
 msgid "Current password"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4535
+#: classes/helpers/FrmProFieldsHelper.php:4543
 msgid "Family name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4536
+#: classes/helpers/FrmProFieldsHelper.php:4544
 msgid "Given name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4537
+#: classes/helpers/FrmProFieldsHelper.php:4545
 msgid "Honorific prefix"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4538
+#: classes/helpers/FrmProFieldsHelper.php:4546
 msgid "Honorific suffix"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4539
+#: classes/helpers/FrmProFieldsHelper.php:4547
 msgid "IMPP"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4540
+#: classes/helpers/FrmProFieldsHelper.php:4548
 msgid "Language"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4541
+#: classes/helpers/FrmProFieldsHelper.php:4549
 #: classes/views/frmpro-form-actions/post_options.php:237
 #: js/admin/taxonomy/frm_application.js:744
 msgid "Name"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4542
+#: classes/helpers/FrmProFieldsHelper.php:4550
 msgid "New password"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4543
+#: classes/helpers/FrmProFieldsHelper.php:4551
 msgid "One time code"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4544
+#: classes/helpers/FrmProFieldsHelper.php:4552
 msgid "Organization"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4545
+#: classes/helpers/FrmProFieldsHelper.php:4553
 msgid "Organization title"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4546
+#: classes/helpers/FrmProFieldsHelper.php:4554
 msgid "Photo"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4547
+#: classes/helpers/FrmProFieldsHelper.php:4555
 msgid "Postal Code"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4548
+#: classes/helpers/FrmProFieldsHelper.php:4556
 msgid "Sex"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4549
+#: classes/helpers/FrmProFieldsHelper.php:4557
 msgid "Street address"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4550
+#: classes/helpers/FrmProFieldsHelper.php:4558
 msgid "Tel"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4551
+#: classes/helpers/FrmProFieldsHelper.php:4559
 msgid "Tel area code"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4552
+#: classes/helpers/FrmProFieldsHelper.php:4560
 msgid "Tel country code"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4553
+#: classes/helpers/FrmProFieldsHelper.php:4561
 msgid "Tel extension"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4554
+#: classes/helpers/FrmProFieldsHelper.php:4562
 msgid "Tel local"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4555
+#: classes/helpers/FrmProFieldsHelper.php:4563
 msgid "Tel national"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4556
+#: classes/helpers/FrmProFieldsHelper.php:4564
 msgid "Transaction amount"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4557
+#: classes/helpers/FrmProFieldsHelper.php:4565
 msgid "Transaction currency"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4558
+#: classes/helpers/FrmProFieldsHelper.php:4566
 msgid "URL"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4559
+#: classes/helpers/FrmProFieldsHelper.php:4567
 msgid "Username"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4626
+#: classes/helpers/FrmProFieldsHelper.php:4634
 msgid "Show password"
 msgstr ""
 
-#: classes/helpers/FrmProFieldsHelper.php:4633
+#: classes/helpers/FrmProFieldsHelper.php:4641
 msgid "Hide password"
 msgstr ""
 
@@ -2049,7 +2049,7 @@ msgid "Add"
 msgstr ""
 
 #: classes/models/fields/FrmProFieldEndDivider.php:53
-#: classes/views/frmpro-fields/_logic_row.php:87
+#: classes/views/frmpro-fields/_logic_row.php:89
 #: classes/views/styles/_sample_form.php:55
 msgid "Remove"
 msgstr ""
@@ -2325,7 +2325,7 @@ msgid "payload is not the right size"
 msgstr ""
 
 #: classes/models/FrmProFileField.php:2369
-#: classes/models/FrmProFileField.php:2428
+#: classes/models/FrmProFileField.php:2430
 msgid "payload does not match the expected format"
 msgstr ""
 
@@ -2345,27 +2345,27 @@ msgstr ""
 msgid "referer check failed"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2445
+#: classes/models/FrmProFileField.php:2451
 msgid "url is not an exact match"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2453
+#: classes/models/FrmProFileField.php:2459
 msgid "no file found"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2462
+#: classes/models/FrmProFileField.php:2468
 msgid "if the filename requested does not match our filename, do not return the file"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2469
+#: classes/models/FrmProFileField.php:2475
 msgid "prevent downloads for other uploads. We only want to allow valid connected formidable data"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2476
+#: classes/models/FrmProFileField.php:2482
 msgid "user does not fit any of the set roles, do not serve a file"
 msgstr ""
 
-#: classes/models/FrmProFileField.php:2512
+#: classes/models/FrmProFileField.php:2534
 msgid "file does not exist"
 msgstr ""
 
@@ -2398,7 +2398,7 @@ msgstr ""
 #: classes/models/FrmProPageField.php:296
 #: classes/views/frmpro-forms/form_page_options.php:72
 #: classes/views/frmpro-forms/rootline-settings.php:18
-#: js/admin/builder.js:880
+#: js/admin/builder.js:915
 msgid "Page %d"
 msgstr ""
 
@@ -2671,7 +2671,7 @@ msgstr ""
 #: classes/views/frmpro-fields/back-end/field-submit.php:46
 #: classes/views/frmpro-form-actions/post_options.php:75
 #: classes/views/frmpro-form-actions/post_options.php:87
-#: classes/views/frmpro-forms/add_form_button_options.php:46
+#: classes/views/frmpro-forms/add_form_button_options.php:52
 #: js/src/view/inspector.js:77
 msgid "None"
 msgstr ""
@@ -2821,7 +2821,7 @@ msgstr ""
 
 #: classes/views/frmpro-fields/back-end/confirmation.php:15
 #: classes/views/frmpro-fields/back-end/field-submit.php:43
-#: classes/views/frmpro-forms/add_form_button_options.php:43
+#: classes/views/frmpro-forms/add_form_button_options.php:49
 msgid "Inline"
 msgstr ""
 
@@ -2948,37 +2948,37 @@ msgid "Embedded Form: %1$s"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:17
-#: classes/views/frmpro-forms/add_form_button_options.php:22
+#: classes/views/frmpro-forms/add_form_button_options.php:28
 msgid "Update Button Text"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:29
-#: classes/views/frmpro-forms/add_form_button_options.php:31
+#: classes/views/frmpro-forms/add_form_button_options.php:37
 msgid "Submit Button Position"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:35
-#: classes/views/frmpro-forms/add_form_button_options.php:35
+#: classes/views/frmpro-forms/add_form_button_options.php:41
 msgid "Default"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:37
-#: classes/views/frmpro-forms/add_form_button_options.php:37
+#: classes/views/frmpro-forms/add_form_button_options.php:43
 msgid "Center"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:40
-#: classes/views/frmpro-forms/add_form_button_options.php:40
+#: classes/views/frmpro-forms/add_form_button_options.php:46
 msgid "Full Width"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:61
-#: classes/views/frmpro-forms/add_form_button_options.php:76
+#: classes/views/frmpro-forms/add_form_button_options.php:82
 msgid "Add Start over button"
 msgstr ""
 
 #: classes/views/frmpro-fields/back-end/field-submit.php:74
-#: classes/views/frmpro-forms/add_form_button_options.php:83
+#: classes/views/frmpro-forms/add_form_button_options.php:89
 msgid "Start Over Button Text"
 msgstr ""
 
@@ -3682,11 +3682,11 @@ msgstr ""
 msgid "Submit the form without refreshing the page."
 msgstr ""
 
-#: classes/views/frmpro-forms/add_form_button_options.php:12
+#: classes/views/frmpro-forms/add_form_button_options.php:18
 msgid "Previous Button Text setting was moved into the Page break field settings"
 msgstr ""
 
-#: classes/views/frmpro-forms/add_form_button_options.php:58
+#: classes/views/frmpro-forms/add_form_button_options.php:64
 msgid "Add conditional logic to submit button"
 msgstr ""
 
@@ -4653,6 +4653,14 @@ msgstr ""
 
 #: js/admin/applications/new_application_modal.js:487
 msgid "Import Application"
+msgstr ""
+
+#: js/admin/builder.js:155
+msgid "Please enter a valid number."
+msgstr ""
+
+#: js/admin/builder.js:161
+msgid "Minimum size cannot be greater than maximum size."
 msgstr ""
 
 #: js/admin/entries.js:112

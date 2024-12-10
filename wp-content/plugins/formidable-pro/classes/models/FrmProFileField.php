@@ -236,7 +236,7 @@ class FrmProFileField {
 	 *
 	 * @return string
 	 */
-	private static function get_icon_for_file_type( $extension ) {
+	public static function get_icon_for_file_type( $extension ) {
 		$images_url = FrmProAppHelper::plugin_url() . '/images/';
 
 		if ( in_array( $extension, array( 'pdf', 'doc', 'xls', 'docx', 'xlsx' ), true ) ) {
@@ -2154,7 +2154,7 @@ class FrmProFileField {
 	 * @param int $file_id
 	 * @return int
 	 */
-	private static function get_form_id_from_file_id( $file_id ) {
+	public static function get_form_id_from_file_id( $file_id ) {
 		$meta = get_post_meta( $file_id, '_frm_file', true );
 
 		if ( ! $meta ) {
@@ -2339,7 +2339,7 @@ class FrmProFileField {
 	/**
 	 * @return string
 	 */
-	private static function file_protocol() {
+	public static function file_protocol() {
 		return get_option( 'permalink_structure' ) ? '/frm_file/' : '?frm_file=';
 	}
 
@@ -2421,14 +2421,20 @@ class FrmProFileField {
 			}
 		}
 
-		$is_image = wp_attachment_is_image( $file_id );
+		$is_pdf   = '.pdf' === substr( $filename, -4, 4 );
+		$is_image = $is_pdf || wp_attachment_is_image( $file_id );
 
+		$size = false;
 		if ( $is_image ) {
 			if ( $count === 6 && $split[4] !== 'size' ) {
 				return array( 'message' => __( 'payload does not match the expected format', 'formidable-pro' ) );
 			}
 
 			$size = $count === 6 ? $split[5] : 'full';
+		}
+
+		if ( $is_pdf && 'full' === $size ) {
+			$is_image = false;
 		}
 
 		$get_file_url_args = array();
@@ -2487,7 +2493,23 @@ class FrmProFileField {
 			if ( 2 === count( $split ) ) {
 				$size = $split;
 			}
+
 			$image_src = wp_get_attachment_image_src( $file_id, $size );
+
+			if ( ! $image_src && $is_pdf ) {
+				remove_filter( 'wp_get_attachment_image_src', 'FrmProFileField::filter_attachment_image_src' );
+				remove_filter( 'wp_get_attachment_metadata', 'FrmProFileField::maybe_turnoff_attachment_meta' );
+
+				$image_src = wp_get_attachment_image_src( $file_id, $size );
+
+				if ( ! $image_src ) {
+					wp_safe_redirect( self::get_icon_for_file_type( 'pdf' ) );
+					exit;
+				}
+
+				add_filter( 'wp_get_attachment_image_src', 'FrmProFileField::filter_attachment_image_src', 10, 4 );
+				add_filter( 'wp_get_attachment_metadata', 'FrmProFileField::maybe_turnoff_attachment_meta', 10, 2 );
+			}
 		}
 
 		$final_path .= ! empty( $image_src ) ? basename( reset( $image_src ) ) : $filename;
@@ -2687,12 +2709,16 @@ class FrmProFileField {
 		$path      = get_attached_file( $attachment_id );
 		$file_type = wp_check_filetype( $path );
 
-		if ( 'pdf' === $file_type['ext'] && false === strpos( $image[0], 'document.png' ) ) {
+		if ( 'pdf' === $file_type['ext'] && false === strpos( $image[0], 'document.png' ) && false === strpos( $image[0], 'document.svg' ) ) {
 			// Some servers allow PDF previews. We do not want to place an ICON if the PDF icon is not document.png.
 			return;
 		}
 
 		$image[0] = self::get_icon_for_file_type( $file_type['ext'] );
+
+		// Change the size of the icon as well.
+		$image[1] = 56;
+		$image[2] = 56;
 	}
 
 	/**

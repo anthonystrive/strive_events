@@ -2528,6 +2528,10 @@ class FrmProFieldsHelper {
 			}
 
 			if ( self::hide_on_page( $page_numbers, $f ) ) {
+				if ( ! is_array( $f->field_options ) ) {
+					$f->field_options = array();
+				}
+
 				$f->field_options['original_type'] = $f->type;
 				$f->type                           = 'hidden';
 			}
@@ -2751,6 +2755,10 @@ class FrmProFieldsHelper {
 			$html .= self::get_confirmation_field_html( $field, $atts );
 		}
 		if ( 'html' === FrmField::get_option( $field, 'type' ) ) {
+			if ( strpos( $html, '[form_name]' ) !== false ) {
+				$html = str_replace( '[form_name]', FrmForm::getName( FrmField::get_option( $field, 'form_id' ) ), $html );
+			}
+
 			$html = self::maybe_replace_if_shortcodes( $html, $field );
 		}
 		return $html;

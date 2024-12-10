@@ -4120,15 +4120,20 @@ function frmProFormJS() {
 	}
 
 	function doSingleCalculation( allCalcs, fieldKey, vals, triggerField ) {
-		var currency, total, dec, updatedTotal,
+		var currency, total, dec, updatedTotal, totalField,
 			thisCalc = allCalcs.calc[ fieldKey ],
 			thisFullCalc = thisCalc.calc,
-			totalField = jQuery( document.getElementById( 'field_' + fieldKey ) ),
 			fieldInfo = {
 				triggerField: triggerField,
 				inSection: false,
 				thisFieldCall: 'input[id^="field_' + fieldKey + '-"]'
 			};
+
+		if ( typeof triggerField !== 'undefined' && triggerField.length ) {
+			totalField = triggerField.closest( 'form' ).find( '#field_' + fieldKey );
+		} else {
+			totalField = jQuery( document.getElementById( 'field_' + fieldKey ) );
+		}
 
 		// exit early for sliders as there is no calculation for such types and avoid errors that might rise due to formatting the value
 		if ( totalField.attr( 'type' ) === 'range' ) {
@@ -4657,7 +4662,11 @@ function frmProFormJS() {
 				return getOffScreenFieldForName( field );
 			}
 
-			calcField = jQuery( field.thisFieldCall );
+			if ( 'undefined' !== typeof field.triggerField && field.triggerField.length ) {
+				calcField = field.triggerField.closest( 'form' ).find( field.thisFieldCall );
+			} else {
+				calcField = jQuery( field.thisFieldCall );
+			}
 			if ( ! calcField.length && -1 !== [ 'date', 'data' ].indexOf( field.thisField.type ) ) {
 				calcField = jQuery( field.thisField.key );
 				if ( ! calcField.length && 'data' === field.thisField.type ) {
@@ -5966,7 +5975,7 @@ function frmProFormJS() {
 
 				autocompleteInput.style.color = '';
 				new SlimSelect({
-					select: '#' + autocompleteInput.id,
+					select: autocompleteInput,
 					settings: {
 						placeholderText: '',
 						searchText: frm_js.no_results,
