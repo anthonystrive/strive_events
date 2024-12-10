@@ -96,3 +96,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 add_action( 'wp_body_open', 'strive_gtm_body_code' );
 }
 -----------------------------------------------------------*/
+
+/*----------------------------------------------------------
+Remove Gravity Forms Requird Fields Indicator
+-----------------------------------------------------------*/
+
+add_filter( 'gform_required_legend', '__return_empty_string' );
