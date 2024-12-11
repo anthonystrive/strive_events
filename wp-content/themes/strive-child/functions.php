@@ -60,10 +60,6 @@ function my_login_logo() { ?>
 
 add_action( 'login_enqueue_scripts', 'my_login_logo' );
 
-/*Formidable Generate API Key*/
-
-
-
 /*----------------------------------------------------------
 Install Google Tag Manager Header Script
 
@@ -102,7 +98,7 @@ add_action( 'wp_body_open', 'strive_gtm_body_code' );
 -----------------------------------------------------------*/
 
 /*----------------------------------------------------------
-Remove Gravity Forms Requird Fields Indicator
+Remove Gravity Forms Required Fields Indicator
 -----------------------------------------------------------*/
 
 add_filter( 'gform_required_legend', '__return_empty_string' );
