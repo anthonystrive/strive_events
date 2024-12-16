@@ -2,7 +2,7 @@
 /*
 Plugin Name: Formidable API
 Description: Create entries in Formidable via a rest API, and send REST API requests when forms are submitted
-Version: 1.17
+Version: 1.18
 Plugin URI: https://formidableforms.com/
 Author URI: https://formidableforms.com/
 Author: Strategy11

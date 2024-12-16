@@ -14,8 +14,8 @@
 	</div>
 	<div class="frm1 frm_form_field frm-inline-select">
 		<?php if ( $row_num ) { ?>
-			<a href="javascript:void(0)" class="frm_remove_tag frm_icon_font" data-removeid="<?php echo esc_attr( $action_control->get_field_id( 'frm_api_data_' . $row_num ) ); ?>"></a>
+			<a href="javascript:void(0)" class="frm_remove_tag" data-removeid="<?php echo esc_attr( $action_control->get_field_id( 'frm_api_data_' . $row_num ) ); ?>"><?php FrmAppHelper::icon_by_class( 'frm_icon_font frm_minus1_icon' ); ?></a>
 		<?php } ?>
-		<a href="javascript:void(0)" class="frm_add_tag frm_icon_font frmapi_add_data_row"></a>
+		<a href="javascript:void(0)" class="frm_add_tag frmapi_add_data_row"><?php FrmAppHelper::icon_by_class( 'frm_icon_font frm_plus1_icon' ); ?></a>
 	</div>
 </div>

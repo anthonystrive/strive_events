@@ -15,7 +15,7 @@ class FrmAPIAppController {
 
 		add_action( 'admin_init', array( __CLASS__, 'include_updater' ) );
 		add_action( 'init', array( __CLASS__, 'init' ) );
-		add_action( 'plugins_loaded', array( __CLASS__, 'load_lang' ) );
+		add_action( 'init', array( __CLASS__, 'load_lang' ), 0 );
 		register_activation_hook( FrmAPIAppHelper::folder_name() . '/formidable-api.php', array( __CLASS__, 'install' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'create_initial_rest_routes' ), 0 );
 		add_shortcode( 'frm-api', array( __CLASS__, 'show_api_object' ) );

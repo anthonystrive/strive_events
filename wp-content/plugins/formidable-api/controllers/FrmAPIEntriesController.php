@@ -245,6 +245,7 @@ class FrmAPIEntriesController extends WP_REST_Controller {
 	 */
 	public function create_item( $request ) {
 		add_filter( 'frm_create_cookies', '__return_false' );
+		add_filter( 'frm_stop_file_switching', '__return_true' );
 
 		$response = $this->validate_create_entry( $request );
 		if ( ! empty( $response ) ) {
@@ -403,6 +404,8 @@ class FrmAPIEntriesController extends WP_REST_Controller {
 	 * @psalm-return WP_Error|array{success: mixed, entry_id?: mixed}
 	 */
 	public function update_item( $request ) {
+		add_filter( 'frm_stop_file_switching', '__return_true' );
+
 		$entry = $this->get_item_for_update( $request['id'] );
 		$_POST['id'] = $entry['id']; // this is used during validation
 

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Formidable API plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formidable API 1.17\n"
+"Project-Id-Version: Formidable API 1.18\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formidable-api\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-10-15T13:28:03+00:00\n"
+"POT-Creation-Date: 2024-12-11T18:29:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: frmapi\n"
@@ -59,36 +59,36 @@ msgstr ""
 msgid "Nothing was found with that id"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:280
+#: controllers/FrmAPIEntriesController.php:281
 #: controllers/FrmAPIv1Controller.php:332
 msgid "Missing form id"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:286
+#: controllers/FrmAPIEntriesController.php:287
 msgid "Invalid form id %s"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:660
-#: controllers/FrmAPIEntriesController.php:669
+#: controllers/FrmAPIEntriesController.php:663
+#: controllers/FrmAPIEntriesController.php:672
 msgid "Invalid entry ID."
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:791
-#: controllers/FrmAPIEntriesController.php:804
-#: controllers/FrmAPIEntriesController.php:836
+#: controllers/FrmAPIEntriesController.php:794
+#: controllers/FrmAPIEntriesController.php:807
+#: controllers/FrmAPIEntriesController.php:839
 msgid "Sorry, you are not allowed to edit entries"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:795
-#: controllers/FrmAPIEntriesController.php:808
+#: controllers/FrmAPIEntriesController.php:798
+#: controllers/FrmAPIEntriesController.php:811
 msgid "Sorry, you are not allowed to view entries"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:821
+#: controllers/FrmAPIEntriesController.php:824
 msgid "Sorry, you are not allowed to create entries"
 msgstr ""
 
-#: controllers/FrmAPIEntriesController.php:846
+#: controllers/FrmAPIEntriesController.php:849
 msgid "Sorry, you are not allowed to delete entries"
 msgstr ""
 
@@ -148,8 +148,13 @@ msgstr ""
 msgid "This will also break existing Zapier integrations"
 msgstr ""
 
-#: controllers/FrmAPISettingsController.php:258
+#: controllers/FrmAPISettingsController.php:259
 msgid "You had an error communicating with that API."
+msgstr ""
+
+#. translators: %1$s: Response code. %2$s: Response message.
+#: controllers/FrmAPISettingsController.php:346
+msgid "There was a %1$s error: %2$s."
 msgstr ""
 
 #: controllers/FrmAPISettingsController.php:360
@@ -205,47 +210,47 @@ msgstr ""
 msgid "Test Connection"
 msgstr ""
 
-#: views/action-settings/options.php:27
+#: views/action-settings/options.php:26
 msgid "Data Format"
 msgstr ""
 
-#: views/action-settings/options.php:28
+#: views/action-settings/options.php:27
 msgid "JSON is a standard format for most REST APIs. The Form option will submit a form on another page with any name value pairs of your choosing. If you select Form, there must be a form displayed on the page you submit to."
 msgstr ""
 
-#: views/action-settings/options.php:41
+#: views/action-settings/options.php:40
 msgid "Method"
 msgstr ""
 
-#: views/action-settings/options.php:42
+#: views/action-settings/options.php:41
 msgid "The method determines how the data is handled on the receiving end. Generally, POST = create, GET = read, PUT/PATCH = update, DELETE = delete."
 msgstr ""
 
-#: views/action-settings/options.php:55
+#: views/action-settings/options.php:54
 msgid "Character Set"
 msgstr ""
 
-#: views/action-settings/options.php:56
+#: views/action-settings/options.php:55
 msgid "Character Set is a defined list of characters recognized by the computer hardware and software."
 msgstr ""
 
-#: views/action-settings/options.php:61
+#: views/action-settings/options.php:60
 msgid "Select charset"
 msgstr ""
 
-#: views/action-settings/options.php:62
+#: views/action-settings/options.php:61
 msgid "Use blog charset"
 msgstr ""
 
-#: views/action-settings/options.php:93
+#: views/action-settings/options.php:92
 msgid "Raw Data"
 msgstr ""
 
-#: views/action-settings/options.php:96
+#: views/action-settings/options.php:95
 msgid "Insert Default"
 msgstr ""
 
-#: views/action-settings/options.php:104
+#: views/action-settings/options.php:103
 msgid "Map Data"
 msgstr ""
 
@@ -261,14 +266,14 @@ msgstr ""
 msgid "API View shortcode"
 msgstr ""
 
-#: js/frmapi-admin.js:138
+#: js/frmapi-admin.js:146
 msgid "Refresh Key"
 msgstr ""
 
-#: js/frmapi-admin.js:146
+#: js/frmapi-admin.js:154
 msgid "Cancel"
 msgstr ""
 
-#: js/frmapi-admin.js:180
+#: js/frmapi-admin.js:188
 msgid "Refresh API Key"
 msgstr ""

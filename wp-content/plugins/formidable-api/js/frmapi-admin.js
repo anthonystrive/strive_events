@@ -30,6 +30,7 @@ function frmapi_test_connection() {
 
 	button.classList.add( 'frm_loading_button' );
 	testResponse.innerHTML = '';
+	testResponse.classList.remove( 'frm_message', 'frm_error_style' );
 
 	jQuery.ajax({
 		type: 'POST',
@@ -42,8 +43,13 @@ function frmapi_test_connection() {
 			charset,
 			nonce: frmGlobal.nonce
 		},
-		success: function( html ) {
-			testResponse.innerHTML = html;
+		success: function( response ) {
+			if ( response.success ) {
+				testResponse.classList.add( 'frm_message' );
+			} else {
+				testResponse.classList.add( 'frm_error_style' );
+			}
+			testResponse.innerHTML = response.data;
 			button.classList.remove( 'frm_loading_button' );
 		}
 	});
@@ -86,6 +92,8 @@ function frmapi_add_data_row() {
 }
 
 function frmapiRowMarkup( action ) {
+	const removeIcon = frmDom.svg({ href: '#frm_minus1_icon' }).outerHTML;
+	const addIcon    = frmDom.svg({ href: '#frm_plus1_icon' }).outerHTML;
 	return `
 	<div id="frm_api_data_${action.row}_${action.id}" class="frm_postmeta_row frm_grid_container">
 		<div class="frm4 frm_form_field">
@@ -101,8 +109,8 @@ function frmapiRowMarkup( action ) {
 			<input type="text" name="frm_api_action[${action.id}][post_content][data_fields][${action.row}][value]" value="" id="frm_api_data_value_${action.row}_${action.id}" class="frm_not_email_message" />
 		</div>
 		<div class="frm1 frm_form_field frm-inline-select">
-			<a href="#" class="frm_remove_tag frm_icon_font" data-removeid="frm_api_data_${action.row}_${action.id}"></a>
-			<a href="#" class="frm_add_tag frm_icon_font frmapi_add_data_row"></a>
+			<a href="#" class="frm_remove_tag" data-removeid="frm_api_data_${action.row}_${action.id}">${removeIcon}</a>
+			<a href="#" class="frm_add_tag frmapi_add_data_row">${addIcon}</a>
 		</div>
 	</div>`;
 }

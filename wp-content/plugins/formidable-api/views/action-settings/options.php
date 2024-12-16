@@ -15,11 +15,10 @@
 	</label>
 	<input type="text" name="<?php echo esc_attr( $action_control->get_field_name( 'api_key' ) ); ?>" value="<?php echo esc_attr( $api_key ); ?>" class="widefat" placeholder="<?php esc_attr_e( 'Username:Password', 'frmapi' ); ?>" id="<?php echo esc_attr( $action_control->get_field_id( 'frm_api_basic_auth' ) ); ?>" />
 
-	<a class="frmapi_test_connection button-secondary frm-button-secondary alignright" style="margin-top: 3px;margin-left:5px;">
+	<a class="frmapi_test_connection button-secondary frm-button-secondary alignright" style="margin:var(--gap-sm) 0;">
 		<?php esc_html_e( 'Test Connection', 'frmapi' ); ?>
 	</a>
-	<span class="frmapi_test_resp alignright frm_required frm-inline-select"></span>
-	<span class="clear"></span>
+	<span class="frmapi_test_resp frm_required frm-inline-select frm-block frm_clear"></span>
 </p>
 
 <p class="frm6 frm_form_field">

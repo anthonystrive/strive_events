@@ -236,8 +236,9 @@ class FrmAPISettingsController {
 		$body = wp_remote_retrieve_body( $resp );
 
 		self::check_for_wp_error( $resp, $body );
-		self::check_json_response( $body );
-		self::check_response_headers( $resp );
+		$response_body = json_decode( $body, true );
+		self::check_response_body( $response_body );
+		self::check_response_headers( $resp, $response_body );
 
 		wp_die();
 	}
@@ -259,96 +260,95 @@ class FrmAPISettingsController {
 		if ( is_wp_error( $resp ) ) {
 			$message .= ' ' . $resp->get_error_message();
 		}
-		echo esc_html( $message );
-
-		wp_die();
+		wp_send_json_error( $message );
 	}
 
 	/**
 	 * @since 1.08
 	 *
-	 * @param string $body
+	 * @param mixed $response_body
 	 *
 	 * @return void
 	 */
-	private static function check_json_response( $body ) {
-		$json_res = json_decode( $body, true );
-		if ( null === $json_res ) {
+	private static function check_response_body( $response_body ) {
+		if ( ! $response_body ) {
 			return;
 		}
 
-		$has_error = is_array( $json_res ) && isset( $json_res['error'] );
-		if ( $has_error ) {
-			if ( is_array( $json_res['error'] ) ) {
-				foreach ( $json_res['error'] as $e ) {
-					print_r( $e );
-				}
-			} else {
-				echo esc_html( $json_res['error'] );
+		$has_error = is_array( $response_body ) && isset( $response_body['error'] );
+		if ( ! $has_error ) {
+			return;
+		}
+		ob_start();
+		if ( is_array( $response_body['error'] ) ) {
+			foreach ( $response_body['error'] as $e ) {
+				print_r( $e );
 			}
-			echo esc_html( self::test_connection_warning() );
 		} else {
-			self::check_message_in_response( $json_res );
+			echo esc_html( $response_body['error'] );
 		}
-
-		wp_die();
+		wp_send_json_error( esc_html( ob_get_clean() . self::test_connection_warning() ) );
 	}
 
 	/**
 	 * @since 1.08
 	 *
-	 * @return void
+	 * @param mixed $response_body
+	 *
+	 * @return string
 	 */
-	private static function check_message_in_response( $json_res ) {
-		if ( ! is_array( $json_res ) ) {
-			echo esc_html( $json_res );
-			return;
+	private static function get_message_from_response_body( $response_body ) {
+		if ( ! $response_body ) {
+			return '';
+		}
+		if ( ! is_array( $response_body ) ) {
+			return (string) $response_body;
 		}
 
-		foreach ( $json_res as $k => $e ) {
+		$message = '';
+		foreach ( $response_body as $k => $e ) {
 			if ( is_array( $e ) && isset( $e['code'] ) && isset( $e['message'] ) ) {
-				$message = $e['message'];
-			} else if ( is_array( $e ) ) {
-				$message = implode( '- ', $e );
-			} else if ( $k == 'success' && $e ) {
-				$message = '';
-				self::show_success();
-			} else {
-				$message = $e . ' ';
+				$message .= $e['message'];
+			} elseif ( is_array( $e ) ) {
+				$message .= implode( '- ', $e );
+			} elseif ( $k !== 'success' ) {
+				$message .= $e . ' ';
 			}
 
-			echo esc_html( $message );
-			unset( $k, $e, $message );
+			unset( $k, $e );
 		}
+		return $message;
 	}
 
 	/**
 	 * @since 1.08
 	 *
 	 * @param mixed $resp
+	 * @param mixed $response_body
+	 *
 	 * @return void
 	 */
-	private static function check_response_headers( $resp ) {
+	private static function check_response_headers( $resp, $response_body ) {
 		$has_code = isset( $resp['response'] ) && isset( $resp['response']['code'] );
 		if ( ! $has_code ) {
 			self::show_success();
-			return;
 		}
+		$message = isset( $resp['response']['message'] ) ? $resp['response']['message'] : self::get_message_from_response_body( $response_body );
 
 		if ( strpos( $resp['response']['code'], '20' ) === 0 ) {
-			if ( isset( $resp['response']['message'] ) ) {
-				echo esc_html( $resp['response']['message'] );
-			} else {
+			if ( ! $message ) {
 				self::show_success();
 			}
-		} else {
-			printf(
-				esc_html__( 'There was a %1$s error: %2$s.', 'formidable' ),
-				$resp['response']['code'],
-				$resp['response']['message']
-			);
-			echo ' ' . esc_html( self::test_connection_warning() );
+			wp_send_json_success( esc_html( $message ) );
 		}
+		$message = sprintf(
+			/* translators: %1$s: Response code. %2$s: Response message. */
+			__( 'There was a %1$s error: %2$s.', 'frmapi' ),
+			$resp['response']['code'],
+			$message
+		);
+		$message .= ' ' . self::test_connection_warning();
+		wp_send_json_error( esc_html( $message ) );
 	}
 
 	/**
@@ -357,7 +357,7 @@ class FrmAPISettingsController {
 	 * @return void
 	 */
 	private static function show_success() {
-		esc_html_e( 'Good to go!', 'frmapi' );
+		wp_send_json_success( esc_html__( 'Good to go!', 'frmapi' ) );
 	}
 
 	/**

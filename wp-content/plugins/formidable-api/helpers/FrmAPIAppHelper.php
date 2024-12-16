@@ -5,7 +5,7 @@ class FrmAPIAppHelper {
 	/**
 	 * @var string $plug_version
 	 */
-	public static $plug_version = '1.17';
+	public static $plug_version = '1.18';
 
 	/**
 	 * @since 1.10
