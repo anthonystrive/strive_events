@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - The SEO Framework – Fast, Automated, Effortless. - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2024-03-20 00:35:51+0000\n"
+"PO-Revision-Date: 2024-12-15 23:03:41+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,6 +10,94 @@ msgstr ""
 "X-Generator: GlotPress/4.0.1\n"
 "Language: en_AU\n"
 "Project-Id-Version: Plugins - The SEO Framework – Fast, Automated, Effortless. - Stable (latest release)\n"
+
+#: inc/views/settings/metaboxes/social.php:279
+msgid "Sharing posts on X (formerly Twitter) works mostly via Twitter Cards and may fall back to use Open Graph. However, you can also link your Business and Personal X pages, among various other options."
+msgstr "Sharing posts on X (formerly Twitter) works mostly via Twitter Cards and may fall back to use Open Graph. However, you can also link your Business and Personal X pages, among various other options."
+
+#: inc/views/settings/metaboxes/schema.php:244
+msgid "X Profile"
+msgstr "X Profile"
+
+#: inc/views/settings/metaboxes/robots.php:530
+msgid "This blocks many crawlers that analyze your site for ranking insights that might benefit competitors."
+msgstr "This blocks many crawlers that analyse your site for ranking insights that might benefit competitors."
+
+#: inc/views/settings/metaboxes/robots.php:529
+msgid "Block SEO marketing crawlers?"
+msgstr "Block SEO marketing crawlers?"
+
+#: inc/views/settings/metaboxes/robots.php:521
+msgid "Discover which SEO crawlers are being blocked."
+msgstr "Discover which SEO crawlers are being blocked."
+
+#: inc/views/settings/metaboxes/robots.php:512
+msgid "This blocks many crawlers that use your content to train language models."
+msgstr "This blocks many crawlers that use your content to train language models."
+
+#: inc/views/settings/metaboxes/robots.php:511
+msgid "Block AI crawlers?"
+msgstr "Block AI crawlers?"
+
+#: inc/views/settings/metaboxes/robots.php:503
+msgid "Discover which AI crawlers are being blocked."
+msgstr "Discover which AI crawlers are being blocked."
+
+#: inc/views/settings/metaboxes/robots.php:483
+msgid "Note: This site is using the plain permalink structure, so no robots.txt file can be generated."
+msgstr "Note: This site is using the plain permalink structure, so no robots.txt file can be generated."
+
+#: inc/views/settings/metaboxes/robots.php:478
+#: inc/views/settings/metaboxes/sitemaps.php:240
+msgid "Note: This site is installed in a subdirectory, so robots.txt files cannot be generated or used."
+msgstr "Note: This site is installed in a subdirectory, so robots.txt files cannot be generated or used."
+
+#: inc/views/settings/metaboxes/robots.php:458
+msgid "When good web crawlers want to visit your site, they will first look for robots.txt to learn what they may access."
+msgstr "When good web crawlers want to visit your site, they will first look for robots.txt to learn what they may access."
+
+#: inc/views/settings/metaboxes/robots.php:74
+msgid "These options can prevent indexing of the selected archives and pages. If you enable this, search engines will be urged to remove the selected archives or pages from their result pages."
+msgstr "These options can prevent indexing of the selected archives and pages. If you enable this, search engines will be urged to remove the selected archives or pages from their result pages."
+
+#: inc/views/settings/metaboxes/homepage.php:633
+msgid "Warning: No public website should ever apply \"noindex\" or \"nofollow\" to the homepage."
+msgstr "Warning: No public website should ever apply \"noindex\" or \"nofollow\" to the home page."
+
+#: inc/views/settings/metaboxes/homepage.php:147
+msgid "Note: It is best to only write the site or brand name here. Use additions to decorate the title instead."
+msgstr "Note: It is best to only write the site or brand name here. Use additions to decorate the title instead."
+
+#. translators: backticks are code wraps. Markdown!
+#: inc/views/settings/metaboxes/general.php:398
+msgid "Exclusions don't block search engines. If a post type is publicly queryable and shouldn't be indexed, don't exclude it. Instead, consider applying `noindex` via Robots Settings."
+msgstr "Exclusions don't block search engines. If a post type is publicly queryable and shouldn't be indexed, don't exclude it. Instead, consider applying `noindex` via Robots Settings."
+
+#: inc/views/post/homepage-warning.php:44
+msgid "Edit those settings instead."
+msgstr "Edit those settings instead."
+
+#: inc/views/post/homepage-warning.php:37
+msgid "The fields below may be overwritten by the Homepage Settings found on the SEO Settings page."
+msgstr "The fields below may be overwritten by the Home Page Settings found on the SEO Settings page."
+
+#. translators: %s is the file extension.
+#: inc/classes/admin/script/loader.class.php:643
+msgid "The file extension \"%s\" is not supported. Choose a different file."
+msgstr "The file extension \"%s\" is not supported. Choose a different file."
+
+#. translators: %s is the file extension.
+#: inc/classes/admin/script/loader.class.php:641
+msgid "The file extension \"%s\" is not supported on all platforms, preventing your image from being displayed."
+msgstr "The file extension \"%s\" is not supported on all platforms, preventing your image from being displayed."
+
+#: inc/classes/admin/script/loader.class.php:639
+msgid "The image file could not be loaded."
+msgstr "The image file could not be loaded."
+
+#: inc/classes/admin/script/ajax.class.php:157
+msgid "Invalid request."
+msgstr "Invalid request."
 
 #. translators: the backticks are Markdown! Preserve them as-is!
 #: inc/views/settings/metaboxes/sitemaps.php:285
@@ -70,6 +158,10 @@ msgstr "This will fall back to the meta title if the Open Graph title is unavail
 #: inc/views/settings/metaboxes/social.php:291
 msgid "The Twitter Card type also affects images in Discord embeds; either displayed small at the side or large below."
 msgstr "The Twitter Card type also affects images in Discord embeds; either displayed small at the side or large below."
+
+#: inc/views/settings/metaboxes/social.php:288
+msgid "When you share a link on X (formerly Twitter), an image can appear on the side or as a large cover."
+msgstr "When you share a link on X (formerly Twitter), an image can appear on the side or as a large cover."
 
 #: inc/views/settings/metaboxes/social.php:121
 msgid "X (formerly Twitter), Discord, LinkedIn, and some other networks make use of these meta tags."
@@ -296,6 +388,10 @@ msgstr "Site titles are removed globally, so this option won't work."
 #: inc/views/settings/metaboxes/title.php:301
 msgid "Site Title Removal"
 msgstr "Site Title Removal"
+
+#: inc/views/settings/metaboxes/title.php:268
+msgid "This option does not affect header titles displayed directly on your website."
+msgstr "This option does not affect header titles displayed directly on your website."
 
 #. translators: %s = Documentation URL in markdown
 #: inc/views/settings/metaboxes/sitemaps.php:156
@@ -697,6 +793,10 @@ msgstr "A title is generated for every page."
 #: inc/views/settings/metaboxes/social.php:345
 msgid "However, for now, these fields seem to have no discernible effect."
 msgstr "However, for now, these fields seem to have no discernible effect."
+
+#: inc/views/settings/metaboxes/social.php:344
+msgid "X (formerly Twitter) claims users will be able to follow and view the profiles of attributed accounts directly from the card when these fields are filled in."
+msgstr "X (formerly Twitter) claims users will be able to follow and view the profiles of attributed accounts directly from the card when these fields are filled in."
 
 #: inc/views/settings/metaboxes/social.php:342
 msgid "Card and Content Attribution"
@@ -1786,6 +1886,11 @@ msgstr "Thank you for updating The SEO Framework! Your website has been upgraded
 msgid "The SEO Framework Team"
 msgstr "The SEO Framework Team"
 
+#. translators: %s = term name
+#: inc/classes/admin/script/loader.class.php:826
+msgid "Select primary %s"
+msgstr "Select primary %s"
+
 #. translators: URLs are in Markdown.
 #: inc/views/sitemap/xsl/footer.php:38
 msgid "Generated by [The SEO Framework](https://theseoframework.com/)"
@@ -1840,6 +1945,11 @@ msgstr "Note: Another Open Graph plugin has been detected. These meta tags might
 msgid "Note: Changes may not appear to have an effect directly because the stylesheet is cached in the browser for 30 minutes."
 msgstr "Note: changes may not appear to have an effect directly because the style sheet is cached in the browser for 30 minutes."
 
+#: inc/views/settings/metaboxes/robots.php:472
+#: inc/views/settings/metaboxes/sitemaps.php:234
+msgid "Note: A robots.txt file has been detected in the root folder of your website, so these settings have no effect."
+msgstr "Note: A robots.txt file has been detected in the root folder of your website, so these settings have no effect."
+
 #: inc/views/settings/metaboxes/sitemaps.php:181
 msgid "Consider lowering this value when the sitemap shows a white screen or notifies you of memory exhaustion."
 msgstr "Consider lowering this value when the sitemap shows a white screen or notifies you of memory exhaustion."
@@ -1847,6 +1957,10 @@ msgstr "Consider lowering this value when the sitemap shows a white screen or no
 #: inc/views/settings/metaboxes/sitemaps.php:170
 msgid "Sitemap Query Limit"
 msgstr "Sitemap Query Limit"
+
+#: inc/views/settings/metaboxes/sitemaps.php:100
+msgid "Note: Another active sitemap plugin has been detected, so the sitemap functionality has been replaced and these settings have no effect."
+msgstr "Note: Another active sitemap plugin has been detected, so the sitemap functionality has been replaced and these settings have no effect."
 
 #: inc/views/settings/metaboxes/sitemaps.php:58
 msgid "Metadata"
@@ -1969,6 +2083,10 @@ msgstr "Search Results for &#8220;%s&#8221;"
 #: inc/classes/meta/description/excerpt.class.php:151
 msgid "Latest posts: %s"
 msgstr "Latest posts: %s"
+
+#: inc/classes/helper/compatibility.class.php:55
+msgid "Multiple SEO plugins have been detected. You should only use one."
+msgstr "Multiple SEO plugins have been detected. You should only use one."
 
 #: inc/classes/admin/settings/plugin.class.php:162
 msgid "Schema.org Settings"
@@ -2629,6 +2747,10 @@ msgstr "Sometimes, your content can get stolen by robots through the WordPress f
 msgid "Content Feed Settings"
 msgstr "Content Feed Settings"
 
+#: inc/views/settings/metaboxes/sitemaps.php:103
+msgid "Note: A sitemap has been detected in the root folder of your website, so these settings have no effect."
+msgstr "Note: A sitemap has been detected in the root folder of your website, so these settings have no effect."
+
 #: inc/views/settings/metaboxes/webmaster.php:88
 msgid "Get the Pinterest verification code."
 msgstr "Get the Pinterest verification code."
@@ -2912,6 +3034,14 @@ msgstr "Indexing"
 #: inc/views/settings/metaboxes/title.php:165
 msgid "General"
 msgstr "General"
+
+#: inc/views/settings/metaboxes/robots.php:82
+msgid "These options can prevent caching of the selected archives and pages. If you enable this, bots are urged not create a cached copy of the selected archives or pages."
+msgstr "These options can prevent caching of the selected archives and pages. If you enable this, bots are urged not create a cached copy of the selected archives or pages."
+
+#: inc/views/settings/metaboxes/robots.php:78
+msgid "These options can prevent links from being followed on the selected archives and pages. If you enable this, the selected archives or pages in-page links will gain no SEO value, including your internal links."
+msgstr "These options can prevent links from being followed on the selected archives and pages. If you enable this, the selected archives or pages in-page links will gain no SEO value, including your internal links."
 
 #: inc/views/settings/metaboxes/robots.php:57
 msgid "Search pages"
