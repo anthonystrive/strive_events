@@ -16,11 +16,6 @@
 
 	hooks.addFilter( 'frm_conditional_logic_field_options', hookNamespace, updateFieldOptions );
 
-	hooks.addFilter( 'frm_fields_with_shortcode_popup', hookNamespace, function( fieldsWithShortcodesBox ) {
-		fieldsWithShortcodesBox.push( 'rte' );
-		return fieldsWithShortcodesBox;
-	});
-
 	hooks.addAction( 'frm_after_delete_field', 'formidable-pro', function( fieldLi ) {
 		const fieldID = getFieldIDFromHTMLID( fieldLi.id );
 		document.querySelector( `a[data-code="${fieldID}"]` )?.closest( '.frm-customize-list' )?.remove();
@@ -605,10 +600,6 @@
 		}
 
 		function appendModalTriggersToRtePlaceholderSettings() {
-			if ( document.getElementById( 'frm_adv_info' ) ) {
-				// Do not make the Smart Values popup if the fields popups is available.
-				return;
-			}
 			const rtePlaceholderDefaults = document.querySelectorAll( '.frm-single-settings.frm-type-rte .frm-default-value-wrapper' );
 			if ( ! rtePlaceholderDefaults.length ) {
 				return;

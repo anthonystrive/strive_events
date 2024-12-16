@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Formidable Forms Pro plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formidable Forms Pro 6.16.3\n"
+"Project-Id-Version: Formidable Forms Pro 6.16.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formidable-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-12-10T14:44:08+00:00\n"
+"POT-Creation-Date: 2024-12-11T13:59:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: formidable-pro\n"
@@ -2398,7 +2398,7 @@ msgstr ""
 #: classes/models/FrmProPageField.php:296
 #: classes/views/frmpro-forms/form_page_options.php:72
 #: classes/views/frmpro-forms/rootline-settings.php:18
-#: js/admin/builder.js:915
+#: js/admin/builder.js:906
 msgid "Page %d"
 msgstr ""
 
@@ -4655,11 +4655,11 @@ msgstr ""
 msgid "Import Application"
 msgstr ""
 
-#: js/admin/builder.js:155
+#: js/admin/builder.js:150
 msgid "Please enter a valid number."
 msgstr ""
 
-#: js/admin/builder.js:161
+#: js/admin/builder.js:156
 msgid "Minimum size cannot be greater than maximum size."
 msgstr ""
 

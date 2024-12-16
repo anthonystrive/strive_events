@@ -11,7 +11,7 @@ class FrmProDb {
 	/**
 	 * @since 3.0.02
 	 */
-	public static $plug_version = '6.16.3';
+	public static $plug_version = '6.16.4';
 
 	/**
 	 * @since 2.3

@@ -10,9 +10,9 @@
 }
 
 .frm-single-settings.frm-type-rte .frm-default-value-wrapper .frmsvg.frm-show-inline-modal {
-	bottom: -5px;
+	bottom: 0;
 	left: auto;
-	right: 10px;
+	right: 0;
 }
 
 #frm-show-fields .wp-editor-wrap {

@@ -2007,6 +2007,13 @@ function frmProFormJS() {
 				if ( isSlimSelect( input ) ) {
 					setSlimValue( input, reset ? defaultVal : '' );
 				} else {
+					if ( ! reset && resetToDefault && input.getAttribute( 'data-placeholder' ) ) {
+						// When a dropdown has no default value, a placeholder option is added.
+						// We want to reset to that, as it works the same as an empty default value.
+						reset      = true;
+						defaultVal = '';
+					}
+
 					if ( ! reset ) {
 						blankSelect = input.selectedIndex === 0 && input.options[ 0 ].text.trim() === '';
 						if ( blankSelect || ( input.selectedIndex === -1 ) ) {
@@ -2018,8 +2025,8 @@ function frmProFormJS() {
 						valueChanged = resetSelectInputToValue( input, defaultVal );
 					}
 
-					var chosenId = input.id.replace( /[^\w]/g, '_' ); // match what the script is doing
-					var autocomplete = document.getElementById( chosenId + '_chosen' );
+					const chosenId     = input.id.replace( /[^\w]/g, '_' ); // Match what the script is doing.
+					const autocomplete = document.getElementById( chosenId + '_chosen' );
 					if ( autocomplete !== null ) {
 						jQuery( input ).trigger( 'chosen:updated' );
 					}
@@ -4129,7 +4136,7 @@ function frmProFormJS() {
 				thisFieldCall: 'input[id^="field_' + fieldKey + '-"]'
 			};
 
-		if ( typeof triggerField !== 'undefined' && triggerField.length ) {
+		if ( typeof triggerField !== 'undefined' && triggerField && triggerField.length ) {
 			totalField = triggerField.closest( 'form' ).find( '#field_' + fieldKey );
 		} else {
 			totalField = jQuery( document.getElementById( 'field_' + fieldKey ) );
@@ -4662,7 +4669,7 @@ function frmProFormJS() {
 				return getOffScreenFieldForName( field );
 			}
 
-			if ( 'undefined' !== typeof field.triggerField && field.triggerField.length ) {
+			if ( 'undefined' !== typeof field.triggerField && field.triggerField && field.triggerField.length ) {
 				calcField = field.triggerField.closest( 'form' ).find( field.thisFieldCall );
 			} else {
 				calcField = jQuery( field.thisFieldCall );
