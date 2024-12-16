@@ -3825,6 +3825,11 @@ class GFFormsModel {
 		return apply_filters( 'gform_is_value_match', $is_match, $field_value, $target_value, $operation, $source_field, $rule );
 	}
 
+	/*
+	 * @deprecated 2.9.1.  Use GFCommon::maybe_format_numeric instead.
+	 *
+	 * @remove-in 3.1
+	 */
 	private static function try_convert_float( $text ) {
 		_deprecated_function( __METHOD__, '2.9.1', 'GFCommon::maybe_format_numeric' );
 
@@ -3851,6 +3856,11 @@ class GFFormsModel {
 		return 0;
 	}
 
+	/*
+	 * @deprecated 2.9.1.  Use GFFormsModel::matches_conditional_operation instead.
+	 *
+	 * @remove-in 3.1
+	 */
 	public static function matches_operation( $val1, $val2, $operation ) {
 		_deprecated_function( __METHOD__, '2.9.1', 'GFFormsModel::matches_conditional_operation' );
 

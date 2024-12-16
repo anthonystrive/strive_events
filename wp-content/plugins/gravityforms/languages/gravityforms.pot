@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gravity Forms 2.9.0.5\n"
+"Project-Id-Version: Gravity Forms 2.9.1\n"
 "Report-Msgid-Bugs-To: https://gravityforms.com/support\n"
 "Last-Translator: Gravity Forms <support@gravityforms.com>\n"
 "Language-Team: Gravity Forms <support@gravityforms.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-12-04T09:59:39+00:00\n"
+"POT-Creation-Date: 2024-12-12T17:02:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: gravityforms\n"
@@ -89,7 +89,7 @@ msgstr ""
 #: entry_detail.php:1297
 #: entry_list.php:875
 #: export.php:1254
-#: forms_model.php:6734
+#: forms_model.php:6744
 #: select_columns.php:196
 msgid "Entry Id"
 msgstr ""
@@ -451,7 +451,7 @@ msgstr ""
 
 #: common.php:5467
 #: common.php:5518
-#: forms_model.php:7147
+#: forms_model.php:7157
 msgid "Thanks for contacting us! We will get in touch with you shortly."
 msgstr ""
 
@@ -930,7 +930,7 @@ msgstr ""
 
 #: common.php:6167
 #: export.php:1255
-#: forms_model.php:6740
+#: forms_model.php:6750
 #: includes/addon/class-gf-addon.php:3158
 #: includes/settings/fields/class-generic-map.php:575
 #: select_columns.php:197
@@ -960,21 +960,21 @@ msgstr ""
 
 #: common.php:6195
 #: export.php:1261
-#: forms_model.php:6746
+#: forms_model.php:6756
 #: select_columns.php:200
 msgid "Payment Status"
 msgstr ""
 
 #: common.php:6200
 #: export.php:1260
-#: forms_model.php:6752
+#: forms_model.php:6762
 #: select_columns.php:203
 msgid "Payment Date"
 msgstr ""
 
 #: common.php:6206
 #: export.php:1259
-#: forms_model.php:6755
+#: forms_model.php:6765
 #: includes/addon/class-gf-payment-addon.php:2639
 #: includes/addon/class-gf-payment-addon.php:2644
 #: select_columns.php:202
@@ -987,7 +987,7 @@ msgstr ""
 
 #: common.php:6214
 #: entry_detail.php:1313
-#: forms_model.php:6758
+#: forms_model.php:6768
 #: includes/webapi/includes/class-gf-api-keys-table.php:28
 #: includes/webapi/webapi.php:403
 #: select_columns.php:204
@@ -1334,7 +1334,7 @@ msgstr ""
 
 #: entry_detail.php:1174
 #: export.php:1258
-#: forms_model.php:6749
+#: forms_model.php:6759
 #: select_columns.php:201
 msgid "Transaction Id"
 msgstr ""
@@ -1370,7 +1370,7 @@ msgstr ""
 
 #: entry_detail.php:1307
 #: export.php:1264
-#: forms_model.php:6737
+#: forms_model.php:6747
 #: includes/addon/class-gf-addon.php:3159
 #: includes/settings/fields/class-generic-map.php:579
 #: select_columns.php:198
@@ -1935,7 +1935,7 @@ msgid "Date Updated"
 msgstr ""
 
 #: export.php:1257
-#: forms_model.php:6743
+#: forms_model.php:6753
 #: includes/addon/class-gf-addon.php:3160
 #: includes/settings/fields/class-generic-map.php:583
 #: select_columns.php:199
@@ -1972,7 +1972,7 @@ msgstr ""
 #: forms_model.php:1939
 #: forms_model.php:1972
 #: forms_model.php:2008
-#: forms_model.php:8410
+#: forms_model.php:8420
 #: includes/api.php:131
 #: includes/api.php:158
 #: includes/api.php:180
@@ -2030,68 +2030,68 @@ msgstr ""
 msgid "Error while saving total field values: %s"
 msgstr ""
 
-#: forms_model.php:6845
-#: forms_model.php:6853
-#: forms_model.php:6858
+#: forms_model.php:6855
+#: forms_model.php:6863
+#: forms_model.php:6868
 #: form_settings.php:276
 msgid "(Required)"
 msgstr ""
 
-#: forms_model.php:7080
-#: forms_model.php:7144
+#: forms_model.php:7090
+#: forms_model.php:7154
 msgid "Default Confirmation"
 msgstr ""
 
-#: forms_model.php:7109
+#: forms_model.php:7119
 msgid "Save and Continue Confirmation"
 msgstr ""
 
-#: forms_model.php:7114
+#: forms_model.php:7124
 msgid "Link to continue editing later"
 msgstr ""
 
-#: forms_model.php:7115
+#: forms_model.php:7125
 msgid "Please use the following link to return and complete this form from any computer."
 msgstr ""
 
-#: forms_model.php:7116
+#: forms_model.php:7126
 msgid "Note: This link will expire after 30 days."
 msgstr ""
 
-#: forms_model.php:7117
+#: forms_model.php:7127
 msgid "Enter your email address if you would like to receive the link via email."
 msgstr ""
 
-#: forms_model.php:7128
+#: forms_model.php:7138
 msgid "Save and Continue Email Sent Confirmation"
 msgstr ""
 
-#: forms_model.php:7133
+#: forms_model.php:7143
 msgid "Success!"
 msgstr ""
 
-#: forms_model.php:7134
+#: forms_model.php:7144
 msgid "The link was sent to the following email address:"
 msgstr ""
 
-#: forms_model.php:8402
+#: forms_model.php:8412
 msgid "Updating the id property is not supported"
 msgstr ""
 
-#: forms_model.php:8406
+#: forms_model.php:8416
 msgid "%s is not a valid feed property"
 msgstr ""
 
-#: forms_model.php:8416
+#: forms_model.php:8426
 msgid "Feed meta should be an associative array or JSON"
 msgstr ""
 
-#: forms_model.php:8433
+#: forms_model.php:8443
 #: includes/api.php:2193
 msgid "There was an error while updating feed id %s"
 msgstr ""
 
-#: forms_model.php:8437
+#: forms_model.php:8447
 #: includes/api.php:2149
 msgid "Feed id %s not found"
 msgstr ""
@@ -9624,6 +9624,10 @@ msgstr ""
 
 #: includes/fields/class-gf-field-list.php:411
 msgid "Remove this row"
+msgstr ""
+
+#: includes/fields/class-gf-field-list.php:468
+msgid ", Row {0}"
 msgstr ""
 
 #: includes/fields/class-gf-field-multiple-choice.php:13

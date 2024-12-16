@@ -1187,9 +1187,9 @@ function gformInitPriceFields(){
 
 function bindProductChangeEvent() {
 	document.addEventListener( 'gform/products/product_field_changed', function( event ) {
-		var productIds = {  formId: event.detail.formId, fieldId: event.detail.fieldId };
+		const productIds = { formId : event.detail.formId, productFieldId : event.detail.productFieldId }
 
-		jQuery(document).trigger('gform_price_change', [productIds, event.detail.htmlInput, this]);
+		jQuery( document ).trigger( 'gform_price_change', [ productIds, event.detail.htmlInput, this ] );
 	} );
 }
 
