@@ -11,7 +11,44 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, featured-images, rtl-language-support, threaded-comments, translation-ready
 */
 
-/* Add your custom styles here */
+/* Gravity Styles */
+
+.gform_wrapper {
+    #gform_1, #gform_2, #gform_3, #gform_4, #gform_5, #gform_6 {
+        .gform_body {
+            .gform_fields {
+                .gfield {
+                    input:not([type="checkbox"]):not([type="radio"]) {
+                        padding: 22px;
+                    }
+                    .textarea, .large, .datepicker, .name_first {
+                        border-radius: 25px;
+                    }
+                    .ginput_complex {
+                        .name_first input, .name_last input {
+                            border-radius: 25px;
+                        }
+                    }
+                }
+            } 
+        }
+    
+        .gform_footer {
+           .button {
+                background: #54595F;
+                color: #fff;
+                border-radius: 10px;
+                padding: 15px 20px;
+                font-size: 1rem;
+                box-shadow: none;
+                &:hover {
+                    background: #333;
+                }
+            }
+        
+        }
+    }
+}
 
 .spc_gftheme_light {
     .gform-field-label {
