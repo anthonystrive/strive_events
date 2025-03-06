@@ -3,7 +3,7 @@
         'name' => 'elementor/elementor-pro',
         'pretty_version' => '3.27.x-dev',
         'version' => '3.27.9999999.9999999-dev',
-        'reference' => '74c537e78dee929df2aa77865c1b4bf95c6bb682',
+        'reference' => 'd3f369f6f14f326271830c3c709b37f842e49a69',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'elementor/elementor-pro' => array(
             'pretty_version' => '3.27.x-dev',
             'version' => '3.27.9999999.9999999-dev',
-            'reference' => '74c537e78dee929df2aa77865c1b4bf95c6bb682',
+            'reference' => 'd3f369f6f14f326271830c3c709b37f842e49a69',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
