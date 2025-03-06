@@ -49,7 +49,7 @@ function my_lost_password_page( $lostpassword_url ) {
 function my_login_logo() { ?>
     <style type="text/css">
         #login h1 a, .login h1 a {
-        background-image: url(<?php echo site_url(); ?>/images/strivelogo.png);
+        background-image: url(<?php echo site_url(); ?>/images/StriveLogo.png);
 		height:100px;
 		width:100px;
 		background-size: 100px 100px;
