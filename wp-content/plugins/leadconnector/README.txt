@@ -4,7 +4,7 @@ Tags: crm, lead connector
 Requires at least: 5.0
 Tested up to: 6.5.3
 Requires PHP: 5.6
-Stable tag: 2.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,17 @@ The LeadConnector plugin helps you install the text to chat widget to your wordp
 5. View and Manage All Your Pages
 
 == Changelog ==
+
+= 3.0.4 - 2025-02-26 =
+* Performance Fix: Resolved Performance issues for website which had stale crons 
+
+= 3.0.3 - 2025-02-24 =
+* Security Update: Added Sanitization and Escaping for all the parameters
+= 3.0 - 2025-02-15 =
+* General Fix: Improved Cron Job Scheduling
+
+= 2.0.5- 2025-02-15 =
+* General Fix: Resolved Chat Widget Getting Disabled Issue
 
 = 2.0.3- 2025-02-11 =
 * General Fix: Resolved Errors 
