@@ -35,17 +35,6 @@ function hello_elementor_child_scripts_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 
-// Filter & Function to rename the WordPress logout URL
-add_filter( 'logout_url', 'my_logout_page', 10, 2 );
-function my_logout_page( $logout_url) {
-    return home_url( '/strive-dashboard.php');  
-}
-// Filter & Function to rename Lost Password URL
-add_filter( 'lostpassword_url', 'my_lost_password_page', 10, 2 );
-function my_lost_password_page( $lostpassword_url ) {
-    return home_url( '/strive-dashboard.php?action=lostpassword'); 
-}
-
 function my_login_logo() { ?>
     <style type="text/css">
         #login h1 a, .login h1 a {
