@@ -59,6 +59,7 @@ function asenha_register_admin_menu() {
  * @since 1.0.0
  */
 function asenha_add_settings_page() {
+    $options = get_option( ASENHA_SLUG_U, array() );
     ?>
 	<div class="wrap asenha">
 
@@ -75,6 +76,9 @@ function asenha_add_settings_page() {
 					<?php 
     ?>
 				</h1>
+				<input id="module-search-input" type="search" placeholder="<?php 
+    echo esc_attr__( 'Search...', 'admin-site-enhancements' );
+    ?>" />
 				<!-- <a href="https://wordpress.org/plugins/admin-site-enhancements/" target="_blank" class="asenha-header-action"><span>&#8505;</span> <?php 
     // esc_html_e( 'Info', 'admin-site-enhancements' );
     ?></a> -->
@@ -125,13 +129,7 @@ function asenha_add_settings_page() {
 
 		<div class="asenha-body">
 			<?php 
-    $current_month = intval( date( 'n', time() ) );
-    // n is for numeric value of month, 1 to 12
-    if ( $current_month >= 10 ) {
-        $is_yearend_promo_period = true;
-    } else {
-        $is_yearend_promo_period = false;
-    }
+    $is_yearend_promo_period = is_yearend_promo_period();
     ?>
 			<?php 
     if ( $is_yearend_promo_period ) {
@@ -155,6 +153,20 @@ function asenha_add_settings_page() {
         echo esc_html__( 'Get It Now', 'admin-site-enhancements' );
         ?></a>
 					<a href="#" id="dismiss-promo-nudge" class="asenha-promo-nudge__dismiss">
+						<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M24 2.4L21.6 0L12 9.6L2.4 0L0 2.4L9.6 12L0 21.6L2.4 24l9.6-9.6l9.6 9.6l2.4-2.4l-9.6-9.6z"/></svg>
+					</a>
+				</div>
+				<?php 
+    } else {
+        ?>
+				<div class="asenha-upgrade-nudge" style="display: none;">
+					<div class="asenha-upgrade-nudge__message"><?php 
+        echo esc_html__( 'Lifetime Deal (LTD) is available for the Pro version of ASE.', 'admin-site-enhancements' );
+        ?></div>
+					<a href="https://www.wpase.com/upgrade-ndg" class="button asenha-upgrade-nudge__button" target="_blank"><?php 
+        echo esc_html__( 'Find Out More', 'admin-site-enhancements' );
+        ?></a>
+					<a href="#" id="dismiss-upgrade-nudge" class="asenha-upgrade-nudge__dismiss">
 						<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M24 2.4L21.6 0L12 9.6L2.4 0L0 2.4L9.6 12L0 21.6L2.4 24l9.6-9.6l9.6 9.6l2.4-2.4l-9.6-9.6z"/></svg>
 					</a>
 				</div>
@@ -248,45 +260,48 @@ function asenha_add_settings_page() {
     // https://icon-sets.iconify.design/iconoir/tools/
     $icon_utilities = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="m10.05 10.607l-7.07 7.07a2 2 0 0 0 0 2.83v0a2 2 0 0 0 2.828 0l7.07-7.072m4.315.365l3.878 3.878a2 2 0 0 1 0 2.828v0a2 2 0 0 1-2.828 0l-6.209-6.208M6.733 5.904L4.61 6.61L2.49 3.075l1.414-1.414L7.44 3.782l-.707 2.122Zm0 0l2.83 2.83"/><path d="M10.05 10.607c-.844-2.153-.679-4.978 1.061-6.718c1.74-1.74 4.95-2.121 6.717-1.06l-3.04 3.04l-.283 3.111l3.111-.282l3.04-3.041c1.062 1.768.68 4.978-1.06 6.717c-1.74 1.74-4.564 1.905-6.717 1.061"/></g></svg>';
     ?>
-					    <input id="tab-content-management" type="radio" name="tabs" checked><label for="tab-content-management"><?php 
+					    <input id="tab-content-management" type="radio" name="tabs" checked><label for="tab-content-management" class="modules-tab"><?php 
     echo wp_kses( $icon_content_management, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Content Management', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-admin-interface" type="radio" name="tabs"><label for="tab-admin-interface"><?php 
+					    <input id="tab-admin-interface" type="radio" name="tabs"><label for="tab-admin-interface" class="modules-tab"><?php 
     echo wp_kses( $icon_admin_interface, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Admin Interface', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-login-logout" type="radio" name="tabs"><label for="tab-login-logout"><?php 
+					    <input id="tab-login-logout" type="radio" name="tabs"><label for="tab-login-logout" class="modules-tab"><?php 
     echo wp_kses( $icon_login_logout, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Log In/Out | Register', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-custom-code" type="radio" name="tabs"><label for="tab-custom-code"><?php 
+					    <input id="tab-custom-code" type="radio" name="tabs"><label for="tab-custom-code" class="modules-tab"><?php 
     echo wp_kses( $icon_custom_code, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Custom Code', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-disable-components" type="radio" name="tabs"><label for="tab-disable-components"><?php 
+					    <input id="tab-disable-components" type="radio" name="tabs"><label for="tab-disable-components" class="modules-tab"><?php 
     echo wp_kses( $icon_disable_components, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Disable Components', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-security" type="radio" name="tabs"><label for="tab-security"><?php 
+					    <input id="tab-security" type="radio" name="tabs"><label for="tab-security" class="modules-tab"><?php 
     echo wp_kses( $icon_security, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Security', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-optimizations" type="radio" name="tabs"><label for="tab-optimizations"><?php 
+					    <input id="tab-optimizations" type="radio" name="tabs"><label for="tab-optimizations" class="modules-tab"><?php 
     echo wp_kses( $icon_optimizations, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Optimizations', 'admin-site-enhancements' );
     ?></span></label>
-					    <input id="tab-utilities" type="radio" name="tabs"><label for="tab-utilities"><?php 
+					    <input id="tab-utilities" type="radio" name="tabs"><label for="tab-utilities" class="modules-tab"><?php 
     echo wp_kses( $icon_utilities, get_kses_with_svg_ruleset() );
     ?><span><?php 
     echo esc_html__( 'Utilities', 'admin-site-enhancements' );
+    ?></span></label>
+					    <label for="tab-search" class="search-tab" style="display:none;height:52px;"><span><?php 
+    echo esc_html__( 'Search results:', 'admin-site-enhancements' );
     ?></span></label>
 					</div>
 					<div class="asenha-tab-contents">
@@ -397,6 +412,22 @@ function asenha_add_settings_page() {
         }
         update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
     }
+}
+
+/**
+ * Check whether it's the year-end promo period
+ * 
+ * @since 7.8.11
+ */
+function is_yearend_promo_period() {
+    $current_month = intval( date( 'n', time() ) );
+    // n is for numeric value of month, 1 to 12
+    if ( $current_month >= 10 ) {
+        $is_yearend_promo_period = true;
+    } else {
+        $is_yearend_promo_period = false;
+    }
+    return $is_yearend_promo_period;
 }
 
 /**
@@ -596,6 +627,7 @@ function asenha_admin_scripts(  $hook_suffix  ) {
             false
         );
         wp_localize_script( 'asenha-admin-page', 'adminPageVars', array(
+            'nonce'                         => wp_create_nonce( 'asenha-' . get_current_user_id() ),
             'siteUrl'                       => get_site_url(),
             'wpcontentUrl'                  => content_url(),
             'mediaFrameTitle'               => __( 'Select an Image', 'admin-site-enhancements' ),
@@ -835,6 +867,7 @@ function asenha_admin_scripts(  $hook_suffix  ) {
     }
     $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
     $hide_promo_nudge = false;
+    $is_yearend_promo_period = is_yearend_promo_period();
     // Pass on ASENHA stats to admin-page.js to determine whether to show support nudge
     $current_date = date( 'Y-m-d', time() );
     $show_support_nudge = false;
@@ -897,12 +930,13 @@ function asenha_admin_scripts(  $hook_suffix  ) {
         $first_save_date = ( isset( $asenha_stats['first_save_date'] ) ? $asenha_stats['first_save_date'] : '' );
         $last_save_date = ( isset( $asenha_stats['last_save_date'] ) ? $asenha_stats['last_save_date'] : '' );
         $asenha_stats_localized = array(
-            'firstSaveDate'    => $first_save_date,
-            'lastSaveDate'     => $last_save_date,
-            'saveCount'        => $save_count,
-            'hideUpgradeNudge' => $hide_upgrade_nudge,
-            'hidePromoNudge'   => $hide_promo_nudge,
-            'showSupportNudge' => $show_support_nudge,
+            'firstSaveDate'        => $first_save_date,
+            'lastSaveDate'         => $last_save_date,
+            'saveCount'            => $save_count,
+            'isYearEndPromoPeriod' => $is_yearend_promo_period,
+            'hideUpgradeNudge'     => $hide_upgrade_nudge,
+            'hidePromoNudge'       => $hide_promo_nudge,
+            'showSupportNudge'     => $show_support_nudge,
         );
     }
     wp_localize_script( 'asenha-admin-page', 'asenhaStats', $asenha_stats_localized );
@@ -1109,19 +1143,21 @@ function is_asenha() {
  * @since 5.2.7
  */
 function asenha_have_supported() {
-    if ( isset( $_REQUEST ) ) {
-        $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
-        $asenha_stats['have_supported'] = true;
-        $asenha_stats['support_nudge_dismissed'] = true;
-        $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
-        if ( $success ) {
-            echo json_encode( array(
-                'success' => true,
-            ) );
-        } else {
-            echo json_encode( array(
-                'success' => false,
-            ) );
+    if ( isset( $_REQUEST ) && current_user_can( 'manage_options' ) ) {
+        if ( wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'asenha-' . get_current_user_id() ) ) {
+            $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
+            $asenha_stats['have_supported'] = true;
+            $asenha_stats['support_nudge_dismissed'] = true;
+            $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
+            if ( $success ) {
+                echo json_encode( array(
+                    'success' => true,
+                ) );
+            } else {
+                echo json_encode( array(
+                    'success' => false,
+                ) );
+            }
         }
     }
 }
@@ -1132,20 +1168,22 @@ function asenha_have_supported() {
  * @since 5.8.2
  */
 function asenha_dismiss_upgrade_nudge() {
-    if ( isset( $_REQUEST ) ) {
-        $current_date = date( 'Y-m-d', time() );
-        $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
-        $asenha_stats['upgrade_nudge_dismissed'] = true;
-        $asenha_stats['upgrade_nudge_dismissed_date'] = $current_date;
-        $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
-        if ( $success ) {
-            echo json_encode( array(
-                'success' => true,
-            ) );
-        } else {
-            echo json_encode( array(
-                'success' => false,
-            ) );
+    if ( isset( $_REQUEST ) && current_user_can( 'manage_options' ) ) {
+        if ( wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'asenha-' . get_current_user_id() ) ) {
+            $current_date = date( 'Y-m-d', time() );
+            $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
+            $asenha_stats['upgrade_nudge_dismissed'] = true;
+            $asenha_stats['upgrade_nudge_dismissed_date'] = $current_date;
+            $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
+            if ( $success ) {
+                echo json_encode( array(
+                    'success' => true,
+                ) );
+            } else {
+                echo json_encode( array(
+                    'success' => false,
+                ) );
+            }
         }
     }
 }
@@ -1156,20 +1194,22 @@ function asenha_dismiss_upgrade_nudge() {
  * @since 7.5.1
  */
 function asenha_dismiss_promo_nudge() {
-    if ( isset( $_REQUEST ) ) {
-        $current_date = date( 'Y-m-d', time() );
-        $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
-        $asenha_stats['promo_nudge_dismissed'] = true;
-        $asenha_stats['promo_nudge_dismissed_date'] = $current_date;
-        $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
-        if ( $success ) {
-            echo json_encode( array(
-                'success' => true,
-            ) );
-        } else {
-            echo json_encode( array(
-                'success' => false,
-            ) );
+    if ( isset( $_REQUEST ) && current_user_can( 'manage_options' ) ) {
+        if ( wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'asenha-' . get_current_user_id() ) ) {
+            $current_date = date( 'Y-m-d', time() );
+            $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
+            $asenha_stats['promo_nudge_dismissed'] = true;
+            $asenha_stats['promo_nudge_dismissed_date'] = $current_date;
+            $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
+            if ( $success ) {
+                echo json_encode( array(
+                    'success' => true,
+                ) );
+            } else {
+                echo json_encode( array(
+                    'success' => false,
+                ) );
+            }
         }
     }
 }
@@ -1180,18 +1220,20 @@ function asenha_dismiss_promo_nudge() {
  * @since 5.2.7
  */
 function asenha_dismiss_support_nudge() {
-    if ( isset( $_REQUEST ) ) {
-        $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
-        $asenha_stats['support_nudge_dismissed'] = true;
-        $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
-        if ( $success ) {
-            echo json_encode( array(
-                'success' => true,
-            ) );
-        } else {
-            echo json_encode( array(
-                'success' => false,
-            ) );
+    if ( isset( $_REQUEST ) && current_user_can( 'manage_options' ) ) {
+        if ( wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'asenha-' . get_current_user_id() ) ) {
+            $asenha_stats = get_option( ASENHA_SLUG_U . '_stats', array() );
+            $asenha_stats['support_nudge_dismissed'] = true;
+            $success = update_option( ASENHA_SLUG_U . '_stats', $asenha_stats, false );
+            if ( $success ) {
+                echo json_encode( array(
+                    'success' => true,
+                ) );
+            } else {
+                echo json_encode( array(
+                    'success' => false,
+                ) );
+            }
         }
     }
 }

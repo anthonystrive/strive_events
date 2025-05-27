@@ -26,9 +26,10 @@ class Settings_Sanitization {
         ;
         $roles = $wp_roles->get_names();
         $options_extra = get_option( ASENHA_SLUG_U . '_extra', array() );
-        if ( false === $options_extra ) {
-            add_option( ASENHA_SLUG_U . '_extra', array(), true );
-        }
+        // if ( false === $options_extra ) {
+        // 	add_option( ASENHA_SLUG_U . '_extra', array(), true );
+        // }
+        $common_methods = new Common_Methods();
         // Content Duplication
         if ( !isset( $options['enable_duplication'] ) ) {
             $options['enable_duplication'] = false;
@@ -182,6 +183,10 @@ class Settings_Sanitization {
                     $options['hide_admin_bar_for'][$role_slug] = false;
                 }
                 $options['hide_admin_bar_for'][$role_slug] = ( 'on' == $options['hide_admin_bar_for'][$role_slug] ? true : false );
+                if ( !isset( $options['hide_admin_bar_always_show_for_admins'] ) ) {
+                    $options['hide_admin_bar_always_show_for_admins'] = false;
+                }
+                $options['hide_admin_bar_always_show_for_admins'] = ( 'on' == $options['hide_admin_bar_always_show_for_admins'] ? true : false );
             }
         }
         // Wider Admin Menu
@@ -453,7 +458,7 @@ class Settings_Sanitization {
         if ( !isset( $options['head_code'] ) ) {
             $options['head_code'] = '';
         }
-        $options['head_code'] = ( !empty( $options['head_code'] ) ? $options['head_code'] : '' );
+        $options['head_code'] = ( !empty( $options['head_code'] ) ? $common_methods->sanitize_html_js_css_code( $options['head_code'] ) : '' );
         if ( !isset( $options['body_code_priority'] ) ) {
             $options['body_code_priority'] = 10;
         }
@@ -461,7 +466,7 @@ class Settings_Sanitization {
         if ( !isset( $options['body_code'] ) ) {
             $options['body_code'] = '';
         }
-        $options['body_code'] = ( !empty( $options['body_code'] ) ? $options['body_code'] : '' );
+        $options['body_code'] = ( !empty( $options['body_code'] ) ? $common_methods->sanitize_html_js_css_code( $options['body_code'] ) : '' );
         if ( !isset( $options['footer_code_priority'] ) ) {
             $options['footer_code_priority'] = 10;
         }
@@ -469,7 +474,7 @@ class Settings_Sanitization {
         if ( !isset( $options['footer_code'] ) ) {
             $options['footer_code'] = '';
         }
-        $options['footer_code'] = ( !empty( $options['footer_code'] ) ? $options['footer_code'] : '' );
+        $options['footer_code'] = ( !empty( $options['footer_code'] ) ? $common_methods->sanitize_html_js_css_code( $options['footer_code'] ) : '' );
         // =================================================================
         // DISABLE COMPONENTS
         // =================================================================

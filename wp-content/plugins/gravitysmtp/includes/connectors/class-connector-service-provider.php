@@ -45,6 +45,7 @@ use Gravity_Forms\Gravity_SMTP\Models\Hydrators\Hydrator_Factory;
 use Gravity_Forms\Gravity_SMTP\Models\Log_Details_Model;
 use Gravity_Forms\Gravity_SMTP\Models\Notifications_Model;
 use Gravity_Forms\Gravity_SMTP\Connectors\Oauth_Data_Handler;
+use Gravity_Forms\Gravity_SMTP\Utils\Booliesh;
 use Gravity_Forms\Gravity_SMTP\Utils\Recipient;
 use Gravity_Forms\Gravity_Tools\Logging\DB_Logging_Provider;
 use Gravity_Forms\Gravity_Tools\Updates\Updates_Service_Provider;
@@ -524,59 +525,6 @@ class Connector_Service_Provider extends Config_Service_Provider {
 			return $data;
 		} );
 
-		/**
-		 * When PHP Mail connector is used, wp_mail() is called. This ensures that the From settings
-		 * in the Integration are respected when sending via this method.
-		 *
-		 * @since 1.1
-		 *
-		 * @return array
-		 */
-		add_filter( 'wp_mail', function ( $atts ) use ( $container ) {
-			$type = $container->get( self::DATA_STORE_ROUTER )->get_connector_status_of_type( Connector_Status_Enum::PRIMARY, '' );
-
-			if ( $type !== 'phpmail' ) {
-				return $atts;
-			}
-
-			$factory   = $container->get( self::CONNECTOR_FACTORY );
-			$connector = $factory->create( $type );
-
-			return $connector->update_wp_mail_froms( $atts );
-		}, - 10, 1 );
-
-		add_action( 'phpmailer_init', function ( &$phpmailer ) use ( $container ) {
-			$type = $container->get( self::DATA_STORE_ROUTER )->get_connector_status_of_type( Connector_Status_Enum::PRIMARY, '' );
-
-			if ( $type !== 'phpmail' ) {
-				return;
-			}
-
-			$factory   = $container->get( self::CONNECTOR_FACTORY );
-			$connector = $factory->create( $type );
-
-			$connector->update_sender( $phpmailer );
-		}, 11 );
-
-		/**
-		 * If wp_mail() is being called, it means we likely don't have a primary or backup connector configured. Catch
-		 * that case and log details.
-		 *
-		 * @since 1.1
-		 *
-		 * @return array
-		 */
-		add_filter( 'wp_mail', function ( $atts ) use ( $container ) {
-			$primary = $container->get( self::DATA_STORE_ROUTER )->get_connector_status_of_type( Connector_Status_Enum::PRIMARY, false );
-			$backup  = $container->get( self::DATA_STORE_ROUTER )->get_connector_status_of_type( Connector_Status_Enum::BACKUP, false );
-
-			if ( ! $primary && ! $backup ) {
-				$logger = $container->get( Logging_Service_Provider::DEBUG_LOGGER );
-				$logger->log_debug( __( 'No Primary or Backup connections enabled. Using wp_mail() to send message.', 'gravitysmtp' ) );
-			}
-
-			return $atts;
-		}, - 10, 1 );
 	}
 
 	private function register_connector_data() {
@@ -593,13 +541,14 @@ class Connector_Service_Provider extends Config_Service_Provider {
 		}
 
 		$plugin_data_store = $this->container->get( self::DATA_STORE_PLUGIN_OPTS );
-		$should_display    = $plugin_data_store->get( Save_Plugin_Settings_Endpoint::PARAM_SETUP_WIZARD_SHOULD_DISPLAY, 'config', 'true' ) === 'true';
+		$should_display    = Booliesh::get( $plugin_data_store->get( Save_Plugin_Settings_Endpoint::PARAM_SETUP_WIZARD_SHOULD_DISPLAY, 'config', 'true' ) );
 
 		$should_register = $should_display ? strpos( $page, 'gravitysmtp-' ) !== false : in_array( $page, array(
-			'gravitysmtp-settings',
 			'gravitysmtp-activity-log',
-			'gravitysmtp-tools',
-			'gravitysmtp-dashboard'
+			'gravitysmtp-dashboard',
+			'gravitysmtp-settings',
+			'gravitysmtp-suppression',
+			'gravitysmtp-tools'
 		) );
 
 		if ( $is_ajax ) {

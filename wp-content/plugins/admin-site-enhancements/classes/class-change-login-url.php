@@ -131,13 +131,15 @@ class Change_Login_URL {
      */
     public function prevent_redirect_to_custom_login_url() {
         $url_input = sanitize_text_field( $_SERVER['REQUEST_URI'] );
+        $options = get_option( ASENHA_SLUG_U );
+        $custom_login_slug = $options['custom_login_slug'];
         // Make sure $url_input ends with /
         if ( false !== strpos( $url_input, $custom_login_slug ) ) {
             if ( substr( $url_input, -1 ) != '/' ) {
                 $url_input = $url_input . '/';
             }
         }
-        if ( false === strpos( $url_input, '/' . $custom_login_slug . '/' ) && isset( $_GET['gf_page'] ) && !is_user_logged_in() ) {
+        if ( false === strpos( $url_input, '/' . $custom_login_slug . '/' ) && 'GET' === $_SERVER['REQUEST_METHOD'] && isset( $_GET['gf_page'] ) && !is_user_logged_in() && !wp_doing_ajax() ) {
             wp_safe_redirect( site_url() );
             exit;
         }

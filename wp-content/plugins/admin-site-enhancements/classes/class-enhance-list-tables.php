@@ -73,9 +73,9 @@ class Enhance_List_Tables {
         if ( 'asenha-featured-image' === $column_name ) {
             if ( has_post_thumbnail( $id ) ) {
                 $size = 'thumbnail';
-                echo get_the_post_thumbnail( $id, $size, '' );
+                echo '<a href="' . get_edit_post_link( $id ) . '">' . get_the_post_thumbnail( $id, $size, '' ) . '</a>';
             } else {
-                echo '<img src="' . esc_url( plugins_url( 'assets/img/default_featured_image.jpg', __DIR__ ) ) . '" />';
+                echo '<a href="' . get_edit_post_link( $id ) . '"><img src="' . esc_url( plugins_url( 'assets/img/default_featured_image.jpg', __DIR__ ) ) . '" /></a>';
             }
         }
     }
@@ -129,7 +129,7 @@ class Enhance_List_Tables {
      */
     public function add_excerpt( $column_name, $id ) {
         if ( 'asenha-excerpt' === $column_name ) {
-            $excerpt = get_the_excerpt( $id );
+            $excerpt = wp_strip_all_tags( get_the_excerpt( $id ) );
             // about 310 characters
             $excerpt = substr( $excerpt, 0, 160 );
             // truncate to 160 characters
@@ -189,7 +189,8 @@ class Enhance_List_Tables {
      */
     public function show_last_modified_datetime( $column_name, $id ) {
         if ( 'asenha-last-modified' == $column_name ) {
-            echo '<span class="last-modified-timestamp">' . get_the_modified_date( 'Y/m/d' ) . '<br />' . get_the_modified_time( 'g:i a' ) . '</span>';
+            $modified_date_time_unix = strtotime( get_the_modified_date( 'F j, Y' ) . ' ' . get_the_modified_time( 'H:i:s' ) );
+            echo '<span class="last-modified-timestamp">' . wp_date( get_option( 'date_format' ), $modified_date_time_unix ) . '<br />' . wp_date( get_option( 'time_format' ), $modified_date_time_unix ) . '</span>';
         }
     }
 

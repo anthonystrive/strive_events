@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Themes - Hello Elementor package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2024-07-04 03:14:06+0000\n"
+"PO-Revision-Date: 2025-04-25 19:56:37+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,381 +23,337 @@ msgstr "Hello Elementor is a lightweight and minimalist WordPress theme that was
 msgid "Hello Elementor"
 msgstr "Hello Elementor"
 
-#: includes/elementor-functions.php:225
+#: includes/settings/settings-footer.php:669
+msgid "Text"
+msgstr "Text"
+
+#: includes/settings/settings-footer.php:447
+#: includes/settings/settings-header.php:449
+msgid "Hover"
+msgstr "Hover"
+
+#: includes/settings/settings-footer.php:155
+#: includes/settings/settings-header.php:140
+msgid "Below"
+msgstr "Below"
+
+#: includes/settings/settings-footer.php:159
+#: includes/settings/settings-header.php:144
+msgid "After"
+msgstr "After"
+
+#: includes/elementor-functions.php:224
 msgid "Learn More"
 msgstr "Learn More"
 
-#: includes/customizer-functions.php:18 includes/elementor-functions.php:219
+#: includes/customizer-functions.php:17 includes/elementor-functions.php:218
 msgid "Header & Footer"
 msgstr "Header & Footer"
 
-#: includes/customizer/customizer-action-links.php:99
-#: assets/js/hello-admin.js:199
+#: includes/customizer/customizer-action-links.php:89
 msgid "Start Designing"
 msgstr "Start Designing"
 
-#: includes/settings/settings-footer.php:21
+#: includes/settings/settings-footer.php:23
 msgid "Hello Theme Footer"
 msgstr "Hello Theme Footer"
 
-#: includes/settings/settings-header.php:22
+#: includes/settings/settings-header.php:24
 msgid "Hello Theme Header"
 msgstr "Hello Theme Header"
 
-#: includes/customizer/customizer-action-links.php:87
-#: assets/js/hello-admin.js:189
+#: includes/customizer/customizer-action-links.php:77
 msgid "Style using Elementor"
 msgstr "Style using Elementor"
 
-#: includes/customizer/customizer-action-links.php:97
-#: assets/js/hello-admin.js:197
+#: includes/customizer/customizer-action-links.php:87
 msgid "Style cross-site header & footer"
 msgstr "Style cross-site header & footer"
 
-#: includes/customizer/customizer-action-links.php:98
-#: assets/js/hello-admin.js:198
+#: includes/customizer/customizer-action-links.php:88
 msgid "Customize your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 msgstr "Customise your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 
-#: includes/elementor-functions.php:223
+#: includes/elementor-functions.php:222
 msgid "Customize and style the builtin Hello Theme’s cross-site header & footer from the Elementor \"Site Settings\" panel."
 msgstr "Customise and style the built in Hello Theme’s cross-site header & footer from the Elementor \"Site Settings\" panel."
 
-#: includes/admin-functions.php:33
-msgid "The Hello Theme is a lightweight starter theme that works perfectly with the Elementor award-winning site builder plugin."
-msgstr "The Hello Theme is a lightweight starter theme that works perfectly with the Elementor award-winning site builder plugin."
-
 #. translators: %s: Link that opens the theme settings page.
-#: includes/settings/settings-footer.php:102
-#: includes/settings/settings-header.php:88
+#: includes/settings/settings-footer.php:105
+#: includes/settings/settings-header.php:91
 msgid "Note: Hiding all the elements, only hides them visually. To disable them completely go to <a href=\"%s\">Theme Settings</a> ."
 msgstr "Note: Hiding all the elements, only hides them visually. To disable them completely go to <a href=\"%s\">Theme Settings</a> ."
 
-#: includes/admin-functions.php:40
-msgid "Once you activate the plugin, you are only one click away from building an amazing website."
-msgstr "Once you activate the plugin, you are only one click away from building an amazing website."
-
-#: includes/admin-functions.php:49
-msgid "Once you download and activate the plugin, you are only one click away from building an amazing website."
-msgstr "Once you download and activate the plugin, you are only one click away from building an amazing website."
-
-#: includes/customizer/customizer-action-links.php:89
-#: assets/js/hello-admin.js:191
+#: includes/customizer/customizer-action-links.php:79
 msgid "Activate header & footer experiment"
 msgstr "Activate header & footer experiment"
 
-#: includes/customizer/customizer-action-links.php:59
-#: includes/customizer/customizer-action-links.php:78
-#: assets/js/hello-admin.js:174 assets/js/hello-admin.js:182
+#: includes/customizer/customizer-action-links.php:49
+#: includes/customizer/customizer-action-links.php:68
 msgid "Create cross-site header & footer using Elementor."
 msgstr "Create cross-site header & footer using Elementor."
 
-#: includes/customizer/customizer-action-links.php:88
-#: assets/js/hello-admin.js:190
+#: includes/customizer/customizer-action-links.php:78
 msgid "Design your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 msgstr "Design your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 
-#: includes/settings-functions.php:19
-msgid "Theme Settings"
-msgstr "Theme Settings"
-
-#: includes/settings-functions.php:18 assets/js/hello-admin.js:140
-#: assets/js/hello-admin.js:234
-msgid "Hello Theme Settings"
-msgstr "Hello Theme Settings"
-
 #. translators: %s: Link that opens Elementor's "Site Identity" panel.
-#: includes/settings/settings-footer.php:375
-#: includes/settings/settings-header.php:365
-#: includes/settings/settings-header.php:382
+#: includes/settings/settings-footer.php:323
+#: includes/settings/settings-header.php:325
 msgid "Go to <a href=\"%s\">Site Identity</a> to manage your site's title"
 msgstr "Go to <a href=\"%s\">Site Identity</a> to manage your site's title"
 
-#: includes/admin-functions.php:137
-msgid "Explore Elementor Site Builder Plugin"
-msgstr "Explore Elementor Site Builder Plugin"
-
-#: includes/settings/settings-footer.php:594
-#: includes/settings/settings-header.php:628
-msgid "Upgrade"
-msgstr "Upgrade"
-
-#: header.php:31
+#: header.php:30
 msgid "Skip to content"
 msgstr "Skip to content"
 
-#: includes/settings/settings-footer.php:54
-#: includes/settings/settings-footer.php:66
-#: includes/settings/settings-footer.php:78
-#: includes/settings/settings-footer.php:90
-#: includes/settings/settings-header.php:55
-#: includes/settings/settings-header.php:66
-#: includes/settings/settings-header.php:77
+#: includes/settings/settings-footer.php:56
+#: includes/settings/settings-footer.php:68
+#: includes/settings/settings-footer.php:80
+#: includes/settings/settings-footer.php:92
+#: includes/settings/settings-header.php:57
+#: includes/settings/settings-header.php:68
+#: includes/settings/settings-header.php:79
 msgid "Show"
 msgstr "Show"
 
-#: includes/settings/settings-footer.php:55
-#: includes/settings/settings-footer.php:67
-#: includes/settings/settings-footer.php:79
-#: includes/settings/settings-footer.php:91
-#: includes/settings/settings-header.php:56
-#: includes/settings/settings-header.php:67
-#: includes/settings/settings-header.php:78
+#: includes/settings/settings-footer.php:57
+#: includes/settings/settings-footer.php:69
+#: includes/settings/settings-footer.php:81
+#: includes/settings/settings-footer.php:93
+#: includes/settings/settings-header.php:58
+#: includes/settings/settings-header.php:69
+#: includes/settings/settings-header.php:80
 msgid "Hide"
 msgstr "Hide"
 
-#: includes/settings/settings-footer.php:76
-#: includes/settings/settings-footer.php:444
-#: includes/settings/settings-footer.php:472
-#: includes/settings/settings-header.php:75
-#: includes/settings/settings-header.php:458
-#: includes/settings/settings-header.php:493
-#: template-parts/dynamic-header.php:65
+#: includes/settings/settings-footer.php:78
+#: includes/settings/settings-footer.php:563
+#: includes/settings/settings-footer.php:608
+#: includes/settings/settings-header.php:77
+#: includes/settings/settings-header.php:572
+#: includes/settings/settings-header.php:624
 msgid "Menu"
 msgstr "Menu"
 
-#: includes/settings/settings-footer.php:298
-#: includes/settings/settings-header.php:300
+#: includes/settings/settings-footer.php:337
+#: includes/settings/settings-header.php:339
 msgid "Type"
 msgstr "Type"
 
-#: includes/settings/settings-footer.php:302
-#: includes/settings/settings-header.php:304
+#: includes/settings/settings-footer.php:341
+#: includes/settings/settings-header.php:343
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/settings/settings-header.php:541
+#: includes/settings/settings-header.php:662
 msgid "None"
 msgstr "None"
 
-#: includes/settings/settings-footer.php:208
-#: includes/settings/settings-header.php:193
+#: includes/settings/settings-footer.php:211
+#: includes/settings/settings-header.php:196
 msgid "Width"
 msgstr "Width"
 
-#: includes/settings/settings-footer.php:210
-#: includes/settings/settings-header.php:195
+#: includes/settings/settings-footer.php:213
+#: includes/settings/settings-header.php:198
 msgid "Boxed"
 msgstr "Boxed"
 
-#: includes/settings/settings-footer.php:303
-#: includes/settings/settings-header.php:305
+#: includes/settings/settings-footer.php:342
+#: includes/settings/settings-header.php:344
 msgid "Title"
 msgstr "Title"
 
-#: includes/settings/settings-footer.php:492
-#: includes/settings/settings-header.php:560
+#: includes/settings/settings-footer.php:618
+#: includes/settings/settings-header.php:681
 msgid "Color"
 msgstr "Colour"
 
-#: functions.php:30 includes/settings/settings-header.php:45
+#: functions.php:42 includes/settings/settings-header.php:47
 msgid "Header"
 msgstr "Header"
 
-#: functions.php:31 includes/settings/settings-footer.php:44
+#: functions.php:43 includes/settings/settings-footer.php:46
 msgid "Footer"
 msgstr "Footer"
 
-#: includes/settings/settings-footer.php:119
-#: includes/settings/settings-header.php:104
+#: includes/settings/settings-footer.php:122
+#: includes/settings/settings-header.php:107
 msgid "Layout"
 msgstr "Layout"
 
-#: includes/settings/settings-footer.php:64
-#: includes/settings/settings-footer.php:392
-#: includes/settings/settings-header.php:64
-#: includes/settings/settings-header.php:399
+#: includes/settings/settings-footer.php:66
+#: includes/settings/settings-footer.php:495
+#: includes/settings/settings-header.php:66
+#: includes/settings/settings-header.php:497
 msgid "Tagline"
 msgstr "Tagline"
 
-#: includes/settings/settings-footer.php:130
-#: includes/settings/settings-header.php:115
+#: includes/settings/settings-footer.php:133
+#: includes/settings/settings-header.php:118
 msgid "Default"
 msgstr "Default"
 
-#: includes/settings/settings-footer.php:122
-#: includes/settings/settings-header.php:107
+#: includes/settings/settings-footer.php:125
+#: includes/settings/settings-header.php:110
 msgid "Inverted"
 msgstr "Inverted"
 
-#: includes/settings/settings-footer.php:126
-#: includes/settings/settings-header.php:111
+#: includes/settings/settings-footer.php:129
+#: includes/settings/settings-header.php:114
 msgid "Centered"
 msgstr "Centred"
 
-#: includes/settings/settings-header.php:518
+#: includes/settings/settings-header.php:639
 msgid "Dropdown"
 msgstr "Dropdown"
 
-#: includes/settings/settings-footer.php:52
-#: includes/settings/settings-footer.php:288
-#: includes/settings/settings-header.php:53
-#: includes/settings/settings-header.php:283
+#: includes/settings/settings-footer.php:54
+#: includes/settings/settings-footer.php:291
+#: includes/settings/settings-header.php:55
+#: includes/settings/settings-header.php:286
+#: modules/admin-home/rest/admin-config.php:174
 msgid "Site Logo"
 msgstr "Site Logo"
 
-#: includes/settings/settings-footer.php:88
-#: includes/settings/settings-footer.php:516
+#: includes/settings/settings-footer.php:90
+#: includes/settings/settings-footer.php:651
 msgid "Copyright"
 msgstr "Copyright"
 
-#: includes/settings/settings-footer.php:211
-#: includes/settings/settings-header.php:196
+#: includes/settings/settings-footer.php:214
+#: includes/settings/settings-header.php:199
 msgid "Full Width"
 msgstr "Full Width"
 
-#: includes/settings/settings-footer.php:275
-#: includes/settings/settings-header.php:270
+#: includes/settings/settings-footer.php:278
+#: includes/settings/settings-header.php:273
 msgid "Background"
 msgstr "Background"
 
-#: includes/settings/settings-footer.php:313
-#: includes/settings/settings-header.php:315
+#: includes/settings/settings-footer.php:352
+#: includes/settings/settings-header.php:354
 msgid "Logo Width"
 msgstr "Logo Width"
 
-#: includes/settings/settings-footer.php:344
-#: includes/settings/settings-footer.php:402
-#: includes/settings/settings-footer.php:541
-#: includes/settings/settings-header.php:346
-#: includes/settings/settings-header.php:416
+#: includes/settings/settings-footer.php:430
+#: includes/settings/settings-footer.php:458
+#: includes/settings/settings-footer.php:522
+#: includes/settings/settings-footer.php:677
+#: includes/settings/settings-header.php:432
+#: includes/settings/settings-header.php:460
+#: includes/settings/settings-header.php:531
 msgid "Text Color"
 msgstr "Text Colour"
 
-#: includes/settings/settings-footer.php:360
-#: includes/settings/settings-footer.php:417
-#: includes/settings/settings-footer.php:504
-#: includes/settings/settings-footer.php:556
-#: includes/settings/settings-header.php:362
-#: includes/settings/settings-header.php:431
-#: includes/settings/settings-header.php:589
+#: includes/settings/settings-footer.php:379
+#: includes/settings/settings-footer.php:537
+#: includes/settings/settings-footer.php:630
+#: includes/settings/settings-footer.php:692
+#: includes/settings/settings-header.php:381
+#: includes/settings/settings-header.php:546
+#: includes/settings/settings-header.php:724
 msgid "Typography"
 msgstr "Typography"
 
-#: includes/settings/settings-header.php:517
+#: includes/settings/settings-header.php:638
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: includes/settings/settings-header.php:546
+#: includes/settings/settings-header.php:667
 msgid "Breakpoint"
 msgstr "Breakpoint"
 
-#: includes/settings/settings-header.php:513
+#: includes/settings/settings-header.php:634
 msgid "Menu Layout"
 msgstr "Menu Layout"
 
-#: includes/settings/settings-header.php:574
+#: includes/settings/settings-header.php:695
 msgid "Toggle Color"
 msgstr "Toggle Colour"
 
-#: includes/admin-functions.php:132
-msgid "Get Elementor"
-msgstr "Get Elementor"
-
-#: includes/settings/settings-footer.php:223
-#: includes/settings/settings-header.php:208
+#: includes/settings/settings-footer.php:226
+#: includes/settings/settings-header.php:211
 msgid "Content Width"
 msgstr "Content Width"
 
-#: includes/settings/settings-footer.php:604
+#: includes/settings/settings-footer.php:752
 msgid "Create Footer"
 msgstr "Create Footer"
 
-#: includes/settings/settings-header.php:638
+#: includes/settings/settings-header.php:785
 msgid "Create Header"
 msgstr "Create Header"
 
-#: includes/settings/settings-footer.php:534
+#: includes/settings/settings-footer.php:670
 msgid "All rights reserved"
 msgstr "All rights reserved"
 
-#: includes/settings/settings-footer.php:453
-#: includes/settings/settings-header.php:474
+#: includes/settings/settings-footer.php:572
+#: includes/settings/settings-header.php:588
 msgid "— Select a Menu —"
 msgstr "— Select a Menu —"
 
-#: includes/settings/settings-footer.php:463
-#: includes/settings/settings-header.php:484
+#: includes/settings/settings-footer.php:583
+#: includes/settings/settings-header.php:599
 msgid "There are no menus in your site."
 msgstr "There are no menus in your site."
 
-#: includes/settings/settings-footer.php:591
-msgid "Create a custom footer with multiple options"
-msgstr "Create a custom footer with multiple options"
-
-#: includes/settings/settings-header.php:625
-msgid "Create a custom header with multiple options"
-msgstr "Create a custom header with multiple options"
-
 #. translators: %s: Link that opens Elementor's "Site Identity" panel.
-#: includes/settings/settings-footer.php:316
-#: includes/settings/settings-header.php:318
+#: includes/settings/settings-footer.php:305
+#: includes/settings/settings-header.php:307
 msgid "Go to <a href=\"%s\">Site Identity</a> to manage your site's logo"
 msgstr "Go to <a href=\"%s\">Site Identity</a> to manage your site's logo"
 
 #. translators: %s: Link that opens Elementor's "Site Identity" panel.
-#: includes/settings/settings-footer.php:431
-#: includes/settings/settings-header.php:445
+#: includes/settings/settings-footer.php:509
+#: includes/settings/settings-header.php:518
 msgid "Go to <a href=\"%s\">Site Identity</a> to manage your site's tagline"
 msgstr "Go to <a href=\"%s\">Site Identity</a> to manage your site's tagline"
 
-#: includes/settings/settings-footer.php:463
-#: includes/settings/settings-header.php:484
+#: includes/settings/settings-footer.php:585
+#: includes/settings/settings-header.php:601
 msgid "Go to <a href=\"%s\" target=\"_blank\">Menus screen</a> to create one."
 msgstr "Go to <a href=\"%s\" target=\"_blank\">Menus screen</a> to create one."
 
-#: includes/settings/settings-footer.php:484
-#: includes/settings/settings-header.php:505
-msgid "Changes will be reflected in the preview only after the page reloads."
-msgstr "Changes will be reflected in the preview only after the page reloads."
-
-#: includes/settings/settings-footer.php:592
-#: includes/settings/settings-header.php:626
-msgid "Upgrade to Elementor Pro and enjoy free design and many more features"
-msgstr "Upgrade to Elementor Pro and enjoy free design and many more features"
-
-#: includes/settings/settings-footer.php:476
-#: includes/settings/settings-header.php:497
-msgid "Go to the <a href=\"%s\" target=\"_blank\">Menus screen</a> to manage your menus."
-msgstr "Go to the <a href=\"%s\" target=\"_blank\">Menus screen</a> to manage your menus."
-
-#: includes/settings/settings-footer.php:601
+#: includes/settings/settings-footer.php:749
 msgid "Create a custom footer with the Theme Builder"
 msgstr "Create a custom footer with the Theme Builder"
 
-#: includes/settings/settings-header.php:635
+#: includes/settings/settings-header.php:782
 msgid "Create a custom header with the Theme Builder"
 msgstr "Create a custom header with the Theme Builder"
 
-#: includes/settings/settings-footer.php:602
-#: includes/settings/settings-header.php:636
+#: includes/settings/settings-footer.php:750
+#: includes/settings/settings-header.php:783
 msgid "With the Theme Builder you can jump directly into each part of your site"
 msgstr "With the Theme Builder you can jump directly into each part of your site"
 
-#: includes/admin-functions.php:51
-#: includes/customizer/customizer-action-links.php:58
-#: includes/customizer/customizer-action-links.php:60
-#: assets/js/hello-admin.js:173 assets/js/hello-admin.js:175
+#: includes/customizer/customizer-action-links.php:48
+#: includes/customizer/customizer-action-links.php:50
+#: modules/admin-home/rest/admin-config.php:215
 msgid "Install Elementor"
 msgstr "Install Elementor"
 
-#: includes/admin-functions.php:42
-#: includes/customizer/customizer-action-links.php:77
-#: includes/customizer/customizer-action-links.php:79
-#: assets/js/hello-admin.js:181 assets/js/hello-admin.js:183
+#: includes/customizer/customizer-action-links.php:67
+#: includes/customizer/customizer-action-links.php:69
+#: modules/admin-home/rest/admin-config.php:213
 msgid "Activate Elementor"
 msgstr "Activate Elementor"
 
-#: includes/admin-functions.php:135
+#: modules/admin-home/rest/admin-config.php:219
 msgid "Thanks for installing the Hello Theme!"
 msgstr "Thanks for installing the Hello Theme!"
 
-#: template-parts/dynamic-footer.php:34 template-parts/dynamic-header.php:40
+#: modules/admin-home/components/admin-menu-controller.php:32
+#: modules/admin-home/components/admin-menu-controller.php:33
+#: template-parts/dynamic-footer.php:33 template-parts/dynamic-header.php:39
 #: template-parts/header.php:30
 msgid "Home"
 msgstr "Home"
 
-#: template-parts/single.php:31
+#: template-parts/single.php:30
 msgid "Tagged "
 msgstr "Tagged "
 

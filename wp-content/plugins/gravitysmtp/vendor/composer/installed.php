@@ -3,7 +3,7 @@
         'name' => 'gravityforms/gravitysmtp',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'bdd726d4c25ed5804f2a63010dbe905d1b21e1e7',
+        'reference' => 'c1810be4cd6d03fec8675fc692ded2f67c4b4651',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'gravityforms/gravitysmtp' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'bdd726d4c25ed5804f2a63010dbe905d1b21e1e7',
+            'reference' => 'c1810be4cd6d03fec8675fc692ded2f67c4b4651',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

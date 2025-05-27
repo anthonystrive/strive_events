@@ -1,0 +1,178 @@
+# Translation of RocketGenius - Gravity Forms Signature in English (Australia)
+# This file is distributed under the same license as the RocketGenius - Gravity Forms Signature package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2022-06-27 08:34:12+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.0-rc.1\n"
+"Language: en_AU\n"
+"Project-Id-Version: RocketGenius - Gravity Forms Signature\n"
+
+#. Author of the plugin
+#: signature.php
+msgid "Gravity Forms"
+msgstr "Gravity Forms"
+
+#: class-gf-signature.php:813
+msgid "There was an issue deleting this signature."
+msgstr "There was an issue deleting this signature."
+
+#: class-gf-signature.php:191
+msgid "Would you like to delete this file? 'Cancel' to stop. 'OK' to delete"
+msgstr "Would you like to delete this file? 'Cancel' to stop. 'OK' to delete"
+
+#: class-gf-signature.php:334
+msgid "Field Width"
+msgstr "Field Width"
+
+#: class-gf-signature.php:310
+msgid "Solid"
+msgstr "Solid"
+
+#: class-gf-signature.php:309
+msgid "Double"
+msgstr "Double"
+
+#: class-gf-signature.php:308
+msgid "Outset"
+msgstr "Outset"
+
+#: class-gf-signature.php:307
+msgid "Inset"
+msgstr "Inset"
+
+#: class-gf-signature.php:306
+msgid "Ridge"
+msgstr "Ridge"
+
+#: class-gf-signature.php:305
+msgid "Groove"
+msgstr "Groove"
+
+#: class-gf-signature.php:304
+msgid "Dashed"
+msgstr "Dashed"
+
+#: class-gf-signature.php:303
+msgid "Dotted"
+msgstr "Dotted"
+
+#: class-gf-signature.php:294 class-gf-signature.php:329
+msgid "Large"
+msgstr "Large"
+
+#: class-gf-signature.php:293 class-gf-signature.php:328
+msgid "Medium"
+msgstr "Medium"
+
+#: class-gf-signature.php:292 class-gf-signature.php:327
+msgid "Small"
+msgstr "Small"
+
+#: class-gf-signature.php:291
+msgid "None"
+msgstr "None"
+
+#: class-gf-signature.php:255
+msgid "Write the message you would like to be sent. You can insert fields submitted by the user by selecting them from the 'Insert Variable' drop down."
+msgstr "Write the message you would like to be sent. You can insert fields submitted by the user by selecting them from the 'Insert Variable' drop down."
+
+#: class-gf-signature.php:255
+msgid "Message"
+msgstr "Message"
+
+#: class-gf-signature.php:254
+msgid "Select the border width to be used around the signature area."
+msgstr "Select the border width to be used around the signature area."
+
+#: class-gf-signature.php:254 class-gf-signature.php:287
+msgid "Border Width"
+msgstr "Border Width"
+
+#: class-gf-signature.php:253
+msgid "Select the width of the pen to be used for the signature."
+msgstr "Select the width of the pen to be used for the signature."
+
+#: class-gf-signature.php:253 class-gf-signature.php:323
+msgid "Pen Size"
+msgstr "Pen Size"
+
+#: class-gf-signature.php:252
+msgid "Select the border style to be used around the signature area."
+msgstr "Select the border style to be used around the signature area."
+
+#: class-gf-signature.php:252 class-gf-signature.php:299
+msgid "Border Style"
+msgstr "Border Style"
+
+#: class-gf-signature.php:251
+msgid "Enter the width for the signature area in pixels."
+msgstr "Enter the width for the signature area in pixels."
+
+#: class-gf-signature.php:251
+msgid "Width"
+msgstr "Width"
+
+#: class-gf-signature.php:250
+msgid "Select the color of the pen to be used for the signature."
+msgstr "Select the colour of the pen to be used for the signature."
+
+#: class-gf-signature.php:250 class-gf-signature.php:316
+msgid "Pen Color"
+msgstr "Pen Colour"
+
+#: class-gf-signature.php:249
+msgid "Select the color to be used for the border around the signature area."
+msgstr "Select the colour to be used for the border around the signature area."
+
+#: class-gf-signature.php:249 class-gf-signature.php:280
+msgid "Border Color"
+msgstr "Border Colour"
+
+#: class-gf-signature.php:248
+msgid "Select the color to be used for the background of the signature area."
+msgstr "Select the colour to be used for the background of the signature area."
+
+#: class-gf-signature.php:248 class-gf-signature.php:273
+msgid "Background Color"
+msgstr "Background Colour"
+
+#: includes/class-gf-field-signature.php:376
+#: includes/class-gf-field-signature.php:398
+msgid "Click to view"
+msgstr "Click to view"
+
+#: includes/class-gf-field-signature.php:294
+msgid "Please enter your signature."
+msgstr "Please enter your signature."
+
+#: includes/class-gf-field-signature.php:217
+msgid "Delete file"
+msgstr "Delete file"
+
+#: includes/class-gf-field-signature.php:209
+msgid "Download file"
+msgstr "Download file"
+
+#: includes/class-gf-field-signature.php:19
+msgid "Signature"
+msgstr "Signature"
+
+#. Description of the plugin
+#: signature.php
+msgid "Creates a Gravity Forms signature field that allows users to sign online using a mouse or stylus."
+msgstr "Creates a Gravity Forms signature field that allows users to sign online using a mouse or stylus."
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: signature.php
+msgid "https://gravityforms.com"
+msgstr "https://gravityforms.com"
+
+#. Plugin Name of the plugin
+#: signature.php
+msgid "Gravity Forms Signature Add-On"
+msgstr "Gravity Forms Signature Add-On"
