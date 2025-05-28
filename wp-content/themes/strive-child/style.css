@@ -55,3 +55,104 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
         color: #fff;
     }
 }
+
+.new-patient_wrapper {
+	.gf_page_steps {
+		.gf_step_active {
+			span.gf_step_number {
+				background: #98A0CF;
+				color: #fff;
+			}
+		}
+		.gf_step_pending {
+			span.gf_step_number {
+				border: 2px solid #98A0CF;
+				color: #98A0CF;
+			}
+		}
+		.gf_step_completed {
+			span.gf_step_number::after {
+				background: #6C528C;
+				color: #fff;
+				border: none;
+			}
+		}
+	}
+
+	.gform_body {
+		.gform_page {
+			.gform_fields {
+				.subsection {
+					h3 {
+						font-size: 24px;
+					}
+				}
+
+				.gform-field-label {
+					font-size: 1rem;
+				}
+
+				.gfield-choice-input {
+					border-radius: 50px;
+					border: 2px solid #6C528C;
+				}
+
+				.gfield {
+					input:not([type="checkbox"]):not([type="radio"]) {
+						padding: 22px;
+						border: 2px solid #6C528C;
+					}
+
+					.textarea,
+					.large,
+					.datepicker,
+					.gform_drop_area {
+						border-radius: 10px;
+						border: 2px solid #6C528C;
+					}
+
+					.ginput_complex {
+						.name_first input,
+						.name_last input {
+							border-radius: 10px;
+						}
+					}
+
+					.gfield_checkbox {
+						display: grid;
+						grid-template-columns: repeat(auto-fit, minmax(300px, 3fr));
+					}
+				}
+			}
+
+			.gform-page-footer {
+				.gform_next_button {
+					background: #333 !important;
+					color: #fff !important;
+					border-radius: 10px !important;
+					padding: 15px 20px !important;
+					font-size: 1rem !important;
+					box-shadow: none !important;
+
+					&:hover {
+						background: #98A0CF !important;
+					}
+				}
+
+				.gform_previous_button {
+					background: #98A0CF !important;
+					color: #fff !important;
+					border-radius: 10px !important;
+					padding: 15px 20px !important;
+					font-size: 1rem !important;
+					box-shadow: none !important;
+					border: none !important;
+
+					&:hover {
+						background: #333 !important;
+					}
+				}
+			}
+		}
+	}
+}
