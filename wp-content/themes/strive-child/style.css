@@ -98,6 +98,7 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 				}
 
 				.gfield {
+                    margin-top: 20px;
 					input:not([type="checkbox"]):not([type="radio"]) {
 						padding: 22px;
 						border: 2px solid #6C528C;
@@ -117,16 +118,11 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 							border-radius: 10px;
 						}
 					}
-
-					.gfield_checkbox {
-						display: grid;
-						grid-template-columns: repeat(auto-fit, minmax(300px, 3fr));
-					}
 				}
 			}
 
 			.gform-page-footer {
-				.gform_next_button {
+				.gform_next_button, .gform_button {
 					background: #333 !important;
 					color: #fff !important;
 					border-radius: 10px !important;
