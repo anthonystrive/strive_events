@@ -122,7 +122,20 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 			}
 
 			.gform-page-footer {
-				.gform_next_button, .gform_button {
+                .gform_save_link.button {
+                    background: #F7F4EA !important;
+                    color: #98A0CF !important;
+                    &::before {
+                        color: #98A0CF !important;
+                    }
+                    &:hover {
+                        color: #fff !important;
+                        &::before {
+                        color: #fff !important;
+                        }
+                    }
+                }
+				.gform_next_button, .gform_button, .button {
 					background: #333 !important;
 					color: #fff !important;
 					border-radius: 10px !important;
