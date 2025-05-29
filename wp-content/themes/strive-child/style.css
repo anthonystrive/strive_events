@@ -13,6 +13,10 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 
 /* Gravity Styles */
 
+.gform-theme--foundation {
+    --gf-form-gap-y: 15px;
+}
+
 .gform_wrapper {
     #gform_1, #gform_2, #gform_3, #gform_4, #gform_5, #gform_6 {
         .gform_body {
