@@ -38,7 +38,7 @@ add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 function my_login_logo() { ?>
     <style type="text/css">
         #login h1 a, .login h1 a {
-        background-image: url(<?php echo site_url(); ?>/images/StriveLogo.png);
+        background-image: url(<?php echo site_url(); ?>/wp-content/uploads/strive/StriveLogo.png);
 		height:100px;
 		width:100px;
 		background-size: 100px 100px;
