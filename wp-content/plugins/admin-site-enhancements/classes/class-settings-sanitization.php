@@ -59,6 +59,10 @@ class Settings_Sanitization {
             $options['enable_media_replacement'] = false;
         }
         $options['enable_media_replacement'] = ( 'on' == $options['enable_media_replacement'] ? true : false );
+        if ( !isset( $options['disable_media_replacement_cache_busting'] ) ) {
+            $options['disable_media_replacement_cache_busting'] = false;
+        }
+        $options['disable_media_replacement_cache_busting'] = ( 'on' == $options['disable_media_replacement_cache_busting'] ? true : false );
         // Enable SVG Upload
         if ( !isset( $options['enable_svg_upload'] ) ) {
             $options['enable_svg_upload'] = false;
@@ -298,6 +302,10 @@ class Settings_Sanitization {
             $options['custom_login_slug'] = 'backend';
         }
         $options['custom_login_slug'] = ( !empty( $options['custom_login_slug'] ) ? sanitize_text_field( trim( $options['custom_login_slug'], '/' ) ) : 'backend' );
+        if ( !isset( $options['custom_login_whitelist'] ) ) {
+            $options['custom_login_whitelist'] = '';
+        }
+        $options['custom_login_whitelist'] = ( !empty( $options['custom_login_whitelist'] ) ? sanitize_textarea_field( $options['custom_login_whitelist'] ) : '' );
         // Login ID Type
         if ( !isset( $options['login_id_type_restriction'] ) ) {
             $options['login_id_type_restriction'] = false;
