@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Repayment Schedule</title>
+  <style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 40px;
+    background-color: #fff;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 0;
+  }
+
+  h2 {
+    text-align: center;
+    font-weight: normal;
+    font-size: 20px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    color: #555;
+  }
+
+  .totals {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+  }
+
+  .totals div {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .totals strong {
+    display: inline-block;
+    width: 200px;
+    color: #444;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  th {
+    background-color: #f0f0f0;
+    font-weight: 600;
+  }
+
+  .button-container {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .button-container button {
+    background-color: #6c4993;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0 10px;
+  }
+
+  .button-container button:hover {
+    background-color: #56357a;
+  }
+  .final-payment {
+  background-color: #d9f0d9; /* soft green highlight */
+  font-weight: 700;
+}
+
+
+  /* Print-friendly formatting */
+  @media print {
+    body {
+      margin: 20mm;
+      font-size: 14px;
+      background: white;
+      color: black;
+    }
+
+    .button-container {
+      display: none;
+    }
+
+    table {
+      page-break-inside: auto;
+    }
+
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    .totals {
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    h1, h2 {
+      color: black;
+    }
+  }
+</style>
+
+</head>
+<body>
+  <h1>Repayment Schedule</h1>
+
+  <div class="totals" id="totalsSection">
+    <!-- Totals will be displayed here -->
+  </div>
+
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>Payment #</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rows will be populated by JavaScript -->
+    </tbody>
+  </table>
+
+  <div class="button-container">
+    <button onclick="window.print()">Print Schedule</button>
+    <button onclick="window.close()">Close Window</button>
+  </div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const type = urlParams.get('type'); // 'monthly' or 'weekly'
+  const total = parseFloat(urlParams.get('total')) || 0;
+  const deposit = parseFloat(urlParams.get('deposit')) || 0;
+  const discount = parseFloat(urlParams.get('discount')) || 0;
+  const treatment = parseFloat(urlParams.get('treatment')) || 0;
+  const months = parseInt(urlParams.get('months')) || 1;
+  const description = decodeURIComponent(urlParams.get('description') || '');
+  const patient = decodeURIComponent(urlParams.get('patient') || '');
+
+  const frequencyLabel = type === 'weekly' ? 'Weekly' : 'Monthly';
+  const planLabel = deposit > 0 ? 'Interest-Free Plan' : 'No Deposit Plan';
+  const planTitle = `${planLabel} – ${frequencyLabel} Repayments`;
+
+  const periods = type === 'weekly' ? Math.round(months * 4.33) : months;
+  const baseAmount = Math.floor((total / periods) * 100) / 100;
+  const correction = (total - baseAmount * periods).toFixed(2);
+
+
+
+  // Set subheading
+  const h1 = document.querySelector('h1');
+  const subheading = document.createElement('h2');
+  subheading.style.textAlign = 'center';
+  subheading.style.fontWeight = 'normal';
+  subheading.style.marginTop = '0';
+  subheading.style.marginBottom = '20px';
+  subheading.textContent = planTitle;
+  h1.insertAdjacentElement('afterend', subheading);
+
+  // Estimate start & end dates
+  const today = new Date();
+  const startDate = new Date(today);
+  const endDate = new Date(today);
+  if (type === 'weekly') {
+    endDate.setDate(today.getDate() + (periods - 1) * 7);
+  } else {
+    endDate.setMonth(today.getMonth() + periods - 1);
+  }
+
+  const formatDate = (d) => {
+    return d.toLocaleDateString('en-AU', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  // Display summary info
+  const totalsDiv = document.getElementById('totalsSection');
+totalsDiv.innerHTML = `
+  <div><strong>Patient Name:</strong> ${patient}</div>
+  <div><strong>Treatment Description:</strong> ${description}</div>
+  <div><strong>Payment Frequency:</strong> ${frequencyLabel}</div>
+  <div><strong>Start Date:</strong> ${formatDate(startDate)}</div>
+  <div><strong>Final Payment Date:</strong> ${formatDate(endDate)}</div>
+  <div><strong>Treatment Total:</strong> $${treatment.toFixed(2)}</div>
+  ${discount > 0 ? `<div><strong>Discount Applied:</strong> $${discount.toFixed(2)}</div>` : ''}
+  ${deposit > 0 ? `<div><strong>Deposit Paid:</strong> $${deposit.toFixed(2)}</div>` : ''}
+  <div><strong>Remaining Balance:</strong> $${total.toFixed(2)}</div>
+`;
+
+  // Build repayment schedule table
+  const tableBody = document.querySelector('#scheduleTable tbody');
+for (let i = 1; i <= periods; i++) {
+  let amount = baseAmount;
+  if (i === periods) amount += parseFloat(correction);
+  const tr = document.createElement('tr');
+
+  if (i === periods) {
+    tr.classList.add('final-payment');
+    tr.innerHTML = `<td>${i}</td><td>$${amount.toFixed(2)} <em style="font-weight: normal; color: #2d662d; margin-left: 8px;">(Final Payment)</em></td>`;
+  } else {
+    tr.innerHTML = `<td>${i}</td><td>$${amount.toFixed(2)}</td>`;
+  }
+  tableBody.appendChild(tr);
+}
+
+
+</script>
+
+
+
+</body>
+</html>
