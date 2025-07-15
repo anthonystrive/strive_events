@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Strive Payment Plan Calculator
-Description: A frontend tool to calculate and display payment plan schedules with logo and settings.
+Description: Use shortcode [payment_calculator] to display on any page.
 Version: 1.0
 Author: Strive Practice Consulting
 */
