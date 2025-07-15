@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Strive Payment Plan Calculator
-Description: Use shortcode [payment_calculator] to display on any page.
+Description: Use shortcode [payment_calculator] to display on any page. Flush Permalinks (Settings > Permalinks > Save) so that the Schedule Redirect page works with Wordpress.
 Version: 1.0
 Author: Strive Practice Consulting
 */
