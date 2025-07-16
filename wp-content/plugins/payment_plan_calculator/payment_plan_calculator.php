@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Strive Payment Plan Calculator
-Description: Use shortcode [payment_calculator] to display on any page. Flush Permalinks (Settings > Permalinks > Save) so that the Schedule Redirect page works with Wordpress.
+Description: Use shortcode [payment_calculator] to display on any page.
 Version: 1.0
 Author: Strive Practice Consulting
 */
@@ -15,18 +15,20 @@ add_shortcode('payment_calculator', function () {
     return ob_get_clean();
 });
 
-// Serve repayment schedule via custom rewrite rule
+// Serve repayment schedule directly by URL path
 add_action('init', function () {
-    add_rewrite_rule('^repayment-schedule/?$', 'index.php?repayment_schedule=1', 'top');
-    add_rewrite_tag('%repayment_schedule%', '1');
+    add_rewrite_rule('^repayment-schedule/?$', 'index.php?strive_schedule_page=1', 'top');
 });
 
-// Display repayment_schedule.html when URL matches
+add_filter('query_vars', function ($vars) {
+    $vars[] = 'strive_schedule_page';
+    return $vars;
+});
+
 add_action('template_redirect', function () {
-    if (get_query_var('repayment_schedule') == 1) {
+    if (intval(get_query_var('strive_schedule_page')) === 1) {
         include plugin_dir_path(__FILE__) . 'repayment_schedule.html';
         exit;
     }
 });
 ?>
-
