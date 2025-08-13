@@ -1,4 +1,4 @@
-/*! elementor-pro - v3.30.0 - 01-07-2025 */
+/*! elementor-pro - v3.31.0 - 10-08-2025 */
 "use strict";
 (self["webpackChunkelementor_pro"] = self["webpackChunkelementor_pro"] || []).push([["mega-menu-editor"],{
 
@@ -217,17 +217,18 @@ class View extends $e.components.get('nested-elements').exports.NestedView {
     }
   }
   _updateChildContainers(wrapper, childContainerClass, buffer) {
-    let index = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
     _.each(wrapper.children, childContainer => {
-      if (childContainer.classList?.contains(childContainerClass)) {
-        const numberOfItems = buffer.childNodes.length;
-        childContainer.appendChild(buffer.childNodes[0]);
-        buffer.appendChild(childContainer);
-        wrapper.append(buffer.childNodes[numberOfItems - 1]);
-        index++;
-      } else {
-        this._updateChildContainers(childContainer, childContainerClass, buffer, index);
+      if (!childContainer.classList?.contains(childContainerClass)) {
+        this._updateChildContainers(childContainer, childContainerClass, buffer);
+        return;
       }
+      const numberOfItems = buffer.childNodes.length;
+      if (0 === numberOfItems) {
+        return;
+      }
+      childContainer.appendChild(buffer.childNodes[0]);
+      buffer.appendChild(childContainer);
+      wrapper.append(buffer.childNodes[numberOfItems - 1]);
     });
   }
 
@@ -522,4 +523,4 @@ exports["default"] = View;
 /***/ })
 
 }]);
-//# sourceMappingURL=mega-menu-editor.a0c405b93f24b0011f86.bundle.js.map
+//# sourceMappingURL=mega-menu-editor.e043cd3d7fd180995eb9.bundle.js.map
