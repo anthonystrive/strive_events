@@ -1,11 +1,73 @@
 ## Changelog
 
-**Admin and Site Enhancements (ASE) v1.0.0** was released on October 17, 2022. Since then, there have been **79 _major_ releases** (e.g. 1.1.0 ) and **158 _minor_ releases** (e.g. 4.9.1), for a **total of 237 releases**.
+**Admin and Site Enhancements (ASE) v1.0.0** was released on October 17, 2022. Since then, there have been **79 _major_ releases** (e.g. 1.1.0 ) and **162 _minor_ releases** (e.g. 4.9.1), for a **total of 241 releases**.
 
 Each **_major release_** usually corresponds with the addition of one new module/feature. Each module/feature usually is the equivalent of one (or more) single-purpose plugin. Each **_minor release_** usually contain one or more bugfix or improvements to existing modules/features.
 
 [**Upgrade to ASE Pro**](https://www.wpase.com/chnlg-to-web). Lifetime Deal (LTD) available.
 
+### 7.9.5 (2025.08.11) - ASE Free and Pro
+
+* **[FIXED in Free and Pro] Admin Interface >> Hide Admin Notices**: fixed notices still showing in Dokan plugin's dashboard. Props to [@kam420](https://wordpress.org/support/users/kam420/) for [reporting this](https://wordpress.org/support/topic/admin-notice-is-working-yet-after-hiding-from-ase-setting/) with screenshots.
+
+* **[FIXED in Pro] Admin Interface >> Admin Menu Organizer**: 
+  * **fixed PHP fatal error** that occurs in a certain scenario involving newly added separators. Props to Christian S. for reporting the issue by including the error log entry and facilitating the troubleshooting process.
+  * **fixed PHP deprecation notices** related to hiding menu and sub-menu items until toggled. Props to Christian S. for reporting the issue by including the error log entry.
+
+* **[IMPROVED in Pro] Admin Interface >> Admin Columns Manager**: make the featured image column semi-sortable. When sorted ascendingly, only posts with a featured image will be shown. When sorting descendingly, only posts without a featured image will be shown. This should be useful enough to get a list of posts with no featured image set yet. Props to Robert H. for prompting this improvement.
+
+* **[TRANSLATION in Free and Pro]** ASE is now being translated into [34 languages](https://translate.wpase.com/):
+  * **Added new/improved translation** for:
+    * ASE Free: Updated Turkish, Spanish, Russian, Romanian, Portuguese (Brazil), Polish, Norwegian, Italian, Indonesian, German (Formal), Dutch.
+    * ASE Pro: Updated Portuguese (Brazil).
+
+### 7.9.4 (2025.08.04) - ASE Free and Pro
+
+* **[FIXED in Free] Utilities >> Maintenance Mode**: fixed PHP warning as [reported](https://wordpress.org/support/topic/undefined-variable-custom_head_code-in/) by [@jacekjacek](https://wordpress.org/support/users/jacekjacek/).
+
+* **[FIXED in Pro] Content Management >> Custom Content Types >> Custom Field Groups**: fixed an issue where in certain scenarios the Elementor repeater field integration is not shwoing the repeater sub-fields in the loop item template. Props to Muhammad Q. for reporting the issue in detail and facilitating the troubleshooting process.
+
+* **[IMPROVED in Free and Pro] Disable Components >> Disable Gutenberg**: 
+  * automatically exclude post types that are not exposed in the REST API from the module settings, as these post types would not have the block editor enabled.
+  * remove inapplicatble post types registered by WordPress, ASE, ACF, Elementor, Breakdance, Oxygen Classic and Bricks from module settings.
+
+* **[IMPROVED in Free and Pro] Log In/Out | Register >> Log In/Out Menu**: 
+  * Free and Pro: strings in this module are now internationalized, i.e. ready for translations. Props to Markus F. for prompting this improvement.
+  * Pro: added options to set custom "Log In" and "Log Out" menu labels. Props to Markus F. for prompting this improvement.
+
+* **[TRANSLATION in Free and Pro]** ASE is now being translated into [34 languages](https://translate.wpase.com/):
+  * **Added new/improved translation** for:
+    * ASE Free: Added Bengali (Bangladesh, completed). Updated German, Polish and Portuguese (Brazil).
+    * ASE Pro: Added Bengali (Bangladesh, partial). Updated Spanish and Japanese.
+
+### 7.9.3 (2025.07.28) - ASE Free and Pro
+
+* **[IMPROVED in Free and Pro] Disable Components >> Disable Gutenberg**: improve code to remove frontend Gutenbeg assets to account for edge cases. Props to Mike D. for prompting the improvement.
+
+* **[IMPROVED in Pro] Content Management >> Custom Content Types >> Custom Field Groups**: added shortcode sub-type for text field and implement shortcode output for this sub-type in Oxygen, Breakdance and Elementor. Props to Radoslaw B. for prompting this improvement.
+
+* **[FIXED in Pro] Utilities >> Form Builder**: fixed a PHP warning error related to the display of name field in the entries list page. Props to Radoslaw B. for reporting the issue in detail, including the error log entry and a screenshot.
+
+* **[TRANSLATION in Free and Pro]** ASE is now being translated into [33 languages](https://translate.wpase.com/):
+  * **Added new/improved translation** for:
+    * ASE Free: updated Slovak, Portuguese (Brazil), Polish, Japanese, 
+    * ASE Pro: updated German and Japanese.
+
+### 7.9.2 (2025.07.21) - ASE Free and Pro
+
+* **[IMPROVED in Free and Pro] Log In/Out & Register >> Change Login URL**: when in Settings >> General, "Membership: Anyone can register" is checked, opening /wp-signup.php will no longer redirect to the registration form. The custom login slug is required in the URL, i.e. /wp-signup.php?custom_login_slug, to be able to access the registration form.
+
+* **[IMPROVED in Pro] Utilities >> Form Builder**: Improved accessibility of the file upload field. Make sure all input elements in this field have corresponding labels. Props to Claudio P. for prompting this improvement.
+
+* **[FIXED in Pro] Admin Interface >> Admin Menu Organizer**: fixed an issue where the 'Hide' options were not being properly shown in full or were toggleable correctly when wp-admin is set to display in non-English language and the Independent Analytics plugin is active. Props to François A. for reporting the issue in detail and facilitating the troubleshooting process.
+
+* **[FIXED in Pro] Custom Code >> Code Snippets Manager**: fixed an issue where on importing PHP snippets, backslashes were unnecessarily removed, e.g. from regex patterns, resulting in broken, non-working snippets. Props to Oliver Z. for reporting the issue in detail and facilitating the troubleshooting process.
+
+* **[TRANSLATION in Free and Pro]** ASE is now being translated into [33 languages](https://translate.wpase.com/):
+  * **Added new/improved translation** for:
+    * ASE Free: updated Portuguese (Brazil), Chinese (China), Catalan.
+    * ASE Pro: Completed Spanish (100%). Special props to Lluis H. for a great effort in completing the translation.
+    
 ### 7.9.1 (2025.07.14) - ASE Free and Pro
 
 * **[IMPROVED in Pro] Content Management >> Content Order**: the "show excerpt" toggle will now use an actual excerpt if already set, instead of generating one from the post content. Props to @ricjoh for prompting this improvement.
