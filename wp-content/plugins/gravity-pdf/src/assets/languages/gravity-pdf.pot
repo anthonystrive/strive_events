@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-23 00:01+0000\n"
+"POT-Creation-Date: 2025-08-04 22:24+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -1381,11 +1381,11 @@ msgstr ""
 msgid "The background image is included on all pages. For optimal results, use an image the same dimensions as the paper size and run it through an image optimization tool before upload."
 msgstr ""
 
-#: ../../Helper/Helper_PDF.php:388
+#: ../../Helper/Helper_PDF.php:390
 msgid "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the latest version."
 msgstr ""
 
-#: ../../Helper/Helper_PDF.php:922
+#: ../../Helper/Helper_PDF.php:928
 msgid "This method has been removed because mPDF no longer supports setting the image DPI after the class is initialised."
 msgstr ""
 
@@ -1485,11 +1485,11 @@ msgstr ""
 msgid "PDF successfully duplicated."
 msgstr ""
 
-#: ../../Model/Model_Install.php:302
+#: ../../Model/Model_Install.php:300
 msgid "Gravity PDF does not have write permission to the %s directory. Contact your web hosting provider to fix the issue."
 msgstr ""
 
-#: ../../Model/Model_Install.php:291
+#: ../../Model/Model_Install.php:289
 msgid "There was a problem creating the %s directory. Ensure you have write permissions to your uploads folder."
 msgstr ""
 
@@ -1533,11 +1533,11 @@ msgstr ""
 msgid "The PDF could not be saved."
 msgstr ""
 
-#: ../../Model/Model_PDF.php:2204
+#: ../../Model/Model_PDF.php:2218
 msgid "Could not find PDF configuration requested"
 msgstr ""
 
-#: ../../Model/Model_PDF.php:2525
+#: ../../Model/Model_PDF.php:2543
 msgid "Page %d"
 msgstr ""
 
