@@ -117,6 +117,16 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 					border: 2px solid var(--e-global-color-secondary);
 				}
 
+				.gfield--type-image_choice.gfield--image-choice-appearance-card .gchoice:where(:has(input:checked))::after {
+					background: var(--e-global-color-primary);
+					color: #fff;
+				}
+
+				.gfield--type-image_choice.gfield--image-choice-appearance-card .gchoice:focus-within {
+					border-color: var(--e-global-color-primary);
+					outline-color: var(--e-global-color-primary);
+				}
+
 				.gfield {
                     margin-top: 20px;
 					input:not([type="checkbox"]):not([type="radio"]) {
