@@ -54,3 +54,5 @@ Remove Gravity Forms Required Fields Indicator
 -----------------------------------------------------------*/
 
 add_filter( 'gform_required_legend', '__return_empty_string' );
+
+add_filter( 'gform_confirmation_anchor', '__return_false' );
