@@ -17,6 +17,10 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
     --gf-form-gap-y: 15px;
 }
 
+.gform-theme--framework .gform_validation_errors {
+	margin-bottom: 50px;
+}
+
 .gform_wrapper {
     #gform_1, #gform_2, #gform_3, #gform_4, #gform_5, #gform_6 {
         .gform_body {
@@ -60,23 +64,31 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
     }
 }
 
-.new-patient_wrapper {
+.new-patient_wrapper, .aligner-assessment_wrapper {
+	.gfield--type-image_choice .gfield_checkbox {
+		justify-content: center;
+	}
+	.ginput_container {
+		justify-content: center;
+		display: flex;
+	}
 	.gf_page_steps {
+		justify-content: center;
 		.gf_step_active {
 			span.gf_step_number {
-				background: #98A0CF;
+				background: var(--e-global-color-primary);
 				color: #fff;
 			}
 		}
 		.gf_step_pending {
 			span.gf_step_number {
-				border: 2px solid #98A0CF;
-				color: #98A0CF;
+				border: 2px solid var(--e-global-color-primary);
+				color: var(--e-global-color-primary);
 			}
 		}
 		.gf_step_completed {
 			span.gf_step_number::after {
-				background: #6C528C;
+				background: var(--e-global-color-secondary);
 				color: #fff;
 				border: none;
 			}
@@ -91,29 +103,35 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 						font-size: 24px;
 					}
 				}
-
+				.gfield_select {
+					height: 50px;
+					align-items: center;
+				}
 				.gform-field-label {
 					font-size: 1rem;
+					text-align: center;
 				}
 
 				.gfield-choice-input {
 					border-radius: 50px;
-					border: 2px solid #6C528C;
+					border: 2px solid var(--e-global-color-secondary);
 				}
 
 				.gfield {
                     margin-top: 20px;
 					input:not([type="checkbox"]):not([type="radio"]) {
 						padding: 22px;
-						border: 2px solid #6C528C;
+						border: 2px solid var(--e-global-color-secondary);
 					}
-
+					.gfield_validation_message {
+						text-align: center;
+					}
 					.textarea,
 					.large,
 					.datepicker,
 					.gform_drop_area {
 						border-radius: 10px;
-						border: 2px solid #6C528C;
+						border: 2px solid var(--e-global-color-secondary);
 					}
 
 					.ginput_complex {
@@ -126,11 +144,15 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 			}
 
 			.gform-page-footer {
+				justify-content: center;
+                flex-direction: column;
+                max-width: 250px;
+                margin: 25px auto;
                 .gform_save_link.button {
                     background: #F7F4EA !important;
-                    color: #98A0CF !important;
+                    color: var(--e-global-color-primary) !important;
                     &::before {
-                        color: #98A0CF !important;
+                        color: var(--e-global-color-primary) !important;
                     }
                     &:hover {
                         color: #fff !important;
@@ -139,7 +161,7 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
                         }
                     }
                 }
-				.gform_next_button, .gform_button, .button {
+				.gform_next_button, .gform_button{
 					background: #333 !important;
 					color: #fff !important;
 					border-radius: 10px !important;
@@ -148,21 +170,18 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 					box-shadow: none !important;
 
 					&:hover {
-						background: #98A0CF !important;
+						background: var(--e-global-color-primary) !important;
 					}
 				}
 
-				.gform_previous_button {
-					background: #98A0CF !important;
-					color: #fff !important;
-					border-radius: 10px !important;
-					padding: 15px 20px !important;
+				.gform_previous_button, .gform-theme-button--secondary {
+					color: #000 !important;
 					font-size: 1rem !important;
-					box-shadow: none !important;
 					border: none !important;
-
+					box-shadow: none !important;
+					border-radius: 10px !important;
 					&:hover {
-						background: #333 !important;
+						color: #333 !important;
 					}
 				}
 			}
