@@ -54,8 +54,9 @@ class LeadConnector_Admin
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/lc-constants.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/partials/lc-admin-display.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/lc-menu-handler.php';
-        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/Pendo/PendoEvent.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/State/StateUpdate.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/Logger/logger.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/CutomValues/CustomValues.php';
 
         $this->plugin_name = $plugin_name;
         $this->version = $version;
@@ -508,10 +509,9 @@ class LeadConnector_Admin
         }
 
         if ($endpoint == 'wp_disconnect') {
-            $event = new PendoEvent("WORDPRESS LC PLUGIN DISCONNECTED", [
+            $event = new StateUpdate("WORDPRESS LC PLUGIN DISCONNECTED", [
                 "locationId" => $options[lead_connector_constants\lc_options_location_id],
             ]);
-
             $event->send();
             // Reset All Options
             $newOptions = array();
@@ -547,8 +547,7 @@ class LeadConnector_Admin
                 }
 
                 $option_saved = update_option(LEAD_CONNECTOR_OPTION_NAME, $previous_options);
-                // Aman - Pendo Event
-                $event = new PendoEvent("WORDPRESS LC PLUGIN CONNECTED", [
+                $event = new StateUpdate("WORDPRESS LC PLUGIN CONNECTED", [
                     "locationId" => $previous_options[lead_connector_constants\lc_options_location_id],
                 ]);
                 $event->send();
@@ -1092,13 +1091,30 @@ class LeadConnector_Admin
         );
     }
 
-
+    private function lc_save_custom_values($response){
+        if (!$response['error'] && isset($response['body']->data)) {
+            $url = get_rest_url(null, 'lc_internal_api/v1/save_custom_values');
+            $cookies = array();
+            foreach ($_COOKIE as $name => $value) {
+                $cookies[] = new WP_Http_Cookie(array('name' => $name, 'value' => $value));
+            }
+            wp_remote_post($url, array(
+                'method'    => 'POST',
+                'headers'   => array('Content-Type' => 'application/json; charset=utf-8'),
+                'body'      => json_encode(array('custom_values' => $response['body']->data)),
+                'blocking'  => false,
+                'timeout'   => 1,
+                'cookies'   => $cookies
+            ));
+        }
+    }
 
     private function lc_wp_get($endpoint, $params = array())
     {
 
         $params = (object) $params;
         $lcOptions = get_option(LEAD_CONNECTOR_OPTION_NAME);
+        $useV2Request = false;
 
 
         if ($endpoint == 'wp_get_cron_count') {
@@ -1216,6 +1232,49 @@ class LeadConnector_Admin
             if ($endpoint == 'get_chat_widgets') {
                 $finalEndpoint = "wordpress/lc-plugin/chat-widget/list/{$lcLocationId}";
             }
+
+            if ($endpoint == 'get_custom_values') {
+                $finalEndpoint = "wordpress/lc-plugin/custom-values/{$lcLocationId}/values?skip={$params->skip}&limit={$params->limit}&query=" . $params->query;
+                $useV2Request = true;
+            }
+            
+            if($endpoint == 'get_custom_value_folders'){
+                $finalEndpoint = "wordpress/lc-plugin/custom-values/{$lcLocationId}/values?getFolders=true&skip={$params->skip}&limit={$params->limit}";
+                $useV2Request = true;
+            }
+            if($endpoint == 'get_surveys'){
+                $finalEndpoint = "wordpress/lc-plugin/surveys/{$lcLocationId}?skip={$params->skip}&limit={$params->limit}&query=" . $params->query;
+                $useV2Request = true;
+            }
+            if($endpoint == 'get_quizzes'){
+                $finalEndpoint = "wordpress/lc-plugin/quizzes/{$lcLocationId}?skip={$params->skip}&limit={$params->limit}&query=" . $params->query;
+                $useV2Request = true;
+            }
+
+            if($endpoint == 'clear_cached_custom_values'){
+                $customValues = new LeadConnector_CustomValues();
+                $customValues->remove_all_cached_custom_values_transients();
+                return array(
+                    'success' => true,
+                    'message' => 'Cached custom values cleared successfully',
+                );
+            }
+
+            if($endpoint == 'get_reviews_widgets'){
+                $finalEndpoint = "wordpress/lc-plugin/reviews-widget/{$lcLocationId}?pageNumber={$params->pageNumber}&pageSize={$params->pageSize}";
+                $useV2Request = true;
+            }
+        
+
+            if($endpoint == 'get_calendars'){
+                $finalEndpoint = "wordpress/lc-plugin/calendars/{$lcLocationId}";
+                $useV2Request = true;
+            }
+
+            if($endpoint == 'get_calendar_groups'){
+                $finalEndpoint = "wordpress/lc-plugin/calendars/{$lcLocationId}/groups";
+                $useV2Request = true;
+            }
         }
 
 
@@ -1239,8 +1298,18 @@ class LeadConnector_Admin
         //     'api_key' => $api_key
         // );
 
-        if ($authMethod == 'oauth') {
+        if ($authMethod == 'oauth' && !$useV2Request) {
             return $this->lc_oauth_wp_remote_get($finalEndpoint, $lcAccessToken, $baseHost);
+        }
+
+        if($authMethod == 'oauth' && $useV2Request) {
+            $response = $this->lc_oauth_wp_remote_v2('get', $finalEndpoint);
+            $logger = LeadConnector_Logger::get_instance();
+            $logger->info('get_custom_values', $response);
+            if($endpoint == 'get_custom_values'){
+                $this->lc_save_custom_values($response);
+            }
+            return $response;
         }
 
         return $this->lc_wp_remote_get($finalEndpoint, $api_key, $baseHost);
@@ -1474,7 +1543,7 @@ class LeadConnector_Admin
                 'message' => 'Invalid Lead Connector options'
             ];
         }
-
+        
         $accessToken = $accessToken ? $accessToken : $leadConnectorOptions[lead_connector_constants\lc_options_oauth_access_token];
         $accessToken = $this->lc_decrypt_string($accessToken); // Decrypt the access token
         // Prepare request arguments
@@ -1593,7 +1662,7 @@ class LeadConnector_Admin
         $css_to_load = plugin_dir_url(__FILE__) . 'app.css';
         $vendor_css_to_load = plugin_dir_url(__FILE__) . 'app2.css';
 
-        wp_enqueue_style('vue_lead_connector_app', $css_to_load, array(), $this->version, 'all');
+        wp_enqueue_style('vue_lead_connector_app', $css_to_load, array(), $this->version, 'all', false);
         // wp_enqueue_style('vue_lead_connector_vendor', $vendor_css_to_load, array(), $this->version, 'all');
 
     }
@@ -1605,6 +1674,29 @@ class LeadConnector_Admin
      */
     public function enqueue_scripts($hook)
     {
+        // Only load the admin script if user is logged in to WordPress admin
+        if (!is_admin() || !current_user_can('manage_options')) {
+            return;
+        }
+        
+        // Always load the admin script on all admin pages (includes CDN menu observer)
+        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/lc-admin.js', array('jquery'), $this->version, false);
+        
+        // Debug: Check if CDN constants are defined
+        $cdn_site_id = defined('CDN_SITE_ID') ? CDN_SITE_ID : '';
+        $cdn_site_token = defined('CDN_SITE_TOKEN') ? CDN_SITE_TOKEN : '';
+                
+        // Localize CDN config values for JavaScript access
+        wp_localize_script($this->plugin_name, 'cdnConfig', array(
+            'siteId' => $cdn_site_id,
+            'siteToken' => $cdn_site_token,
+            'nonce' => wp_create_nonce('cdn_purge_all_domains_nonce'),
+            'debug' => array(
+                'siteIdDefined' => defined('CDN_SITE_ID'),
+                'siteTokenDefined' => defined('CDN_SITE_TOKEN'),
+                'scriptName' => $this->plugin_name
+            )
+        ));
 
         if ($hook != 'toplevel_page_lc-plugin') {
             return;
@@ -1623,8 +1715,6 @@ class LeadConnector_Admin
          * between the defined hooks and the functions defined in this
          * class.
          */
-
-        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/lc-admin.js', array('jquery'), $this->version, false);
         if (in_array($_SERVER['REMOTE_ADDR'], array('10.255.0.2', '::1'))) {
             // DEV Vue dynamic loading
             $js_to_load = plugin_dir_url(__FILE__) . 'app.js';
@@ -1666,7 +1756,9 @@ class LeadConnector_Admin
                 'LEAD_CONNECTOR_BASE_URL' => LEAD_CONNECTOR_BASE_URL,
                 'LEAD_CONNECTOR_DISPLAY_NAME' => LEAD_CONNECTOR_DISPLAY_NAME,
                 'LC_ROOT_DOMAIN' => LC_ROOT_DOMAIN,
-                'LC_BASE_URL' => LC_BASE_URL
+                'LC_BASE_URL' => LC_BASE_URL,
+                'LC_REPUTATION_WIDGET_SCRIPT_URL' => LC_REPUTATION_WIDGET_SCRIPT_URL,
+                'LC_REPUTATION_WIDGET_BASE_URL' => LC_REPUTATION_WIDGET_BASE_URL
             )
         );
 
@@ -1738,6 +1830,15 @@ class LeadConnector_Admin
             'permission_callback' => function () {
                 return current_user_can('manage_options');
             },
+        ));
+        /**
+         * This endpoint is used to save custom values - Mainly done for async purposes.
+         * If we need to save custom values, we will call this endpoint.
+         */
+        register_rest_route('lc_internal_api/v1', '/save_custom_values', array(
+            'methods' => WP_REST_Server::CREATABLE,
+            'callback' => array($this, 'lc_async_save_custom_values'),
+            'permission_callback' => '__return_true', // Internal endpoint, security is handled by cookie auth
         ));
     }
 
@@ -1939,13 +2040,14 @@ class LeadConnector_Admin
         $funnel_host = parse_url($funnel_step_url, PHP_URL_HOST);
         $is_whitelabeled = false;
 
-        if (strpos($funnel_host, 'leadconnectorhq.com') !== false) {
+        if ($funnel_host !== 'app.leadconnectorhq.com') {
             $is_whitelabeled = true;
         }
 
         // Change the host to app.leadconnectorhq.com if it's whitelabeled
         if ($is_whitelabeled) {
             $funnel_step_url = str_replace($funnel_host, 'app.leadconnectorhq.com', $funnel_step_url);
+            $funnel_host = 'app.leadconnectorhq.com';
         }
 
         // Old Code Do not remove
@@ -2084,5 +2186,20 @@ class LeadConnector_Admin
             'could_have_conflict' => $could_have_conflict,
             'plugins' => $plugins_with_conflict,
         );
+    }
+
+    public function lc_async_save_custom_values($request) {
+        $data = $request->get_json_params();
+        // Fallback for non-blocking requests where get_json_params can fail
+        if (empty($data)) {
+            $raw_body = $request->get_body();
+            $data = json_decode($raw_body, true);
+        }
+
+        if (!empty($data) && isset($data['custom_values'])) {
+            $custom_values_manager = new LeadConnector_CustomValues();
+            $custom_values_manager->store_custom_values($data['custom_values']);
+        }
+        return new WP_REST_Response(array('status' => 'success'), 200);
     }
 }

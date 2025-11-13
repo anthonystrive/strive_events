@@ -1,17 +1,17 @@
 <?php 
 
-class PendoEvent{
-    private string $eventName;
-    private array $eventAttributes;
+class StateUpdate{
+    private $eventName;
+    private $eventAttributes;
 
-    private LeadConnector_Admin $leadConnector_admin;
+    private $leadConnector_admin;
 
-    private string $pendoEndPoint = 'wordpress/lc-plugin/pendo/track'; 
+    private $stateUpdateEndPoint = 'wordpress/lc-plugin/state/update'; 
 
     /**
-     * Constructor for the PendoEvent
-     * @param string $eventName The name of the event
-     * @param array $eventAttributes K,V pairs of the event attributes
+     * Constructor for the StateUpdate
+     * @param string $stateName The name of the state
+     * @param array $stateAttributes K,V pairs of the state attributes
      * @return static 
      */
     public function __construct(string $eventName, array $eventAttributes){
@@ -75,7 +75,7 @@ class PendoEvent{
     public function send(): bool{
         try{
             try{
-                $endpoint = $this->pendoEndPoint . "/" . $this->getAccountId();
+                $endpoint = $this->stateUpdateEndPoint . "/" . $this->getAccountId();
                 $response = $this->leadConnector_admin->lc_oauth_wp_remote_v2('post', $endpoint, $this->createEventBody());
             }
             catch(Exception $e){
