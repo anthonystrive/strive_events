@@ -150,9 +150,13 @@ class GF_Field_Signature extends GF_Field {
 	/**
 	 * Returns the field inner markup.
 	 *
-	 * @param array $form The Form Object currently being processed.
+	 * @since 3.0
+	 * @since 4.7 Switched from Super Signature to Signature Pad.
+	 * @since 4.9 Removed the "{prefix}_valid" input that was left behind following the switch to Signature Pad.
+	 *
+	 * @param array        $form  The Form Object currently being processed.
 	 * @param string|array $value The field value. From default/dynamic population, $_POST, or a resumed incomplete submission.
-	 * @param null|array $entry Null or the Entry Object currently being edited.
+	 * @param null|array   $entry Null or the Entry Object currently being edited.
 	 *
 	 * @return string
 	 */
@@ -190,7 +194,7 @@ class GF_Field_Signature extends GF_Field {
 
 			$input = '';
 
-			$signature_filename = ! empty( $value ) ? $value : rgpost( "{$field_id}_signature_filename" );
+			$signature_filename = $value;
 			$container_style = rgar( $form, 'labelPlacement', 'top_label' ) == 'top_label' ? '' : "style='display:-moz-inline-stack; display: inline-block; zoom: 1; *display: inline;'";
 
 			if ( ! empty( $signature_filename ) ) {
@@ -213,7 +217,7 @@ class GF_Field_Signature extends GF_Field {
 					// include the delete link
 					$delete_icon = gf_signature()->is_gravityforms_supported( '2.5.5.4' ) ? '<i class="gform-icon gform-icon--circle-delete gform-c-red"></i>' : '<img src="' . GFCommon::get_base_url() . '/images/delete.png" style="margin: 0 8px"/>';
 					$input      .= sprintf(
-						"<a href='javascript:void(0);' title='%s' onclick='window.gform.signature.deleteSignature( %d, %d, %d );' class='gform-signature-action'>%s</a>",
+						"<a href='javascript:void(0);' title='%s' onclick='window.gform.signature.deleteSignature( %d, %d, %d, this );' class='gform-signature-action'>%s</a>",
 						esc_attr__( 'Delete file', 'gravityformssignature' ),
 						rgar( $entry, 'id' ),
 						$form_id,
@@ -223,16 +227,17 @@ class GF_Field_Signature extends GF_Field {
 
 				}
 
-				$input .= sprintf( "</div></div></div><input type='hidden' value='%s' name='%s_signature_filename' id='%s_signature_filename'/>", $signature_filename, $field_id, $field_id );
+				$input .= "</div></div></div>";
 
 				$input .= "<style type='text/css'>#{$field_id}_resetbutton {display:none}</style>";
 
 			}
 
+			$input .= sprintf( "<input type='hidden' value='%s' name='input_%s' id='%s_signature_filename'/>", esc_attr( $signature_filename ), $id, $field_id );
+
 			$display = ! empty( $signature_filename ) ? 'display:none;' : '';
 
-			$input .= "<div class='gfield_signature_ui_container gform-theme__no-reset--children' {$container_style}><div id='{$field_id}_Container' class='gfield_signature_container ginput_container' style='height:{$boxheight}px; width:{$boxwidth}px; {$display}' >" .
-			          "<input type='hidden' class='gform_hidden' name='{$field_id}_valid' id='{$field_id}_valid' />";
+			$input .= "<div class='gfield_signature_ui_container gform-theme__no-reset--children' {$container_style}><div id='{$field_id}_Container' class='gfield_signature_container ginput_container' style='height:{$boxheight}px; width:{$boxwidth}px; {$display}' >";
 
 			$icon_url = gf_signature()->get_base_url() . '/assets/img/pen.cur';
 			$input .= "<canvas id='" . esc_attr( $field_id ) . "' width='" . esc_attr( $boxwidth ) . "' height='" . esc_attr( $boxheight ) . "' style='border-style: " . esc_attr( $borderstyle ) . "; border-width: " . esc_attr( $borderwidth ) . "; border-color: " . esc_attr( $bordercolor ) . "; background-color:" . esc_attr( $bgcolor ) . "; cursor: url(" . esc_url( $icon_url ) . "), pointer;'></canvas>";
@@ -282,19 +287,46 @@ class GF_Field_Signature extends GF_Field {
 	/**
 	 * Used to determine the required validation result.
 	 *
+	 * @since 4.9 Updated for compatibility with the switch to Signature Pad, which doesn't perform JS-based validation.
+	 *
 	 * @param int $form_id The ID of the form currently being processed.
 	 *
 	 * @return bool
 	 */
 	public function is_value_submission_empty( $form_id ) {
-		$input_prefix = "input_{$form_id}_{$this->id}";
-		$is_invalid   = rgempty( "{$input_prefix}_signature_filename" ) && rgempty( "{$input_prefix}_valid" );
+		$input_prefix     = "input_{$this->id}";
+		$data_input_value = rgpost( $input_prefix . '_data' );
+		$is_invalid       = rgempty( $input_prefix ) && ( empty( $data_input_value ) || ! is_string( $data_input_value ) || ! str_starts_with( $data_input_value, 'data:image/png;base64,' ) );
 
 		if ( $is_invalid && empty( $this->errorMessage ) ) {
 			$this->errorMessage = __( 'Please enter your signature.', 'gravityformssignature' );
 		}
 
 		return $is_invalid;
+	}
+
+	/**
+	 * Validates that the provided signature filename ends with .png and that the file exists.
+	 *
+	 * @since 4.9
+	 *
+	 * @param string|array $value The signature filename.
+	 * @param array        $form  The form currently being processed.
+	 *
+	 * @return void
+	 */
+	public function validate( $value, $form ) {
+		if ( empty( $value ) ) {
+			if ( $this->isRequired ) {
+				$this->failed_validation = true;
+			}
+		} elseif ( ! is_string( $value ) || ! str_ends_with( $value, '.png' ) || ! file_exists( GFSignature::get_signatures_folder() . $value ) ) {
+			$this->failed_validation = true;
+		}
+
+		if ( $this->failed_validation ) {
+			$this->validation_message = $this->errorMessage ?: __( 'Please enter your signature.', 'gravityformssignature' );
+		}
 	}
 
 	/**
@@ -329,6 +361,9 @@ class GF_Field_Signature extends GF_Field {
 	 */
 	public function get_value_save_entry( $value, $form, $input_name, $lead_id, $lead ) {
 
+		if ( ! empty( $value ) ) {
+			return $value;
+		}
 		return $this->maybe_save_signature();
 	}
 
@@ -435,10 +470,19 @@ class GF_Field_Signature extends GF_Field {
 	 * @return string
 	 */
 	public function get_value_url( $value ) {
-		$modifiers = $this->get_modifiers();
-		$signature = new GF_Signature_Image( gf_signature(), pathinfo( $value, PATHINFO_FILENAME ), $this->formId, $this->id, in_array( 'transparent', $modifiers ), in_array( 'download', $modifiers ) );
-
-		return $signature->get_url();
+		if ( is_array( $value ) ) {
+			$urls = array();
+			foreach ( $value as $val ) {
+				$modifiers = $this->get_modifiers();
+				$signature = new GF_Signature_Image( gf_signature(), pathinfo( $val, PATHINFO_FILENAME ), $this->formId, $this->id, in_array( 'transparent', $modifiers ), in_array( 'download', $modifiers ) );
+				$urls[] = $signature->get_url();
+			}
+			return $urls;
+		} else {
+			$modifiers = $this->get_modifiers();
+			$signature = new GF_Signature_Image( gf_signature(), pathinfo( $value, PATHINFO_FILENAME ), $this->formId, $this->id, in_array( 'transparent', $modifiers ), in_array( 'download', $modifiers ) );
+			return $signature->get_url();
+		}
 	}
 
 
@@ -458,20 +502,46 @@ class GF_Field_Signature extends GF_Field {
 		$input_data   = "{$input_prefix}_data";
 
 		$signature_data = rgpost( $input_data );
-		$filename       = ! rgempty( $input_name ) ? rgpost( $input_name ) : rgpost( "{$input_prefix}_signature_filename" );
+		$filenames = array();
+		$output = null;
 
-		if ( ! empty( $filename ) && ! empty( $signature_data ) ) {
-			gf_signature()->delete_signature_file( $filename );
-			$filename = false;
+		$filenames = rgpost( $input_name );
+
+		if ( is_array( $signature_data ) ) {
+			foreach ( $signature_data as $index => $data ) {
+				$current_filename = $filenames[$index];
+
+				if ( ! empty( $current_filename ) && ! empty( $data ) ) {
+					gf_signature()->delete_signature_file( $current_filename );
+					$current_filename = false;
+				}
+
+				if ( empty( $current_filename ) && ! empty( $data ) ) {
+					$current_filename = gf_signature()->save_signature( $input_data, '', $index );
+				}
+
+				$filenames[ $index ] = $current_filename;
+			}
+			$_POST[ $input_name ] = $filenames;
+			$output = $filenames;
+		} else {
+			$filename = $filenames;
+
+			if ( ! empty( $filename ) && ! empty( $signature_data ) ) {
+				gf_signature()->delete_signature_file( $filename );
+				$filename = false;
+			}
+
+			if ( empty( $filename ) && ! empty( $signature_data ) ) {
+				$filename = gf_signature()->save_signature( $input_data );
+				$_POST["{$input_name}"] = $filename;
+			}
+			$output = $filename;
 		}
 
-		if ( empty( $filename ) && ! empty( $signature_data ) ) {
-			$filename = gf_signature()->save_signature( $input_data );
-			$_POST["{$input_prefix}_signature_filename"] = $filename;
-			unset( $_POST[ $input_data ] );
-		}
+		unset( $_POST[ $input_data ] );
 
-		return $filename;
+		return $output;
 	}
 
 	/**

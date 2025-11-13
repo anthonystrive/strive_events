@@ -10,7 +10,7 @@ GFForms::include_addon_framework();
 class GFSignature extends GFAddOn {
 
 	protected $_version = GF_SIGNATURE_VERSION;
-	protected $_min_gravityforms_version = '1.9.14';
+	protected $_min_gravityforms_version = '2.9';
 	protected $_slug = 'gravityformssignature';
 	protected $_path = 'gravityformssignature/signature.php';
 	protected $_full_path = __FILE__;
@@ -198,7 +198,25 @@ class GFSignature extends GFAddOn {
 	}
 
 	public static function has_signature_field( $form ) {
-		return ! rgempty( GFFormsModel::get_fields_by_type( $form, array( 'signature' ) ) );
+		if ( ! is_array( $form ) || ! isset( $form['fields'] ) ) {
+			return false;
+		}
+
+		$fields = $form['fields'];
+		if ( ! is_array( $fields ) ) {
+			return false;
+		}
+		foreach ( $fields as $field ) {
+			if ( $field->type === 'signature' ) {
+				return true;
+			}
+			if ( $field->type === 'repeater' && ! rgempty( $field->fields ) ) {
+				if ( self::has_signature_field( array( 'fields' => $field->fields ) ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -525,57 +543,83 @@ class GFSignature extends GFAddOn {
 	/**
 	 * Maybe save the signature.
 	 *
-	 * @param string $input_name The input name to use when accessing the $_POST.
+	 * @since Unknown
+	 * @since 4.7 Updated for compatibility with the switch from Super Signature to Signature Pad.
+	 * @since 4.9 Added early returns and logging updates.
+	 *
+	 * @param string $input_name  The input name to use when accessing the $_POST.
 	 * @param string $name_prefix The text to use as the filename prefix.
+	 * @param int $index The index of the signature to save.
 	 *
 	 * @return string
 	 */
-	public function save_signature( $input_name, $name_prefix = '' ) {
+	public function save_signature( $input_name, $name_prefix = '', $index = 0 ) {
+		$this->log_debug( __METHOD__ . "(): Running for input {$input_name}." );
 		$signature_data = rgpost( $input_name );
+		
+		if ( is_array( $signature_data ) ) {
+			$signature_data = $signature_data[$index];
+		}
 
-		// Log raw input receipt.
-		$this->log_debug( __METHOD__ . "(): Received signature data. Input length: " . strlen( $signature_data ) );
+		if ( empty( $signature_data ) || ! is_string( $signature_data ) ) {
+			$this->log_error( __METHOD__ . '(): No signature data provided.' );
 
-		$signature_data = str_replace( 'data:image/png;base64,', '', $signature_data );
+			return '';
+		}
+
+		$this->log_debug( __METHOD__ . "(): Signature data length: " . strlen( $signature_data ) );
+
+		$data_prefix = 'data:image/png;base64,';
+
+		if ( ! str_starts_with( $signature_data, $data_prefix ) ) {
+			$this->log_error( __METHOD__ . '(): Data is not a PNG data URI.' );
+
+			return '';
+		}
+
+		$signature_data = str_replace( $data_prefix, '', $signature_data );
 
 		// Extract background color from signature data.
 		$background_color = ''; // css color
 		$signature_data   = preg_replace_callback(
 			'/;background-color:(.*);?$/',
-			function( $matches ) use ( &$background_color ) {
+			function ( $matches ) use ( &$background_color ) {
 				$background_color = $matches[1];
-				$this->log_debug( __METHOD__ . "(): Extracted background color: " . $background_color );
+
 				return '';
 			},
 			$signature_data
 		);
+		$this->log_debug( __METHOD__ . '(): Extracted background color: ' . $background_color );
 
 		$signature_data = str_replace( ' ', '+', $signature_data );
-		$decoded_data = base64_decode( $signature_data );
+		$decoded_data   = base64_decode( $signature_data );
 
 		// Add base64 validation check.
 		if ( $decoded_data === false ) {
-			$this->log_error( __METHOD__ . "(): Base64 decoding failed. Input sample: " . substr( $signature_data, 0, 50 ) );
+			$this->log_error( __METHOD__ . '(): Base64 decoding failed. Input sample: ' . substr( $signature_data, 0, 50 ) );
+
 			return '';
 		}
 
 		// Add PNG header check.
 		if ( substr( $decoded_data, 0, 8 ) !== "\x89PNG\x0d\x0a\x1a\x0a" ) {
-			$this->log_error( __METHOD__ . "(): Invalid PNG header. First 8 bytes: " . bin2hex( substr( $decoded_data, 0, 8 ) ) );
+			$this->log_error( __METHOD__ . '(): Invalid PNG header. First 8 bytes: ' . bin2hex( substr( $decoded_data, 0, 8 ) ) );
+
 			return '';
 		}
 
 		// Add GD check.
-		if ( !function_exists( 'imagecreatefromstring' ) ) {
-			$this->log_error( __METHOD__ . "(): GD library not installed" );
+		if ( ! function_exists( 'imagecreatefromstring' ) ) {
+			$this->log_error( __METHOD__ . '(): GD library not installed.' );
+
 			return '';
 		}
 
 		$gd_signature = @imagecreatefromstring( $decoded_data );
 		if ( $gd_signature === false ) {
-			$this->log_error( __METHOD__ . "(): imagecreatefromstring() failed" );
-			$this->log_debug( __METHOD__ . "(): Decoded data length: " . strlen( $decoded_data ) );
-			$this->log_debug( __METHOD__ . "(): First 100 bytes (hex): " . bin2hex( substr( $decoded_data, 0, 100 ) ) );
+			$this->log_error( __METHOD__ . sprintf( '(): imagecreatefromstring() failed. Decoded data length: %d. First 100 bytes (hex): %s', strlen( $decoded_data ), bin2hex( substr( $decoded_data, 0, 100 ) ) ) );
+
 			return '';
 		}
 
@@ -618,6 +662,8 @@ class GFSignature extends GFAddOn {
 
 			return '';
 		}
+
+		$this->log_debug( __METHOD__ . '(): Signature filename: ' . $filename );
 
 		return $filename;
 	}

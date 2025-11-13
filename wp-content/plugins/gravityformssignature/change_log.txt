@@ -1,3 +1,11 @@
+### 4.9.0 | 2025-09-05
+- Added support for Signature fields inside repeater fields.
+- Updated minimum required version of Gravity Forms to 2.9.
+- Fixed an issue where signing is offset when the signature canvas is wider than the container and revealed by conditional logic.
+- Fixed an issue with the canvas when the field is displayed by the Conversational Forms Add-On.
+- Fixed a JavaScript error that occurs when the form also has a Kit Add-On feed and Creator Network Recommendations is enabled on the Form Settings tab of the Form Settings > Kit page.
+- Fixed an issue where the field fails validation when it is required and used as an editable field on Gravity Flow steps.
+
 ### 4.8.0 | 2025-02-20
 - Fixed an issue where the Signature field doesn't work when the form is loaded inside a modal.
 - Fixed an issue where the Signature is all black when the signature field is in a multi-page form and the form is rendered via AJAX.

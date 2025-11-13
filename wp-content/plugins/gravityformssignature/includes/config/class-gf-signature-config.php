@@ -32,12 +32,18 @@ class GF_Signature_Config extends GF_Config {
 			}
 			$data[ $form_id ] = array();
 
-			// Add every instance of the signature field to the data array.
-			foreach ( $form['fields'] as $field ) {
-				if ( $field->type == 'signature' ) {
-					$data[ $form_id ][ $field->id ] = $field->get_signaturepad_init_options( $form );
+			// Add every instance of the signature field to the data array, including those nested within repeater fields.
+			$add_signature_fields = function( $fields ) use ( &$add_signature_fields, &$data, $form_id, $form ) {
+				foreach ( $fields as $field ) {
+					if ( $field->type == 'signature' ) {
+						$data[ $form_id ][ $field->id ] = $field->get_signaturepad_init_options( $form );
+					} elseif ( $field->type == 'repeater' && ! empty( $field->fields ) ) {
+						$add_signature_fields( $field->fields );
+					}
 				}
-			}
+			};
+
+			$add_signature_fields( $form['fields'] );
 		}
 
 		return array(
