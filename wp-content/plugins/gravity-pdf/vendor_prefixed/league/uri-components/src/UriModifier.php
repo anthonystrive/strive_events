@@ -23,7 +23,7 @@ use GFPDF_Vendor\League\Uri\Components\Query;
 use GFPDF_Vendor\League\Uri\Contracts\PathInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
 use GFPDF_Vendor\League\Uri\Exceptions\SyntaxError;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function ltrim;
 use function rtrim;
 use function sprintf;
@@ -509,7 +509,7 @@ final class UriModifier
      */
     private static function normalizeComponent(?string $component, $uri) : ?string
     {
-        if ($uri instanceof \Psr\Http\Message\UriInterface) {
+        if ($uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
             return (string) $component;
         }
         return $component;

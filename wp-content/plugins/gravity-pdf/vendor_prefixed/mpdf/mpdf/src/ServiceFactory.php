@@ -44,8 +44,8 @@ class ServiceFactory
         $colorConverter = new \GFPDF_Vendor\Mpdf\Color\ColorConverter($mpdf, $colorModeConverter, $colorSpaceRestrictor);
         $tableOfContents = new \GFPDF_Vendor\Mpdf\TableOfContents($mpdf, $sizeConverter);
         $cacheBasePath = $config['tempDir'] . '/mpdf';
-        $cache = new \GFPDF_Vendor\Mpdf\Cache($cacheBasePath, $config['cacheCleanupInterval']);
-        $fontCache = new \GFPDF_Vendor\Mpdf\Fonts\FontCache(new \GFPDF_Vendor\Mpdf\Cache($cacheBasePath . '/ttfontdata', $config['cacheCleanupInterval']));
+        $cache = new \GFPDF\Helper\Mpdf\Cache($cacheBasePath, $config['cacheCleanupInterval']);
+        $fontCache = new \GFPDF_Vendor\Mpdf\Fonts\FontCache(new \GFPDF\Helper\Mpdf\Cache($cacheBasePath . '/ttfontdata', $config['cacheCleanupInterval']));
         $fontFileFinder = new \GFPDF_Vendor\Mpdf\Fonts\FontFileFinder($config['fontDir']);
         if ($this->container && $this->container->has('httpClient')) {
             $httpClient = $this->container->get('httpClient');

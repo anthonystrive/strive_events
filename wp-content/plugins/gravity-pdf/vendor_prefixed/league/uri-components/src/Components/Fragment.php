@@ -17,7 +17,7 @@ namespace GFPDF_Vendor\League\Uri\Components;
 use GFPDF_Vendor\League\Uri\Contracts\FragmentInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriComponentInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use TypeError;
 use function sprintf;
 final class Fragment extends \GFPDF_Vendor\League\Uri\Components\Component implements \GFPDF_Vendor\League\Uri\Contracts\FragmentInterface
@@ -58,8 +58,8 @@ final class Fragment extends \GFPDF_Vendor\League\Uri\Components\Component imple
         if ($uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface) {
             return new self($uri->getFragment());
         }
-        if (!$uri instanceof \Psr\Http\Message\UriInterface) {
-            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
+        if (!$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
+            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \GFPDF_Vendor\Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
         }
         $component = $uri->getFragment();
         if ('' === $component) {

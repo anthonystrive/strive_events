@@ -23,7 +23,7 @@ use GFPDF_Vendor\League\Uri\IPv4Calculators\BCMathCalculator;
 use GFPDF_Vendor\League\Uri\IPv4Calculators\GMPCalculator;
 use GFPDF_Vendor\League\Uri\IPv4Calculators\IPv4Calculator;
 use GFPDF_Vendor\League\Uri\IPv4Calculators\NativeCalculator;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function array_pop;
 use function count;
 use function explode;

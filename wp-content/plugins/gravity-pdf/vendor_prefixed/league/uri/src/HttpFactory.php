@@ -11,11 +11,11 @@
 declare (strict_types=1);
 namespace GFPDF_Vendor\League\Uri;
 
-use Psr\Http\Message\UriFactoryInterface;
-use Psr\Http\Message\UriInterface;
-final class HttpFactory implements \Psr\Http\Message\UriFactoryInterface
+use GFPDF_Vendor\Psr\Http\Message\UriFactoryInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface;
+final class HttpFactory implements \GFPDF_Vendor\Psr\Http\Message\UriFactoryInterface
 {
-    public function createUri(string $uri = '') : \Psr\Http\Message\UriInterface
+    public function createUri(string $uri = '') : \GFPDF_Vendor\Psr\Http\Message\UriInterface
     {
         return \GFPDF_Vendor\League\Uri\Http::createFromString($uri);
     }

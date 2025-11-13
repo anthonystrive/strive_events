@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'gravitypdf/gravitypdf',
-        'pretty_version' => '6.13.1',
-        'version' => '6.13.1.0',
-        'reference' => 'b77eeeba627981746f43bdfa3055fdabb2ba63f0',
+        'pretty_version' => '6.14.0',
+        'version' => '6.14.0.0',
+        'reference' => '263d6796c23a98e9269e89bacb31c3d6d1025d93',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -23,9 +23,9 @@
             ),
         ),
         'gravitypdf/gravitypdf' => array(
-            'pretty_version' => '6.13.1',
-            'version' => '6.13.1.0',
-            'reference' => 'b77eeeba627981746f43bdfa3055fdabb2ba63f0',
+            'pretty_version' => '6.14.0',
+            'version' => '6.14.0.0',
+            'reference' => '263d6796c23a98e9269e89bacb31c3d6d1025d93',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

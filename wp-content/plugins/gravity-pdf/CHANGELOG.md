@@ -1,5 +1,26 @@
 # Changelog
 
+## 6.14.0
+* 🎉 Feature: Rotate Gravity PDF log files when Gravity Forms logging is enabled. This prevents the log file getting to large.
+* 🎉 Feature: Add support for using v1, v2, and v3 of the PSR/Log Composer library with Gravity PDF
+* 🐞Bug: Fix PHP error if a third-party plugin loads PSR/Log v2 or v3
+
+## 6.13.5
+* 🐞Bug: Ensure background queue uses correct entry data when resending notifications
+* 🐞Bug: Prevent plugins corrupting PDF data when viewing/downloading (via output buffer)
+
+## 6.13.4
+* 🐞Bug: Resolve PDF View/Download issue if both Event Espresso and LifterLMS plugin are installed 
+
+## 6.13.3
+* 🔒 Security: Remove the mPDF and Gravity PDF version numbers in the PDF metadata
+* 🐞Bug: Resolve PHP error in 6.13.2 upgrade routine if the temporary PDF directory has been incorrectly set to a shared system folder
+* 🐞Bug: Resolve PHP error if the `page` or `subview` admin URL parameters are arrays
+
+## 6.13.2
+* 🐞 Bug: Fix plugin build issue preventing the mPDF cache filesystem fix (6.13.0) from working
+* 🧹 Housekeeping: Add upgrade routine to reset the temporary directory permissions
+
 ## 6.13.1
 * 🐞 Bug: Only enable image PDF debugging when both `WP_DEBUG` and `WP_DEBUG_DISPLAY` constants are set to true 
 

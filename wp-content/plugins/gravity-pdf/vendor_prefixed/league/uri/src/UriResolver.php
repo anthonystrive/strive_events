@@ -12,7 +12,7 @@ declare (strict_types=1);
 namespace GFPDF_Vendor\League\Uri;
 
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function array_pop;
 use function array_reduce;
 use function count;
@@ -52,7 +52,7 @@ final class UriResolver
     {
         self::filterUri($uri);
         self::filterUri($base_uri);
-        $null = $uri instanceof \Psr\Http\Message\UriInterface ? '' : null;
+        $null = $uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null;
         if ($null !== $uri->getScheme()) {
             return $uri->withPath(self::removeDotSegments($uri->getPath()));
         }
@@ -77,7 +77,7 @@ final class UriResolver
      */
     private static function filterUri($uri) : void
     {
-        if (!$uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface && !$uri instanceof \Psr\Http\Message\UriInterface) {
+        if (!$uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface && !$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
             throw new \TypeError(\sprintf('The uri must be a valid URI object received `%s`', \gettype($uri)));
         }
     }
@@ -130,8 +130,8 @@ final class UriResolver
     {
         $target_path = $uri->getPath();
         $target_query = $uri->getQuery();
-        $null = $uri instanceof \Psr\Http\Message\UriInterface ? '' : null;
-        $baseNull = $base_uri instanceof \Psr\Http\Message\UriInterface ? '' : null;
+        $null = $uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null;
+        $baseNull = $base_uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null;
         if (0 === \strpos($target_path, '/')) {
             return [$target_path, $target_query];
         }
@@ -184,7 +184,7 @@ final class UriResolver
         if (!self::isRelativizable($uri, $base_uri)) {
             return $uri;
         }
-        $null = $uri instanceof \Psr\Http\Message\UriInterface ? '' : null;
+        $null = $uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null;
         $uri = $uri->withScheme($null)->withPort(null)->withUserInfo($null)->withHost($null);
         $target_path = $uri->getPath();
         if ($target_path !== $base_uri->getPath()) {
@@ -216,7 +216,7 @@ final class UriResolver
     private static function getComponent(string $method, $uri) : ?string
     {
         $component = $uri->{$method}();
-        if ($uri instanceof \Psr\Http\Message\UriInterface && '' === $component) {
+        if ($uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface && '' === $component) {
             return null;
         }
         return $component;
@@ -232,7 +232,7 @@ final class UriResolver
      */
     private static function formatHost($uri)
     {
-        if (!$uri instanceof \Psr\Http\Message\UriInterface) {
+        if (!$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
             return $uri;
         }
         $host = $uri->getHost();

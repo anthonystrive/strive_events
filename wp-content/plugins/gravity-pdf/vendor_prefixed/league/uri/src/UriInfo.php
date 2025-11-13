@@ -12,7 +12,7 @@ declare (strict_types=1);
 namespace GFPDF_Vendor\League\Uri;
 
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function explode;
 use function implode;
 use function preg_replace_callback;
@@ -33,7 +33,7 @@ final class UriInfo
      */
     private static function emptyComponentValue($uri) : ?string
     {
-        return $uri instanceof \Psr\Http\Message\UriInterface ? '' : null;
+        return $uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null;
     }
     /**
      * Filter the URI object.
@@ -50,7 +50,7 @@ final class UriInfo
      */
     private static function filterUri($uri)
     {
-        if ($uri instanceof \Psr\Http\Message\UriInterface || $uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface) {
+        if ($uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface || $uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface) {
             return $uri;
         }
         throw new \TypeError(\sprintf('The uri must be a valid URI object received `%s`', \is_object($uri) ? \get_class($uri) : \gettype($uri)));
@@ -139,7 +139,7 @@ final class UriInfo
     {
         $uri = self::normalize($uri);
         $base_uri = self::normalize($base_uri);
-        return (string) $uri->withFragment($uri instanceof \Psr\Http\Message\UriInterface ? '' : null) === (string) $base_uri->withFragment($base_uri instanceof \Psr\Http\Message\UriInterface ? '' : null);
+        return (string) $uri->withFragment($uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null) === (string) $base_uri->withFragment($base_uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface ? '' : null);
     }
     /**
      * Returns the URI origin property as defined by WHATWG URL living standard.

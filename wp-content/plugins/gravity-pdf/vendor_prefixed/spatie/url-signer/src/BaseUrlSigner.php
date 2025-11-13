@@ -5,7 +5,7 @@ namespace GFPDF_Vendor\Spatie\UrlSigner;
 use DateTime;
 use GFPDF_Vendor\League\Uri\Http;
 use GFPDF_Vendor\League\Uri\QueryString;
-use Psr\Http\Message\UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface;
 use GFPDF_Vendor\Spatie\UrlSigner\Exceptions\InvalidExpiration;
 use GFPDF_Vendor\Spatie\UrlSigner\Exceptions\InvalidSignatureKey;
 abstract class BaseUrlSigner implements \GFPDF_Vendor\Spatie\UrlSigner\UrlSigner
@@ -70,7 +70,7 @@ abstract class BaseUrlSigner implements \GFPDF_Vendor\Spatie\UrlSigner\UrlSigner
      *
      * @return \League\Url\UrlImmutable
      */
-    protected function signUrl(\Psr\Http\Message\UriInterface $url, $expiration, $signature)
+    protected function signUrl(\GFPDF_Vendor\Psr\Http\Message\UriInterface $url, $expiration, $signature)
     {
         $query = \GFPDF_Vendor\League\Uri\QueryString::extract($url->getQuery());
         $query[$this->expiresParameter] = $expiration;
@@ -144,7 +144,7 @@ abstract class BaseUrlSigner implements \GFPDF_Vendor\Spatie\UrlSigner\UrlSigner
      *
      * @return UriInterface
      */
-    protected function getIntendedUrl(\Psr\Http\Message\UriInterface $url)
+    protected function getIntendedUrl(\GFPDF_Vendor\Psr\Http\Message\UriInterface $url)
     {
         $intendedQuery = \GFPDF_Vendor\League\Uri\QueryString::extract($url->getQuery());
         unset($intendedQuery[$this->expiresParameter]);
@@ -182,7 +182,7 @@ abstract class BaseUrlSigner implements \GFPDF_Vendor\Spatie\UrlSigner\UrlSigner
      *
      * @return bool
      */
-    protected function hasValidSignature(\Psr\Http\Message\UriInterface $url)
+    protected function hasValidSignature(\GFPDF_Vendor\Psr\Http\Message\UriInterface $url)
     {
         $query = \GFPDF_Vendor\League\Uri\QueryString::extract($url->getQuery());
         $expiration = $query[$this->expiresParameter];

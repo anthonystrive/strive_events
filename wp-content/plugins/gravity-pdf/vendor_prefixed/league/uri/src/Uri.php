@@ -17,7 +17,7 @@ use GFPDF_Vendor\League\Uri\Exceptions\IdnaConversionFailed;
 use GFPDF_Vendor\League\Uri\Exceptions\IdnSupportMissing;
 use GFPDF_Vendor\League\Uri\Exceptions\SyntaxError;
 use GFPDF_Vendor\League\Uri\Idna\Idna;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function array_filter;
 use function array_map;
 use function base64_decode;
@@ -525,8 +525,8 @@ final class Uri implements \GFPDF_Vendor\League\Uri\Contracts\UriInterface
             }
             return new self($uri->getScheme(), $user, $pass, $uri->getHost(), $uri->getPort(), $uri->getPath(), $uri->getQuery(), $uri->getFragment());
         }
-        if (!$uri instanceof \Psr\Http\Message\UriInterface) {
-            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s`', \Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
+        if (!$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
+            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s`', \GFPDF_Vendor\Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
         }
         $scheme = $uri->getScheme();
         if ('' === $scheme) {

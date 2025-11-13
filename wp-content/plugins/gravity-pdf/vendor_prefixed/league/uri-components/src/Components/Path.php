@@ -17,7 +17,7 @@ namespace GFPDF_Vendor\League\Uri\Components;
 use GFPDF_Vendor\League\Uri\Contracts\PathInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriComponentInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use TypeError;
 use function array_pop;
 use function array_reduce;
@@ -98,8 +98,8 @@ final class Path extends \GFPDF_Vendor\League\Uri\Components\Component implement
      */
     public static function createFromUri($uri) : self
     {
-        if (!$uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface && !$uri instanceof \Psr\Http\Message\UriInterface) {
-            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
+        if (!$uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface && !$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
+            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \GFPDF_Vendor\Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
         }
         $path = $uri->getPath();
         $authority = $uri->getAuthority();

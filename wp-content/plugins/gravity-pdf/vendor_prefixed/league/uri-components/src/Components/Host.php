@@ -23,7 +23,7 @@ use GFPDF_Vendor\League\Uri\Exceptions\IPv4CalculatorMissing;
 use GFPDF_Vendor\League\Uri\Exceptions\SyntaxError;
 use GFPDF_Vendor\League\Uri\Idna\Idna;
 use GFPDF_Vendor\League\Uri\IPv4Normalizer;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use TypeError;
 use function explode;
 use function filter_var;
@@ -262,8 +262,8 @@ final class Host extends \GFPDF_Vendor\League\Uri\Components\Component implement
         if ($uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface) {
             return new self($uri->getHost());
         }
-        if (!$uri instanceof \Psr\Http\Message\UriInterface) {
-            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
+        if (!$uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
+            throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \GFPDF_Vendor\Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
         }
         $component = $uri->getHost();
         if ('' === $component) {

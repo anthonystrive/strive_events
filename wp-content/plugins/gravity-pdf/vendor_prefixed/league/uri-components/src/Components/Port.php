@@ -19,7 +19,7 @@ use GFPDF_Vendor\League\Uri\Contracts\PortInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriComponentInterface;
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
 use GFPDF_Vendor\League\Uri\Exceptions\SyntaxError;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use TypeError;
 use function filter_var;
 use function sprintf;
@@ -83,10 +83,10 @@ final class Port extends \GFPDF_Vendor\League\Uri\Components\Component implement
      */
     public static function createFromUri($uri) : self
     {
-        if ($uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface || $uri instanceof \Psr\Http\Message\UriInterface) {
+        if ($uri instanceof \GFPDF_Vendor\League\Uri\Contracts\UriInterface || $uri instanceof \GFPDF_Vendor\Psr\Http\Message\UriInterface) {
             return new self($uri->getPort());
         }
-        throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
+        throw new \TypeError(\sprintf('The object must implement the `%s` or the `%s` interface.', \GFPDF_Vendor\Psr\Http\Message\UriInterface::class, \GFPDF_Vendor\League\Uri\Contracts\UriInterface::class));
     }
     /**
      * Create a new instance from a Authority object.

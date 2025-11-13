@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-04 22:24+0000\n"
+"POT-Creation-Date: 2025-10-28 04:36+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -1385,7 +1385,7 @@ msgstr ""
 msgid "The PDF Template %1$s requires Gravity PDF version %2$s. Upgrade to the latest version."
 msgstr ""
 
-#: ../../Helper/Helper_PDF.php:928
+#: ../../Helper/Helper_PDF.php:930
 msgid "This method has been removed because mPDF no longer supports setting the image DPI after the class is initialised."
 msgstr ""
 

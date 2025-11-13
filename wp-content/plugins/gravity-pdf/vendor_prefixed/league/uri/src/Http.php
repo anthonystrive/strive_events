@@ -13,12 +13,12 @@ namespace GFPDF_Vendor\League\Uri;
 
 use GFPDF_Vendor\League\Uri\Contracts\UriInterface;
 use GFPDF_Vendor\League\Uri\Exceptions\SyntaxError;
-use Psr\Http\Message\UriInterface as Psr7UriInterface;
+use GFPDF_Vendor\Psr\Http\Message\UriInterface as Psr7UriInterface;
 use function is_object;
 use function is_scalar;
 use function method_exists;
 use function sprintf;
-final class Http implements \Psr\Http\Message\UriInterface, \JsonSerializable
+final class Http implements \GFPDF_Vendor\Psr\Http\Message\UriInterface, \JsonSerializable
 {
     /**
      * @var UriInterface
