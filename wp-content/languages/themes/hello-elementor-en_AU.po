@@ -2,12 +2,12 @@
 # This file is distributed under the same license as the Themes - Hello Elementor package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-04-25 19:56:37+0000\n"
+"PO-Revision-Date: 2025-11-08 15:14:21+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: GlotPress/4.0.1\n"
+"X-Generator: GlotPress/4.0.3\n"
 "Language: en_AU\n"
 "Project-Id-Version: Themes - Hello Elementor\n"
 
@@ -23,6 +23,59 @@ msgstr "Hello Elementor is a lightweight and minimalist WordPress theme that was
 msgid "Hello Elementor"
 msgstr "Hello Elementor"
 
+#: modules/admin-home/rest/promotions.php:72
+msgid "Send"
+msgstr "Send"
+
+#: modules/admin-home/rest/admin-config.php:261
+msgid "Add New"
+msgstr "Add New"
+
+#: modules/admin-home/rest/admin-config.php:257
+msgid "Edit"
+msgstr "Edit"
+
+#: modules/admin-home/rest/admin-config.php:131
+msgid "Blog"
+msgstr "Blog"
+
+#: modules/admin-home/rest/admin-config.php:117
+msgid "Rate Us"
+msgstr "Rate Us"
+
+#: modules/admin-home/rest/admin-config.php:112
+msgid "Discord"
+msgstr "Discord"
+
+#: modules/admin-home/rest/admin-config.php:106
+msgid "YouTube"
+msgstr "YouTube"
+
+#: modules/admin-home/rest/admin-config.php:100
+msgid "Facebook"
+msgstr "Facebook"
+
+#: modules/admin-home/components/settings-controller.php:140
+#: modules/admin-home/components/settings-controller.php:141
+#: modules/admin-home/rest/admin-config.php:185
+msgid "Settings"
+msgstr "Settings"
+
+#: modules/admin-home/components/admin-menu-controller.php:21
+#: modules/admin-home/components/admin-menu-controller.php:22
+#: assets/js/hello-elementor-topbar.js:1
+msgid "Hello"
+msgstr "Hello"
+
+#: modules/admin-home/rest/promotions.php:96
+msgid "Let's Go"
+msgstr "Let's Go"
+
+#: modules/admin-home/rest/promotions.php:58
+#: modules/admin-home/rest/promotions.php:78
+msgid "Install"
+msgstr "Install"
+
 #: includes/settings/settings-footer.php:669
 msgid "Text"
 msgstr "Text"
@@ -31,6 +84,11 @@ msgstr "Text"
 #: includes/settings/settings-header.php:449
 msgid "Hover"
 msgstr "Hover"
+
+#: includes/settings/settings-footer.php:419
+#: includes/settings/settings-header.php:421
+msgid "Normal"
+msgstr "Normal"
 
 #: includes/settings/settings-footer.php:155
 #: includes/settings/settings-header.php:140
@@ -42,11 +100,21 @@ msgstr "Below"
 msgid "After"
 msgstr "After"
 
-#: includes/elementor-functions.php:224
+#: includes/settings/settings-footer.php:151
+#: includes/settings/settings-header.php:136
+msgid "Before"
+msgstr "Before"
+
+#. translators: %s: HTML entity for arrow character.
+#: template-parts/archive.php:54 template-parts/search.php:60
+msgid "Next %s"
+msgstr "Next %s"
+
+#: includes/elementor-functions.php:222
 msgid "Learn More"
 msgstr "Learn More"
 
-#: includes/customizer-functions.php:17 includes/elementor-functions.php:218
+#: includes/customizer-functions.php:17 includes/elementor-functions.php:216
 msgid "Header & Footer"
 msgstr "Header & Footer"
 
@@ -74,7 +142,7 @@ msgstr "Style cross-site header & footer"
 msgid "Customize your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 msgstr "Customise your cross-site header & footer from Elementor’s \"Site Settings\" panel."
 
-#: includes/elementor-functions.php:222
+#: includes/elementor-functions.php:220
 msgid "Customize and style the builtin Hello Theme’s cross-site header & footer from the Elementor \"Site Settings\" panel."
 msgstr "Customise and style the built in Hello Theme’s cross-site header & footer from the Elementor \"Site Settings\" panel."
 
@@ -171,10 +239,12 @@ msgid "Color"
 msgstr "Colour"
 
 #: functions.php:42 includes/settings/settings-header.php:47
+#: modules/admin-home/rest/admin-config.php:196
 msgid "Header"
 msgstr "Header"
 
 #: functions.php:43 includes/settings/settings-footer.php:46
+#: modules/admin-home/rest/admin-config.php:203
 msgid "Footer"
 msgstr "Footer"
 
@@ -213,7 +283,7 @@ msgstr "Dropdown"
 #: includes/settings/settings-footer.php:291
 #: includes/settings/settings-header.php:55
 #: includes/settings/settings-header.php:286
-#: modules/admin-home/rest/admin-config.php:174
+#: modules/admin-home/rest/admin-config.php:292
 msgid "Site Logo"
 msgstr "Site Logo"
 
@@ -332,17 +402,17 @@ msgstr "With the Theme Builder you can jump directly into each part of your site
 
 #: includes/customizer/customizer-action-links.php:48
 #: includes/customizer/customizer-action-links.php:50
-#: modules/admin-home/rest/admin-config.php:215
+#: modules/admin-home/rest/admin-config.php:333
 msgid "Install Elementor"
 msgstr "Install Elementor"
 
 #: includes/customizer/customizer-action-links.php:67
 #: includes/customizer/customizer-action-links.php:69
-#: modules/admin-home/rest/admin-config.php:213
+#: modules/admin-home/rest/admin-config.php:331
 msgid "Activate Elementor"
 msgstr "Activate Elementor"
 
-#: modules/admin-home/rest/admin-config.php:219
+#: modules/admin-home/rest/admin-config.php:337
 msgid "Thanks for installing the Hello Theme!"
 msgstr "Thanks for installing the Hello Theme!"
 
