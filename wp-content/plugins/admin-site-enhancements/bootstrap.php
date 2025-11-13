@@ -187,6 +187,12 @@ class Admin_Site_Enhancements {
             );
             add_filter( 'wp_handle_sideload_prefilter', [$svg_upload, 'sanitize_and_maybe_allow_svg_upload'] );
             add_filter( 'wp_handle_upload_prefilter', [$svg_upload, 'sanitize_and_maybe_allow_svg_upload'] );
+            add_filter(
+                'xmlrpc_prepare_media_item',
+                [$svg_upload, 'sanitize_xmlrpc_svg_upload'],
+                10,
+                2
+            );
             add_action(
                 'rest_insert_attachment',
                 [$svg_upload, 'sanitize_after_upload'],
@@ -322,6 +328,7 @@ class Admin_Site_Enhancements {
             $hide_admin_notices = new ASENHA\Classes\Hide_Admin_Notices();
             add_action( 'admin_footer', [$hide_admin_notices, 'admin_notices_wrapper'], 9 );
             // add_action( 'all_admin_notices', [ $hide_admin_notices, 'admin_notices_wrapper' ] );
+            // add_action( 'admin_notices', [ $hide_admin_notices, 'show_test_admin_notice_for_all_user_roles' ] );
             add_action( 'admin_bar_menu', [$hide_admin_notices, 'admin_notices_menu'] );
             add_action( 'admin_print_styles', [$hide_admin_notices, 'admin_notices_menu_inline_css'] );
         }
@@ -358,26 +365,7 @@ class Admin_Site_Enhancements {
             }
             if ( array_key_exists( 'custom_menu_titles', $admin_menu_options ) ) {
                 add_action( 'admin_menu', [$admin_menu_organizer, 'apply_custom_menu_item_titles'], 9999999995 );
-                // For 'Posts' menu, if the title has been changed, try changing the labels for it everywhere
-                $custom_menu_titles = explode( ',', $admin_menu_options['custom_menu_titles'] );
-                foreach ( $custom_menu_titles as $custom_menu_title ) {
-                    if ( false !== strpos( $custom_menu_title, 'menu-posts__' ) ) {
-                        $custom_menu_title = explode( '__', $custom_menu_title );
-                        $posts_custom_title = $custom_menu_title[1];
-                        $posts_default_title = __( 'Posts', 'admin-site-enhancements' );
-                        if ( is_array( $wp_post_types ) ) {
-                            if ( isset( $wp_post_types['post'] ) && property_exists( $wp_post_types['post'], 'label' ) ) {
-                                $posts_default_title = $wp_post_types['post']->label;
-                            }
-                        }
-                        if ( $posts_default_title != $posts_custom_title ) {
-                            add_filter( 'post_type_labels_post', [$admin_menu_organizer, 'change_post_labels'] );
-                            add_action( 'init', [$admin_menu_organizer, 'change_post_object_label'] );
-                            add_action( 'admin_menu', [$admin_menu_organizer, 'change_post_menu_label'], PHP_INT_MAX );
-                            add_action( 'admin_bar_menu', [$admin_menu_organizer, 'change_wp_admin_bar'], 80 );
-                        }
-                    }
-                }
+                add_action( 'init', [$admin_menu_organizer, 'apply_custom_title_for_posts_menu'] );
             }
             if ( array_key_exists( 'custom_menu_hidden', $admin_menu_options ) || array_key_exists( 'custom_menu_always_hidden', $admin_menu_options ) ) {
                 add_action( 'admin_menu', [$admin_menu_organizer, 'hide_menu_items'], 9999999996 );
@@ -788,6 +776,11 @@ class Admin_Site_Enhancements {
                 1
             );
         }
+        // Disable Feeds
+        if ( array_key_exists( 'disable_embeds', $options ) && $options['disable_embeds'] ) {
+            $disable_embeds = new ASENHA\Classes\Disable_Embeds();
+            add_action( 'init', [$disable_embeds, 'disable_embeds_init'], 9999 );
+        }
         // Disable All Updates
         if ( array_key_exists( 'disable_all_updates', $options ) && $options['disable_all_updates'] ) {
             $disable_updates = new ASENHA\Classes\Disable_Updates();
@@ -868,11 +861,13 @@ class Admin_Site_Enhancements {
                 remove_action( 'wp_head', 'rsd_link' );
             }
             if ( array_key_exists( 'disable_head_shortlink_tag', $options ) && $options['disable_head_shortlink_tag'] ) {
+                // https://github.com/WordPress/wordpress-develop/blob/646fd2308f87332b0db5218ee2071c0ff8db0d4c/src/wp-includes/default-filters.php#L358
                 remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+                // https://github.com/WordPress/wordpress-develop/blob/646fd2308f87332b0db5218ee2071c0ff8db0d4c/src/wp-includes/default-filters.php#L363
                 remove_action(
                     'template_redirect',
                     'wp_shortlink_header',
-                    100,
+                    11,
                     0
                 );
             }

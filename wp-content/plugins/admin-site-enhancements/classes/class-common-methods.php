@@ -204,14 +204,16 @@ class Common_Methods {
             "=/",
             "=",
             "&",
-            "/"
+            "/",
+            ";"
         ), array(
             "__",
             "___",
             "_______",
             "____",
             "_____",
-            "______"
+            "______",
+            "________"
         ), $menu_item_id );
         return $menu_item_id_transformed;
     }
@@ -224,6 +226,7 @@ class Common_Methods {
     public function restore_menu_item_id( $menu_item_id_transformed ) {
         // Transform e.g. edit__php___post_type____page ==> edit.php?post_type=page
         $menu_item_id = str_replace( array(
+            "________",
             "_______",
             "______",
             "_____",
@@ -231,6 +234,7 @@ class Common_Methods {
             "___",
             "__"
         ), array(
+            ";",
             "=/",
             "/",
             "&",
@@ -577,6 +581,45 @@ class Common_Methods {
         }
         $sanitized_code = implode( PHP_EOL, $sanitized_code_lines );
         return $sanitized_code;
+    }
+
+    /**
+     * Part of Disable Embeds module
+     * Remove all rewrite rules related to embeds.
+     * During deactivation / activation.
+     *
+     * @link https://plugins.trac.wordpress.org/browser/disable-embeds/tags/1.5.0/disable-embeds.php#L86
+     * @since 8.0.0
+     *
+     * @param array $rules WordPress rewrite rules.
+     * @return array Rewrite rules without embeds rules.
+     */
+    public function disable_embeds_rewrites( $rules ) {
+        foreach ( $rules as $rule => $rewrite ) {
+            if ( false !== strpos( $rewrite, 'embed=true' ) ) {
+                unset($rules[$rule]);
+            }
+        }
+        return $rules;
+    }
+
+    /**
+     * Get an indexed array of public post type slug => label pairs
+     * 
+     * @since 8.0.1
+     */
+    public function get_public_post_type_slugs() {
+        $asenha_public_post_types = array();
+        $public_post_type_names = get_post_types( array(
+            'public' => true,
+        ), 'names' );
+        foreach ( $public_post_type_names as $post_type_name ) {
+            $post_type_object = get_post_type_object( $post_type_name );
+            $asenha_public_post_types[$post_type_name] = $post_type_object->label;
+        }
+        asort( $asenha_public_post_types );
+        // sort by value, ascending
+        return $asenha_public_post_types;
     }
 
 }

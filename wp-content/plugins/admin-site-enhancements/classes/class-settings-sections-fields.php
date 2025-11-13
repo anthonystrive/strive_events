@@ -72,15 +72,7 @@ class Settings_Sections_Fields {
         // sort by value, ascending
         // Get array of slugs and plural labels for public post types, e.g. array( 'post' => 'Posts', 'page' => 'Pages' )
         $asenha_public_post_types = array();
-        $public_post_type_names = get_post_types( array(
-            'public' => true,
-        ), 'names' );
-        foreach ( $public_post_type_names as $post_type_name ) {
-            $post_type_object = get_post_type_object( $post_type_name );
-            $asenha_public_post_types[$post_type_name] = $post_type_object->label;
-        }
-        asort( $asenha_public_post_types );
-        // sort by value, ascending
+        $asenha_public_post_types = $common_methods->get_public_post_type_slugs();
         // Get array of slugs and plural labels for non-public post types, e.g. array( 'post' => 'Posts', 'page' => 'Pages' )
         $asenha_nonpublic_post_types = array();
         $nonpublic_post_type_names = get_post_types( array(
@@ -2072,21 +2064,23 @@ class Settings_Sections_Fields {
         if ( is_array( $asenha_public_post_types ) ) {
             foreach ( $asenha_public_post_types as $post_type_slug => $post_type_label ) {
                 // e.g. $post_type_slug is post, $post_type_label is Posts
-                add_settings_field(
-                    $field_id . '_' . $post_type_slug,
-                    '',
-                    [$render_field, 'render_checkbox_subfield'],
-                    ASENHA_SLUG,
-                    'main-section',
-                    array(
-                        'option_name'     => ASENHA_SLUG_U,
-                        'parent_field_id' => $field_id,
-                        'field_id'        => $post_type_slug,
-                        'field_name'      => ASENHA_SLUG_U . '[' . $field_id . '][' . $post_type_slug . ']',
-                        'field_label'     => $post_type_label . ' <span class="faded">(' . $post_type_slug . ')</span>',
-                        'class'           => 'asenha-checkbox asenha-checkbox-item asenha-hide-th asenha-half disable-components ' . $field_slug . ' ' . $post_type_slug,
-                    )
-                );
+                if ( post_type_supports( $post_type_slug, 'comments' ) ) {
+                    add_settings_field(
+                        $field_id . '_' . $post_type_slug,
+                        '',
+                        [$render_field, 'render_checkbox_subfield'],
+                        ASENHA_SLUG,
+                        'main-section',
+                        array(
+                            'option_name'     => ASENHA_SLUG_U,
+                            'parent_field_id' => $field_id,
+                            'field_id'        => $post_type_slug,
+                            'field_name'      => ASENHA_SLUG_U . '[' . $field_id . '][' . $post_type_slug . ']',
+                            'field_label'     => $post_type_label . ' <span class="faded">(' . $post_type_slug . ')</span>',
+                            'class'           => 'asenha-checkbox asenha-checkbox-item asenha-hide-th asenha-half disable-components ' . $field_slug . ' ' . $post_type_slug,
+                        )
+                    );
+                }
             }
         }
         // Disable REST API
@@ -2128,6 +2122,33 @@ class Settings_Sections_Fields {
                 'field_title'            => $field_title,
                 'field_name'             => ASENHA_SLUG_U . '[' . $field_id . ']',
                 'field_description'      => __( 'Disable all RSS, Atom and RDF feeds. This includes feeds for posts, categories, tags, comments, authors and search. Also removes traces of feed URLs from &lt;head&gt;.', 'admin-site-enhancements' ),
+                'field_options_wrapper'  => true,
+                'field_options_moreless' => true,
+                'class'                  => 'asenha-toggle disable-components ' . $field_slug,
+            )
+        );
+        // Disable Embeds
+        $field_id = 'disable_embeds';
+        $field_slug = 'disable-embeds';
+        $field_title = __( 'Disable Embeds', 'admin-site-enhancements' );
+        $oembed_providers_doc = 'https://developer.wordpress.org/advanced-administration/wordpress/oembed/#does-this-work-with-any-url';
+        add_settings_field(
+            $field_id,
+            $field_title,
+            [$render_field, 'render_checkbox_toggle'],
+            ASENHA_SLUG,
+            'main-section',
+            array(
+                'option_name'            => ASENHA_SLUG_U,
+                'field_id'               => $field_id,
+                'field_slug'             => $field_slug,
+                'field_title'            => $field_title,
+                'field_name'             => ASENHA_SLUG_U . '[' . $field_id . ']',
+                'field_description'      => __( 'Prevent your site content from being embedded on other sites.', 'admin-site-enhancements' ) . ' ' . sprintf( 
+                    /* translators: %s is URL of WP Dev Resource page */
+                    __( 'Prevent embedding of non-<a href="%s" target="_blank">whitelisted</a> sites in your site.', 'admin-site-enhancements' ),
+                    $oembed_providers_doc
+                 ) . ' ' . __( 'Disable all, related JavaScript.', 'admin-site-enhancements' ) . ' ' . __( 'Removes support for the embed block.', 'admin-site-enhancements' ),
                 'field_options_wrapper'  => true,
                 'field_options_moreless' => true,
                 'class'                  => 'asenha-toggle disable-components ' . $field_slug,
@@ -3321,7 +3342,7 @@ class Settings_Sections_Fields {
                     /* translators: %s is URL of the role reset link */
                     __( 'If something goes wrong</strong> and you need to regain access to your account as an administrator, please visit the following URL: <br /><strong>%s</strong><br /><br />If you use <strong>Ninja Firewall</strong>, please uncheck "Block attempts to gain administrative privileges" in the Firewall Policies settings before you try to view as a non-admin user role to <strong>prevent being locked out</strong> of your admin account.', 'admin-site-enhancements' ),
                     $role_reset_link
-                 ) . '</div>',
+                 ) . '<br /><br />' . __( 'In any case, please also <strong>create at least one backup admin user</strong> as a last resort should your primary admin user fails to properly login as admin. With this second admin user, you can also restore the admin role for your primary admin user.', 'admin-site-enhancements' ) . '</div>',
                 'class'             => 'asenha-description utilities ' . $field_slug,
             )
         );
