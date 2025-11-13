@@ -1,6 +1,1331 @@
-/*! elementor - v3.31.0 - 11-08-2025 */
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
+
+/***/ "../app/assets/js/event-track/apps-event-tracking.js":
+/*!***********************************************************!*\
+  !*** ../app/assets/js/event-track/apps-event-tracking.js ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.appsEventTrackingDispatch = exports.AppsEventTracking = void 0;
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "../node_modules/@babel/runtime/helpers/defineProperty.js"));
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _eventsConfig = _interopRequireDefault(__webpack_require__(/*! ../../../../core/common/modules/events-manager/assets/js/events-config */ "../core/common/modules/events-manager/assets/js/events-config.js"));
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0, _defineProperty2.default)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+var EVENTS_MAP = {
+  PAGE_VIEWS_WEBSITE_TEMPLATES: 'page_views_website_templates',
+  KITS_CLOUD_UPGRADE_CLICKED: 'kits_cloud_upgrade_clicked',
+  EXPORT_KIT_CUSTOMIZATION: 'export_kit_customization',
+  IMPORT_KIT_CUSTOMIZATION: 'import_kit_customization',
+  KIT_IMPORT_STATUS: 'kit_import_status',
+  KIT_CLOUD_LIBRARY_APPLY: 'kit_cloud_library_apply',
+  KIT_CLOUD_LIBRARY_DELETE: 'kit_cloud_library_delete',
+  IMPORT_EXPORT_ADMIN_ACTION: 'ie_admin_action',
+  KIT_IMPORT_UPLOAD_FILE: 'kit_import_upload_file'
+};
+var appsEventTrackingDispatch = exports.appsEventTrackingDispatch = function appsEventTrackingDispatch(command, eventParams) {
+  // Add existing eventParams key value pair to the data/details object.
+  var objectCreator = function objectCreator(array, obj) {
+    var _iterator = _createForOfIteratorHelper(array),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var key = _step.value;
+        if (eventParams.hasOwnProperty(key) && eventParams[key] !== null) {
+          obj[key] = eventParams[key];
+        }
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    return obj;
+  };
+  var dataKeys = [];
+  var detailsKeys = ['layout', 'site_part', 'error', 'document_name', 'document_type', 'view_type_clicked', 'tag', 'sort_direction', 'sort_type', 'action', 'grid_location', 'kit_name', 'page_source', 'element_position', 'element', 'event_type', 'modal_type', 'method', 'status', 'step', 'item', 'category', 'element_location', 'search_term', 'section', 'site_area'];
+  var data = {};
+  var details = {};
+  var init = function init() {
+    objectCreator(detailsKeys, details);
+    objectCreator(dataKeys, data);
+    var commandSplit = command.split('/');
+    data.placement = commandSplit[0];
+    data.event = commandSplit[1];
+
+    // If 'details' is not empty, add the details object to the data object.
+    if (Object.keys(details).length) {
+      data.details = details;
+    }
+  };
+  init();
+  $e.run(command, data);
+};
+var AppsEventTracking = exports.AppsEventTracking = /*#__PURE__*/function () {
+  function AppsEventTracking() {
+    (0, _classCallCheck2.default)(this, AppsEventTracking);
+  }
+  return (0, _createClass2.default)(AppsEventTracking, null, [{
+    key: "dispatchEvent",
+    value: function dispatchEvent(eventName, payload) {
+      return elementorCommon.eventsManager.dispatchEvent(eventName, payload);
+    }
+  }, {
+    key: "sendPageViewsWebsiteTemplates",
+    value: function sendPageViewsWebsiteTemplates(page) {
+      return this.dispatchEvent(EVENTS_MAP.PAGE_VIEWS_WEBSITE_TEMPLATES, {
+        trigger: _eventsConfig.default.triggers.pageLoaded,
+        page_loaded: page,
+        secondary_location: page
+      });
+    }
+  }, {
+    key: "sendKitsCloudUpgradeClicked",
+    value: function sendKitsCloudUpgradeClicked(upgradeLocation) {
+      return this.dispatchEvent(EVENTS_MAP.KITS_CLOUD_UPGRADE_CLICKED, {
+        trigger: _eventsConfig.default.triggers.click,
+        secondary_location: upgradeLocation,
+        upgrade_location: upgradeLocation
+      });
+    }
+  }, {
+    key: "sendExportKitCustomization",
+    value: function sendExportKitCustomization(payload) {
+      return this.dispatchEvent(EVENTS_MAP.EXPORT_KIT_CUSTOMIZATION, _objectSpread({
+        trigger: _eventsConfig.default.triggers.click
+      }, payload));
+    }
+  }, {
+    key: "sendImportKitCustomization",
+    value: function sendImportKitCustomization(payload) {
+      return this.dispatchEvent(EVENTS_MAP.IMPORT_KIT_CUSTOMIZATION, _objectSpread({
+        trigger: _eventsConfig.default.triggers.click
+      }, payload));
+    }
+  }, {
+    key: "sendKitImportStatus",
+    value: function sendKitImportStatus() {
+      var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      return this.dispatchEvent(EVENTS_MAP.KIT_IMPORT_STATUS, _objectSpread({
+        kit_import_status: !error
+      }, error && {
+        kit_import_error: error.message
+      }));
+    }
+  }, {
+    key: "sendKitCloudLibraryApply",
+    value: function sendKitCloudLibraryApply(kitId, kitApplyUrl) {
+      return this.dispatchEvent(EVENTS_MAP.KIT_CLOUD_LIBRARY_APPLY, _objectSpread({
+        trigger: _eventsConfig.default.triggers.click,
+        kit_cloud_id: kitId
+      }, kitApplyUrl && {
+        kit_apply_url: kitApplyUrl
+      }));
+    }
+  }, {
+    key: "sendKitCloudLibraryDelete",
+    value: function sendKitCloudLibraryDelete() {
+      return this.dispatchEvent(EVENTS_MAP.KIT_CLOUD_LIBRARY_DELETE, {
+        trigger: _eventsConfig.default.triggers.click
+      });
+    }
+  }, {
+    key: "sendImportExportAdminAction",
+    value: function sendImportExportAdminAction(actionType) {
+      return this.dispatchEvent(EVENTS_MAP.IMPORT_EXPORT_ADMIN_ACTION, {
+        trigger: _eventsConfig.default.triggers.click,
+        action_type: actionType
+      });
+    }
+  }, {
+    key: "sendKitImportUploadFile",
+    value: function sendKitImportUploadFile(status) {
+      return this.dispatchEvent(EVENTS_MAP.KIT_IMPORT_UPLOAD_FILE, {
+        kit_import_upload_file_status: status
+      });
+    }
+  }]);
+}();
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/dashboard/action-control.js":
+/*!****************************************************************!*\
+  !*** ../app/assets/js/event-track/dashboard/action-control.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+var _typeof = __webpack_require__(/*! @babel/runtime/helpers/typeof */ "../node_modules/@babel/runtime/helpers/typeof.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _wpDashboardTracking = _interopRequireWildcard(__webpack_require__(/*! ../wp-dashboard-tracking */ "../app/assets/js/event-track/wp-dashboard-tracking.js"));
+var _utils = __webpack_require__(/*! ./utils */ "../app/assets/js/event-track/dashboard/utils.js");
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != _typeof(e) && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+var EXCLUDED_SELECTORS = {
+  ADMIN_MENU: '#adminmenu',
+  TOP_BAR: '.e-admin-top-bar',
+  WP_ADMIN_BAR: '#wpadminbar',
+  SUBMENU: '.wp-submenu'
+};
+var ActionControlTracking = /*#__PURE__*/function () {
+  function ActionControlTracking() {
+    (0, _classCallCheck2.default)(this, ActionControlTracking);
+  }
+  return (0, _createClass2.default)(ActionControlTracking, null, [{
+    key: "init",
+    value: function init() {
+      if (!_utils.DashboardUtils.isElementorPage()) {
+        return;
+      }
+      this.attachDelegatedHandlers();
+    }
+  }, {
+    key: "isExcludedElement",
+    value: function isExcludedElement(element) {
+      for (var _i = 0, _Object$values = Object.values(EXCLUDED_SELECTORS); _i < _Object$values.length; _i++) {
+        var selector = _Object$values[_i];
+        if (element.closest(selector)) {
+          return true;
+        }
+      }
+      return false;
+    }
+  }, {
+    key: "attachDelegatedHandlers",
+    value: function attachDelegatedHandlers() {
+      var _this = this;
+      document.addEventListener('click', function (event) {
+        var _event$target;
+        var base = event.target && 1 === event.target.nodeType ? event.target : (_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.parentElement;
+        if (!base) {
+          return;
+        }
+        var button = base.closest('button, input[type="submit"], input[type="button"], .button, .e-btn');
+        if (button && !_this.isExcludedElement(button)) {
+          _this.trackControl(button, _wpDashboardTracking.CONTROL_TYPES.BUTTON);
+          return;
+        }
+        var link = base.closest('a');
+        if (link && !_this.isExcludedElement(link) && !_this.isNavigationLink(link)) {
+          _this.trackControl(link, _wpDashboardTracking.CONTROL_TYPES.LINK);
+        }
+      }, {
+        capture: false
+      });
+      document.addEventListener('change', function (event) {
+        var _event$target2;
+        var base = event.target && 1 === event.target.nodeType ? event.target : (_event$target2 = event.target) === null || _event$target2 === void 0 ? void 0 : _event$target2.parentElement;
+        if (!base) {
+          return;
+        }
+        var toggle = base.closest('.elementor-control-type-switcher input, [role="switch"], .toggle-control input');
+        if (toggle && !_this.isExcludedElement(toggle)) {
+          _this.trackControl(toggle, _wpDashboardTracking.CONTROL_TYPES.TOGGLE);
+          return;
+        }
+        var checkbox = base.closest('input[type="checkbox"]');
+        if (checkbox && !_this.isExcludedElement(checkbox)) {
+          _this.trackControl(checkbox, _wpDashboardTracking.CONTROL_TYPES.CHECKBOX);
+          return;
+        }
+        var radio = base.closest('input[type="radio"]');
+        if (radio && !_this.isExcludedElement(radio)) {
+          _this.trackControl(radio, _wpDashboardTracking.CONTROL_TYPES.RADIO);
+          return;
+        }
+        var select = base.closest('select');
+        if (select && !_this.isExcludedElement(select)) {
+          _this.trackControl(select, _wpDashboardTracking.CONTROL_TYPES.SELECT);
+        }
+      });
+    }
+  }, {
+    key: "isNavigationLink",
+    value: function isNavigationLink(link) {
+      var href = link.getAttribute('href');
+      if (!href) {
+        return false;
+      }
+      if (href.startsWith('#') && href.includes('tab')) {
+        return true;
+      }
+      if (link.classList.contains('nav-tab')) {
+        return true;
+      }
+      var isInNavigation = link.closest('.wp-submenu, #adminmenu, .e-admin-top-bar, #wpadminbar');
+      return !!isInNavigation;
+    }
+  }, {
+    key: "trackControl",
+    value: function trackControl(element, controlType) {
+      var controlData = this.extractControlData(element, controlType);
+      _wpDashboardTracking.default.trackActionControl(controlData, controlType);
+    }
+  }, {
+    key: "extractControlData",
+    value: function extractControlData(element, controlType) {
+      var data = {};
+      var id = element.getAttribute('id');
+      if (id) {
+        data.id = id;
+      }
+      var name = element.getAttribute('name');
+      if (name) {
+        data.name = name;
+      }
+      var text = '';
+      if (_wpDashboardTracking.CONTROL_TYPES.BUTTON === controlType) {
+        text = element.value || element.textContent.trim() || element.getAttribute('aria-label');
+      } else if (_wpDashboardTracking.CONTROL_TYPES.LINK === controlType) {
+        text = element.textContent.trim() || element.getAttribute('aria-label') || element.getAttribute('title');
+      } else if (_wpDashboardTracking.CONTROL_TYPES.SELECT === controlType) {
+        var selectedOption = element.options[element.selectedIndex];
+        text = selectedOption ? selectedOption.textContent.trim() : '';
+      } else if (_wpDashboardTracking.CONTROL_TYPES.CHECKBOX === controlType || _wpDashboardTracking.CONTROL_TYPES.TOGGLE === controlType || _wpDashboardTracking.CONTROL_TYPES.RADIO === controlType) {
+        var label = element.labels ? element.labels[0] : null;
+        text = label ? label.textContent.trim() : '';
+        data.checked = element.checked;
+      }
+      if (text) {
+        data.text = text;
+      }
+      var classes = element.className;
+      if (classes && 'string' === typeof classes) {
+        var relevantClasses = classes.split(' ').filter(function (cls) {
+          return cls && !cls.startsWith('elementor-control-') && !cls.startsWith('wp-');
+        }).slice(0, 3);
+        if (relevantClasses.length > 0) {
+          data.classes = relevantClasses.join(' ');
+        }
+      }
+      if (_wpDashboardTracking.CONTROL_TYPES.LINK === controlType) {
+        var href = element.getAttribute('href');
+        if (href && !href.startsWith('#')) {
+          data.href = href;
+        }
+      }
+      return data;
+    }
+  }]);
+}();
+var _default = exports["default"] = ActionControlTracking;
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/dashboard/navigation.js":
+/*!************************************************************!*\
+  !*** ../app/assets/js/event-track/dashboard/navigation.js ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+var _typeof = __webpack_require__(/*! @babel/runtime/helpers/typeof */ "../node_modules/@babel/runtime/helpers/typeof.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _wpDashboardTracking = _interopRequireWildcard(__webpack_require__(/*! ../wp-dashboard-tracking */ "../app/assets/js/event-track/wp-dashboard-tracking.js"));
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != _typeof(e) && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+var ELEMENTOR_MENU_SELECTORS = {
+  ELEMENTOR_TOP_LEVEL: 'li#toplevel_page_elementor',
+  TEMPLATES_TOP_LEVEL: 'li#menu-posts-elementor_library',
+  ADMIN_MENU: '#adminmenu',
+  TOP_LEVEL_LINK: '.wp-menu-name',
+  SUBMENU_CONTAINER: '.wp-submenu',
+  SUBMENU_ITEM: '.wp-submenu li a',
+  SUBMENU_ITEM_TOP_LEVEL: '.wp-has-submenu'
+};
+var NavigationTracking = /*#__PURE__*/function () {
+  function NavigationTracking() {
+    (0, _classCallCheck2.default)(this, NavigationTracking);
+  }
+  return (0, _createClass2.default)(NavigationTracking, null, [{
+    key: "init",
+    value: function init() {
+      this.attachElementorMenuTracking();
+      this.attachTemplatesMenuTracking();
+    }
+  }, {
+    key: "attachElementorMenuTracking",
+    value: function attachElementorMenuTracking() {
+      var elementorMenu = document.querySelector(ELEMENTOR_MENU_SELECTORS.ELEMENTOR_TOP_LEVEL);
+      if (!elementorMenu) {
+        return;
+      }
+      this.attachMenuTracking(elementorMenu, 'Elementor');
+    }
+  }, {
+    key: "attachTemplatesMenuTracking",
+    value: function attachTemplatesMenuTracking() {
+      var templatesMenu = document.querySelector(ELEMENTOR_MENU_SELECTORS.TEMPLATES_TOP_LEVEL);
+      if (!templatesMenu) {
+        return;
+      }
+      this.attachMenuTracking(templatesMenu, 'Templates');
+    }
+  }, {
+    key: "attachMenuTracking",
+    value: function attachMenuTracking(menuElement, menuName) {
+      var _this = this;
+      var topLevelLink = menuElement.querySelector('a.menu-top');
+      var submenuContainer = menuElement.querySelector(ELEMENTOR_MENU_SELECTORS.SUBMENU_CONTAINER);
+      if (topLevelLink) {
+        topLevelLink.addEventListener('click', function (event) {
+          _this.handleTopLevelClick(event);
+        });
+      }
+      if (submenuContainer) {
+        var submenuItems = submenuContainer.querySelectorAll('li a');
+        submenuItems.forEach(function (submenuItem) {
+          submenuItem.addEventListener('click', function (event) {
+            _this.handleSubmenuClick(event, menuName);
+          });
+        });
+        this.observeSubmenuChanges(submenuContainer, menuName);
+      }
+    }
+  }, {
+    key: "observeSubmenuChanges",
+    value: function observeSubmenuChanges(submenuContainer, menuName) {
+      var _this2 = this;
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if ('childList' === mutation.type) {
+            mutation.addedNodes.forEach(function (node) {
+              if (1 === node.nodeType && 'LI' === node.tagName) {
+                var link = node.querySelector('a');
+                if (link) {
+                  link.addEventListener('click', function (event) {
+                    _this2.handleSubmenuClick(event, menuName);
+                  });
+                }
+              }
+            });
+          }
+        });
+      });
+      observer.observe(submenuContainer, {
+        childList: true,
+        subtree: false
+      });
+    }
+  }, {
+    key: "handleTopLevelClick",
+    value: function handleTopLevelClick(event) {
+      var link = event.currentTarget;
+      var itemId = this.extractItemId(link);
+      var area = this.determineNavArea(link);
+      _wpDashboardTracking.default.trackNavClicked(itemId, null, area);
+    }
+  }, {
+    key: "handleSubmenuClick",
+    value: function handleSubmenuClick(event, menuName) {
+      var link = event.currentTarget;
+      var itemId = this.extractItemId(link);
+      var area = this.determineNavArea(link);
+      _wpDashboardTracking.default.trackNavClicked(itemId, menuName, area);
+    }
+  }, {
+    key: "extractItemId",
+    value: function extractItemId(link) {
+      var textContent = link.textContent.trim();
+      if (textContent) {
+        return textContent;
+      }
+      var href = link.getAttribute('href');
+      if (href) {
+        var urlParams = new URLSearchParams(href.split('?')[1] || '');
+        var page = urlParams.get('page');
+        var postType = urlParams.get('post_type');
+        if (page) {
+          return page;
+        }
+        if (postType) {
+          return postType;
+        }
+      }
+      var id = link.getAttribute('id');
+      if (id) {
+        return id;
+      }
+      return 'unknown';
+    }
+  }, {
+    key: "determineNavArea",
+    value: function determineNavArea(link) {
+      var parentMenu = link.closest('li.menu-top');
+      if (parentMenu) {
+        var isSubmenuItem = link.closest(ELEMENTOR_MENU_SELECTORS.SUBMENU_CONTAINER);
+        if (isSubmenuItem) {
+          var submenuElement = link.closest(ELEMENTOR_MENU_SELECTORS.SUBMENU_ITEM_TOP_LEVEL);
+          if (submenuElement.classList.contains('wp-not-current-submenu')) {
+            return _wpDashboardTracking.NAV_AREAS.HOVER_MENU;
+          }
+          return _wpDashboardTracking.NAV_AREAS.SUBMENU;
+        }
+        return _wpDashboardTracking.NAV_AREAS.LEFT_MENU;
+      }
+      return _wpDashboardTracking.NAV_AREAS.LEFT_MENU;
+    }
+  }]);
+}();
+var _default = exports["default"] = NavigationTracking;
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/dashboard/screen-view.js":
+/*!*************************************************************!*\
+  !*** ../app/assets/js/event-track/dashboard/screen-view.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+var _typeof = __webpack_require__(/*! @babel/runtime/helpers/typeof */ "../node_modules/@babel/runtime/helpers/typeof.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "../node_modules/@babel/runtime/helpers/defineProperty.js"));
+var _wpDashboardTracking = _interopRequireWildcard(__webpack_require__(/*! ../wp-dashboard-tracking */ "../app/assets/js/event-track/wp-dashboard-tracking.js"));
+var _utils = __webpack_require__(/*! ./utils */ "../app/assets/js/event-track/dashboard/utils.js");
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != _typeof(e) && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+var SCREEN_SELECTORS = {
+  NAV_TAB_WRAPPER: '.nav-tab-wrapper',
+  NAV_TAB: '.nav-tab',
+  NAV_TAB_ACTIVE: '.nav-tab-active',
+  SETTINGS_FORM_PAGE: '.elementor-settings-form-page',
+  SETTINGS_FORM_PAGE_ACTIVE: '.elementor-settings-form-page.elementor-active'
+};
+var ScreenViewTracking = /*#__PURE__*/function () {
+  function ScreenViewTracking() {
+    (0, _classCallCheck2.default)(this, ScreenViewTracking);
+  }
+  return (0, _createClass2.default)(ScreenViewTracking, null, [{
+    key: "init",
+    value: function init() {
+      if (!_utils.DashboardUtils.isElementorPage()) {
+        return;
+      }
+      this.trackInitialPageView();
+      this.attachTabChangeTracking();
+    }
+  }, {
+    key: "trackInitialPageView",
+    value: function trackInitialPageView() {
+      var _this = this;
+      var run = function run() {
+        var screenData = _this.getScreenData();
+        if (screenData) {
+          _this.trackScreen(screenData.screenId, screenData.screenType);
+        }
+      };
+      if ('loading' === document.readyState) {
+        document.addEventListener('DOMContentLoaded', run, {
+          once: true
+        });
+      } else {
+        run();
+      }
+    }
+  }, {
+    key: "getScreenData",
+    value: function getScreenData() {
+      var urlParams = new URLSearchParams(window.location.search);
+      var page = urlParams.get('page');
+      var postType = urlParams.get('post_type');
+      var hash = window.location.hash;
+      var screenId = '';
+      var screenType = _wpDashboardTracking.SCREEN_TYPES.APP_SCREEN;
+      if (page) {
+        screenId = page;
+      } else if (postType) {
+        screenId = postType;
+      } else {
+        screenId = this.getScreenIdFromBody();
+      }
+      var hasNavTabs = document.querySelector(SCREEN_SELECTORS.NAV_TAB_WRAPPER);
+      var hasSettingsTabs = document.querySelectorAll(SCREEN_SELECTORS.SETTINGS_FORM_PAGE).length > 1;
+      if (hasNavTabs || hasSettingsTabs || hash) {
+        screenType = _wpDashboardTracking.SCREEN_TYPES.TAB;
+        if (hash) {
+          var tabId = hash.replace(/^#(tab-)?/, '');
+          screenId = "".concat(screenId, "-").concat(tabId);
+        } else if (hasNavTabs) {
+          var activeTab = document.querySelector(SCREEN_SELECTORS.NAV_TAB_ACTIVE);
+          if (activeTab) {
+            var tabText = activeTab.textContent.trim();
+            var tabHref = activeTab.getAttribute('href');
+            if (tabText) {
+              screenId = "".concat(screenId, "-").concat(this.sanitizeScreenId(tabText));
+            } else if (tabHref && tabHref.includes('#')) {
+              var _tabId = tabHref.split('#')[1];
+              screenId = "".concat(screenId, "-").concat(_tabId);
+            }
+          }
+        } else if (hasSettingsTabs) {
+          var activeSettingsTab = document.querySelector(SCREEN_SELECTORS.SETTINGS_FORM_PAGE_ACTIVE);
+          if (activeSettingsTab) {
+            var _tabId2 = activeSettingsTab.id;
+            if (_tabId2) {
+              screenId = "".concat(screenId, "-").concat(_tabId2);
+            }
+          }
+        }
+      }
+      return {
+        screenId: screenId,
+        screenType: screenType
+      };
+    }
+  }, {
+    key: "getScreenIdFromBody",
+    value: function getScreenIdFromBody() {
+      var body = document.body;
+      var bodyClasses = body.className.split(' ');
+      var _iterator = _createForOfIteratorHelper(bodyClasses),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var cls = _step.value;
+          if (cls.startsWith('elementor') && (cls.includes('page') || cls.includes('post-type'))) {
+            return cls;
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      return 'elementor-unknown';
+    }
+  }, {
+    key: "sanitizeScreenId",
+    value: function sanitizeScreenId(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+  }, {
+    key: "attachTabChangeTracking",
+    value: function attachTabChangeTracking() {
+      this.attachNavTabTracking();
+      this.attachHashChangeTracking();
+      this.attachSettingsTabTracking();
+    }
+  }, {
+    key: "attachNavTabTracking",
+    value: function attachNavTabTracking() {
+      var _this2 = this;
+      var wrapper = document.querySelector(SCREEN_SELECTORS.NAV_TAB_WRAPPER);
+      if (!wrapper) {
+        return;
+      }
+      var observer = new MutationObserver(function (mutations) {
+        var _iterator2 = _createForOfIteratorHelper(mutations),
+          _step2;
+        try {
+          for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+            var mutation = _step2.value;
+            if ('childList' === mutation.type) {
+              var screenData = _this2.getScreenData();
+              if (screenData) {
+                _this2.trackScreen(screenData.screenId, screenData.screenType);
+              }
+              break;
+            }
+            if ('attributes' === mutation.type && 'class' === mutation.attributeName) {
+              var target = mutation.target;
+              if (target && target.classList && target.classList.contains('nav-tab')) {
+                var _screenData = _this2.getScreenData();
+                if (_screenData) {
+                  _this2.trackScreen(_screenData.screenId, _screenData.screenType);
+                }
+                break;
+              }
+            }
+          }
+        } catch (err) {
+          _iterator2.e(err);
+        } finally {
+          _iterator2.f();
+        }
+      });
+      observer.observe(wrapper, {
+        attributes: true,
+        attributeFilter: ['class'],
+        subtree: true,
+        childList: true
+      });
+    }
+  }, {
+    key: "attachHashChangeTracking",
+    value: function attachHashChangeTracking() {
+      var _this3 = this;
+      window.addEventListener('hashchange', function () {
+        var screenData = _this3.getScreenData();
+        if (screenData) {
+          _this3.trackScreen(screenData.screenId, screenData.screenType);
+        }
+      });
+    }
+  }, {
+    key: "attachSettingsTabTracking",
+    value: function attachSettingsTabTracking() {
+      var _this4 = this;
+      var observer = new MutationObserver(function () {
+        var screenData = _this4.getScreenData();
+        if (screenData) {
+          _this4.trackScreen(screenData.screenId, screenData.screenType);
+        }
+      });
+      var settingsPages = document.querySelectorAll(SCREEN_SELECTORS.SETTINGS_FORM_PAGE);
+      settingsPages.forEach(function (page) {
+        observer.observe(page, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      });
+    }
+  }, {
+    key: "trackScreen",
+    value: function trackScreen(screenId) {
+      var screenType = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : _wpDashboardTracking.SCREEN_TYPES.APP_SCREEN;
+      var trackingKey = "".concat(screenId, "-").concat(screenType);
+      if (this.trackedScreens.has(trackingKey)) {
+        return;
+      }
+      this.trackedScreens.add(trackingKey);
+      _wpDashboardTracking.default.trackScreenViewed(screenId, screenType);
+    }
+  }]);
+}();
+(0, _defineProperty2.default)(ScreenViewTracking, "trackedScreens", new Set());
+var _default = exports["default"] = ScreenViewTracking;
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/dashboard/top-bar.js":
+/*!*********************************************************!*\
+  !*** ../app/assets/js/event-track/dashboard/top-bar.js ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+var _typeof = __webpack_require__(/*! @babel/runtime/helpers/typeof */ "../node_modules/@babel/runtime/helpers/typeof.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _wpDashboardTracking = _interopRequireWildcard(__webpack_require__(/*! ../wp-dashboard-tracking */ "../app/assets/js/event-track/wp-dashboard-tracking.js"));
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != _typeof(e) && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+var TOP_BAR_SELECTORS = {
+  TOP_BAR_ROOT: '.e-admin-top-bar',
+  BAR_BUTTON: '.e-admin-top-bar__bar-button',
+  BUTTON_TITLE: '.e-admin-top-bar__bar-button-title',
+  MAIN_AREA: '.e-admin-top-bar__main-area',
+  SECONDARY_AREA: '.e-admin-top-bar__secondary-area'
+};
+var TopBarTracking = /*#__PURE__*/function () {
+  function TopBarTracking() {
+    (0, _classCallCheck2.default)(this, TopBarTracking);
+  }
+  return (0, _createClass2.default)(TopBarTracking, null, [{
+    key: "init",
+    value: function init() {
+      this.waitForTopBar();
+    }
+  }, {
+    key: "waitForTopBar",
+    value: function waitForTopBar() {
+      var _this = this;
+      var topBar = document.querySelector(TOP_BAR_SELECTORS.TOP_BAR_ROOT);
+      if (topBar) {
+        this.attachTopBarTracking(topBar);
+        return;
+      }
+      var observer = new MutationObserver(function (mutations, observerInstance) {
+        var foundTopBar = document.querySelector(TOP_BAR_SELECTORS.TOP_BAR_ROOT);
+        if (foundTopBar) {
+          _this.attachTopBarTracking(foundTopBar);
+          observerInstance.disconnect();
+        }
+      });
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+      setTimeout(function () {
+        observer.disconnect();
+      }, 10000);
+    }
+  }, {
+    key: "attachTopBarTracking",
+    value: function attachTopBarTracking(topBar) {
+      var _this2 = this;
+      var buttons = topBar.querySelectorAll(TOP_BAR_SELECTORS.BAR_BUTTON);
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function (event) {
+          _this2.handleTopBarClick(event);
+        });
+      });
+      this.observeTopBarChanges(topBar);
+    }
+  }, {
+    key: "observeTopBarChanges",
+    value: function observeTopBarChanges(topBar) {
+      var _this3 = this;
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if ('childList' === mutation.type) {
+            mutation.addedNodes.forEach(function (node) {
+              if (1 === node.nodeType) {
+                if (node.matches && node.matches(TOP_BAR_SELECTORS.BAR_BUTTON)) {
+                  node.addEventListener('click', function (event) {
+                    _this3.handleTopBarClick(event);
+                  });
+                } else {
+                  var buttons = node.querySelectorAll ? node.querySelectorAll(TOP_BAR_SELECTORS.BAR_BUTTON) : [];
+                  buttons.forEach(function (button) {
+                    button.addEventListener('click', function (event) {
+                      _this3.handleTopBarClick(event);
+                    });
+                  });
+                }
+              }
+            });
+          }
+        });
+      });
+      observer.observe(topBar, {
+        childList: true,
+        subtree: true
+      });
+    }
+  }, {
+    key: "handleTopBarClick",
+    value: function handleTopBarClick(event) {
+      var button = event.currentTarget;
+      var itemId = this.extractItemId(button);
+      _wpDashboardTracking.default.trackNavClicked(itemId, null, _wpDashboardTracking.NAV_AREAS.TOP_BAR);
+    }
+  }, {
+    key: "extractItemId",
+    value: function extractItemId(button) {
+      var titleElement = button.querySelector(TOP_BAR_SELECTORS.BUTTON_TITLE);
+      if (titleElement && titleElement.textContent.trim()) {
+        return titleElement.textContent.trim();
+      }
+      var textContent = button.textContent.trim();
+      if (textContent) {
+        return textContent;
+      }
+      var href = button.getAttribute('href');
+      if (href) {
+        var urlParams = new URLSearchParams(href.split('?')[1] || '');
+        var page = urlParams.get('page');
+        if (page) {
+          return page;
+        }
+        if (href.includes('/wp-admin/')) {
+          var pathParts = href.split('/wp-admin/')[1];
+          if (pathParts) {
+            return pathParts.split('?')[0];
+          }
+        }
+        try {
+          var url = new URL(href, window.location.origin);
+          return url.pathname.split('/').filter(Boolean).pop() || url.hostname;
+        } catch (error) {
+          return href;
+        }
+      }
+      var dataInfo = button.getAttribute('data-info');
+      if (dataInfo) {
+        return dataInfo;
+      }
+      var classes = button.className.split(' ').filter(function (cls) {
+        return cls && 'e-admin-top-bar__bar-button' !== cls;
+      });
+      if (classes.length > 0) {
+        return classes.join('-');
+      }
+      return 'unknown-top-bar-button';
+    }
+  }]);
+}();
+var _default = exports["default"] = TopBarTracking;
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/dashboard/utils.js":
+/*!*******************************************************!*\
+  !*** ../app/assets/js/event-track/dashboard/utils.js ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DashboardUtils = void 0;
+var DashboardUtils = exports.DashboardUtils = {
+  isElementorPage: function isElementorPage() {
+    var urlParams = new URLSearchParams(window.location.search);
+    var page = urlParams.get('page');
+    if (page && (page.startsWith('elementor') || page.includes('elementor'))) {
+      return true;
+    }
+    var postType = urlParams.get('post_type');
+    if ('elementor_library' === postType) {
+      return true;
+    }
+    var body = document.body;
+    var bodyClasses = body.className.split(' ');
+    return bodyClasses.some(function (cls) {
+      return cls.includes('elementor') && (cls.includes('page') || cls.includes('post-type'));
+    });
+  }
+};
+
+/***/ }),
+
+/***/ "../app/assets/js/event-track/wp-dashboard-tracking.js":
+/*!*************************************************************!*\
+  !*** ../app/assets/js/event-track/wp-dashboard-tracking.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = exports.SCREEN_TYPES = exports.NAV_AREAS = exports.CONTROL_TYPES = void 0;
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "../node_modules/@babel/runtime/helpers/defineProperty.js"));
+var _navigation = _interopRequireDefault(__webpack_require__(/*! ./dashboard/navigation */ "../app/assets/js/event-track/dashboard/navigation.js"));
+var _topBar = _interopRequireDefault(__webpack_require__(/*! ./dashboard/top-bar */ "../app/assets/js/event-track/dashboard/top-bar.js"));
+var _screenView = _interopRequireDefault(__webpack_require__(/*! ./dashboard/screen-view */ "../app/assets/js/event-track/dashboard/screen-view.js"));
+var _actionControl = _interopRequireDefault(__webpack_require__(/*! ./dashboard/action-control */ "../app/assets/js/event-track/dashboard/action-control.js"));
+var SESSION_TIMEOUT_MINUTES = 30;
+var MINUTE_MS = 60 * 1000;
+var SESSION_TIMEOUT = SESSION_TIMEOUT_MINUTES * MINUTE_MS;
+var ACTIVITY_CHECK_INTERVAL = 1 * MINUTE_MS;
+var CONTROL_TYPES = exports.CONTROL_TYPES = {
+  BUTTON: 'button',
+  CHECKBOX: 'checkbox',
+  RADIO: 'radio',
+  LINK: 'link',
+  SELECT: 'select',
+  TOGGLE: 'toggle'
+};
+var NAV_AREAS = exports.NAV_AREAS = {
+  LEFT_MENU: 'left_menu',
+  SUBMENU: 'submenu',
+  HOVER_MENU: 'hover_menu',
+  TOP_BAR: 'top_bar'
+};
+var SCREEN_TYPES = exports.SCREEN_TYPES = {
+  TAB: 'tab',
+  POPUP: 'popup',
+  APP_SCREEN: 'app_screen'
+};
+var WpDashboardTracking = exports["default"] = /*#__PURE__*/function () {
+  function WpDashboardTracking() {
+    (0, _classCallCheck2.default)(this, WpDashboardTracking);
+  }
+  return (0, _createClass2.default)(WpDashboardTracking, null, [{
+    key: "init",
+    value: function init() {
+      var _elementorCommon;
+      if (this.initialized) {
+        return;
+      }
+      this.sessionStartTime = Date.now();
+      this.lastActivityTime = Date.now();
+      this.sessionEnded = false;
+      this.navItemsVisited = new Set();
+      this.config = ((_elementorCommon = elementorCommon) === null || _elementorCommon === void 0 ? void 0 : _elementorCommon.config) || {};
+      var editorEvents = this.config.editor_events || {};
+      this.canSendEvents = editorEvents.can_send_events || false;
+      if (this.isEventsManagerAvailable()) {
+        this.startSessionMonitoring();
+        this.attachActivityListeners();
+        this.initialized = true;
+      }
+    }
+  }, {
+    key: "isEventsManagerAvailable",
+    value: function isEventsManagerAvailable() {
+      var _elementorCommon2;
+      return ((_elementorCommon2 = elementorCommon) === null || _elementorCommon2 === void 0 ? void 0 : _elementorCommon2.eventsManager) && 'function' === typeof elementorCommon.eventsManager.dispatchEvent;
+    }
+  }, {
+    key: "dispatchEvent",
+    value: function dispatchEvent(eventName) {
+      var properties = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      if (!this.canSendEvents || !this.isEventsManagerAvailable()) {
+        return;
+      }
+      try {
+        elementorCommon.eventsManager.dispatchEvent(eventName, properties);
+      } catch (error) {
+        this.canSendEvents = false;
+      }
+    }
+  }, {
+    key: "updateActivity",
+    value: function updateActivity() {
+      this.lastActivityTime = Date.now();
+      this.sessionEnded = false;
+    }
+  }, {
+    key: "startSessionMonitoring",
+    value: function startSessionMonitoring() {
+      var _this = this;
+      this.activityCheckInterval = setInterval(function () {
+        _this.checkSessionTimeout();
+      }, ACTIVITY_CHECK_INTERVAL);
+      window.addEventListener('beforeunload', function () {
+        _this.trackSessionEnd('page_unload');
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          var timeSinceLastActivity = Date.now() - _this.lastActivityTime;
+          if (timeSinceLastActivity > SESSION_TIMEOUT) {
+            _this.trackSessionEnd('tab_inactive');
+          }
+        }
+      });
+    }
+  }, {
+    key: "checkSessionTimeout",
+    value: function checkSessionTimeout() {
+      var timeSinceLastActivity = Date.now() - this.lastActivityTime;
+      if (timeSinceLastActivity > SESSION_TIMEOUT && !this.sessionEnded) {
+        this.trackSessionEnd('timeout');
+      }
+    }
+  }, {
+    key: "attachActivityListeners",
+    value: function attachActivityListeners() {
+      var _this2 = this;
+      var events = ['mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
+      events.forEach(function (event) {
+        document.addEventListener(event, function () {
+          _this2.updateActivity();
+        }, {
+          capture: true,
+          passive: true
+        });
+      });
+    }
+  }, {
+    key: "formatDuration",
+    value: function formatDuration(milliseconds) {
+      var totalSeconds = Math.floor(milliseconds / 1000);
+      var minutes = Math.floor(totalSeconds / 60);
+      var seconds = totalSeconds % 60;
+      return "".concat(minutes, ":").concat(seconds.toString().padStart(2, '0'));
+    }
+  }, {
+    key: "trackNavClicked",
+    value: function trackNavClicked(itemId) {
+      var rootItem = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var area = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : NAV_AREAS.LEFT_MENU;
+      this.updateActivity();
+      this.navItemsVisited.add(itemId);
+      var properties = {
+        wpdash_nav_item_id: itemId,
+        wpdash_nav_area: area
+      };
+      if (rootItem) {
+        properties.wpdash_nav_item_root = rootItem;
+      }
+      this.dispatchEvent('wpdash_nav_clicked', properties);
+    }
+  }, {
+    key: "trackScreenViewed",
+    value: function trackScreenViewed(screenId) {
+      var screenType = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : SCREEN_TYPES.TAB;
+      this.updateActivity();
+      var properties = {
+        wpdash_screen_id: screenId,
+        wpdash_screen_type: screenType
+      };
+      this.dispatchEvent('wpdash_screen_viewed', properties);
+    }
+  }, {
+    key: "trackActionControl",
+    value: function trackActionControl(controlData, controlType) {
+      this.updateActivity();
+      var properties = {
+        wpdash_action_control_interacted: controlData,
+        wpdash_control_type: controlType
+      };
+      this.dispatchEvent('wpdash_action_control', properties);
+    }
+  }, {
+    key: "trackPromoClicked",
+    value: function trackPromoClicked(promoName, destination, clickPath) {
+      this.updateActivity();
+      var properties = {
+        wpdash_promo_name: promoName,
+        wpdash_promo_destination: destination,
+        wpdash_promo_clicked_path: clickPath
+      };
+      this.dispatchEvent('wpdash_promo_clicked', properties);
+    }
+  }, {
+    key: "trackSessionEnd",
+    value: function trackSessionEnd() {
+      var reason = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'timeout';
+      if (this.sessionEnded) {
+        return;
+      }
+      this.sessionEnded = true;
+      var duration = Date.now() - this.sessionStartTime;
+      var properties = {
+        wpdash_endstate_nav_summary: Array.from(this.navItemsVisited),
+        wpdash_endstate_nav_count: this.navItemsVisited.size,
+        wpdash_endstate_duration: this.formatDuration(duration),
+        reason: reason
+      };
+      this.dispatchEvent('wpdash_session_end_state', properties);
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      if (this.activityCheckInterval) {
+        clearInterval(this.activityCheckInterval);
+      }
+      this.initialized = false;
+    }
+  }]);
+}();
+(0, _defineProperty2.default)(WpDashboardTracking, "sessionStartTime", Date.now());
+(0, _defineProperty2.default)(WpDashboardTracking, "lastActivityTime", Date.now());
+(0, _defineProperty2.default)(WpDashboardTracking, "sessionEnded", false);
+(0, _defineProperty2.default)(WpDashboardTracking, "navItemsVisited", new Set());
+(0, _defineProperty2.default)(WpDashboardTracking, "activityCheckInterval", null);
+(0, _defineProperty2.default)(WpDashboardTracking, "config", null);
+(0, _defineProperty2.default)(WpDashboardTracking, "canSendEvents", false);
+(0, _defineProperty2.default)(WpDashboardTracking, "initialized", false);
+window.addEventListener('elementor/admin/init', function () {
+  WpDashboardTracking.init();
+  _navigation.default.init();
+  _topBar.default.init();
+  _screenView.default.init();
+  _actionControl.default.init();
+});
+
+/***/ }),
+
+/***/ "../app/modules/import-export-customization/assets/js/shared/registry/base.js":
+/*!************************************************************************************!*\
+  !*** ../app/modules/import-export-customization/assets/js/shared/registry/base.js ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseRegistry = void 0;
+var _toConsumableArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ "../node_modules/@babel/runtime/helpers/toConsumableArray.js"));
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "../node_modules/@babel/runtime/helpers/defineProperty.js"));
+var _objectWithoutProperties2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/objectWithoutProperties */ "../node_modules/@babel/runtime/helpers/objectWithoutProperties.js"));
+var _classCallCheck2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/classCallCheck */ "../node_modules/@babel/runtime/helpers/classCallCheck.js"));
+var _createClass2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/createClass */ "../node_modules/@babel/runtime/helpers/createClass.js"));
+var _excluded = ["children"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0, _defineProperty2.default)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+var BaseRegistry = exports.BaseRegistry = /*#__PURE__*/function () {
+  function BaseRegistry() {
+    (0, _classCallCheck2.default)(this, BaseRegistry);
+    this.sections = new Map();
+  }
+  return (0, _createClass2.default)(BaseRegistry, [{
+    key: "register",
+    value: function register(section) {
+      var _this = this;
+      if (!section.key || !section.title) {
+        throw new Error('Template type must have key and title');
+      }
+      var existingSection = this.get(section.key);
+      var formattedSection = existingSection || this.formatSection(section);
+      if (section.children) {
+        // If existing section has children, merge them with new children
+        if (formattedSection.children) {
+          var existingChildrenMap = new Map(formattedSection.children.map(function (child) {
+            return [child.key, child];
+          }));
+
+          // Override existing children with new ones and add new children
+          section.children.forEach(function (childSection) {
+            var formattedChild = _this.formatSection(childSection);
+            existingChildrenMap.set(childSection.key, formattedChild);
+          });
+          formattedSection.children = Array.from(existingChildrenMap.values());
+        } else {
+          formattedSection.children = section.children.map(function (childSection) {
+            return _this.formatSection(childSection);
+          });
+        }
+      }
+      this.sections.set(section.key, formattedSection);
+    }
+  }, {
+    key: "formatSection",
+    value: function formatSection(_ref) {
+      var children = _ref.children,
+        section = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+      return _objectSpread({
+        key: section.key,
+        title: section.title,
+        description: section.description || '',
+        useParentDefault: section.useParentDefault !== false,
+        getInitialState: section.getInitialState || null,
+        component: section.component || null,
+        order: section.order || 10,
+        isAvailable: section.isAvailable || function () {
+          return true;
+        }
+      }, section);
+    }
+  }, {
+    key: "getAll",
+    value: function getAll() {
+      return Array.from(this.sections.values()).filter(function (type) {
+        return type.isAvailable();
+      }).map(function (type) {
+        if (type.children) {
+          return _objectSpread(_objectSpread({}, type), {}, {
+            children: (0, _toConsumableArray2.default)(type.children).sort(function (a, b) {
+              return a.order - b.order;
+            })
+          });
+        }
+        return type;
+      }).sort(function (a, b) {
+        return a.order - b.order;
+      });
+    }
+  }, {
+    key: "get",
+    value: function get(key) {
+      return this.sections.get(key);
+    }
+  }]);
+}();
+
+/***/ }),
+
+/***/ "../app/modules/import-export-customization/assets/js/shared/registry/customization-dialogs.js":
+/*!*****************************************************************************************************!*\
+  !*** ../app/modules/import-export-customization/assets/js/shared/registry/customization-dialogs.js ***!
+  \*****************************************************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.customizationDialogsRegistry = void 0;
+var _base = __webpack_require__(/*! ./base */ "../app/modules/import-export-customization/assets/js/shared/registry/base.js");
+var customizationDialogsRegistry = exports.customizationDialogsRegistry = new _base.BaseRegistry();
+
+/***/ }),
+
+/***/ "../app/modules/import-export-customization/assets/js/shared/utils/template-registry-helpers.js":
+/*!******************************************************************************************************!*\
+  !*** ../app/modules/import-export-customization/assets/js/shared/utils/template-registry-helpers.js ***!
+  \******************************************************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "../node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.createGetInitialState = createGetInitialState;
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "../node_modules/@babel/runtime/helpers/defineProperty.js"));
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0, _defineProperty2.default)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function createGetInitialState(exportGroup) {
+  var additionalProps = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  return function (data, parentInitialState) {
+    var isEnabled = parentInitialState;
+    var isImport = data.hasOwnProperty('uploadedData');
+    if (isImport) {
+      var _elementorAppConfig;
+      isEnabled = false;
+      var templates = data.uploadedData.manifest.templates;
+      var exportGroups = ((_elementorAppConfig = elementorAppConfig) === null || _elementorAppConfig === void 0 || (_elementorAppConfig = _elementorAppConfig['import-export-customization']) === null || _elementorAppConfig === void 0 ? void 0 : _elementorAppConfig.exportGroups) || {};
+      for (var templateId in templates) {
+        var template = templates[templateId];
+        var templateExportGroup = exportGroups[template.doc_type];
+        if (templateExportGroup === exportGroup) {
+          isEnabled = true;
+          break;
+        }
+      }
+    }
+    return _objectSpread({
+      enabled: isEnabled
+    }, additionalProps);
+  };
+}
+
+/***/ }),
 
 /***/ "../assets/dev/js/editor/utils/is-instanceof.js":
 /*!******************************************************!*\
@@ -718,6 +2043,10 @@ var _argsObject = _interopRequireDefault(__webpack_require__(/*! ./imports/args-
 var _masonry = _interopRequireDefault(__webpack_require__(/*! ./imports/utils/masonry */ "../assets/dev/js/modules/imports/utils/masonry.js"));
 var _scroll = _interopRequireDefault(__webpack_require__(/*! ./imports/utils/scroll */ "../assets/dev/js/modules/imports/utils/scroll.js"));
 var _forceMethodImplementation = _interopRequireDefault(__webpack_require__(/*! ./imports/force-method-implementation */ "../assets/dev/js/modules/imports/force-method-implementation.js"));
+var _templateRegistryHelpers = __webpack_require__(/*! ../../../../app/modules/import-export-customization/assets/js/shared/utils/template-registry-helpers */ "../app/modules/import-export-customization/assets/js/shared/utils/template-registry-helpers.js");
+var _customizationDialogs = __webpack_require__(/*! ../../../../app/modules/import-export-customization/assets/js/shared/registry/customization-dialogs */ "../app/modules/import-export-customization/assets/js/shared/registry/customization-dialogs.js");
+var _appsEventTracking = __webpack_require__(/*! elementor-app/event-track/apps-event-tracking */ "../app/assets/js/event-track/apps-event-tracking.js");
+var _wpDashboardTracking = _interopRequireDefault(__webpack_require__(/*! elementor-app/event-track/wp-dashboard-tracking */ "../app/assets/js/event-track/wp-dashboard-tracking.js"));
 var _default = exports["default"] = window.elementorModules = {
   Module: _module.default,
   ViewModule: _viewModule.default,
@@ -726,6 +2055,16 @@ var _default = exports["default"] = window.elementorModules = {
   utils: {
     Masonry: _masonry.default,
     Scroll: _scroll.default
+  },
+  importExport: {
+    createGetInitialState: _templateRegistryHelpers.createGetInitialState,
+    customizationDialogsRegistry: _customizationDialogs.customizationDialogsRegistry
+  },
+  appsEventTracking: {
+    AppsEventTracking: _appsEventTracking.AppsEventTracking
+  },
+  wpDashboardTracking: {
+    WpDashboardTracking: _wpDashboardTracking.default
   }
 };
 
@@ -792,6 +2131,29 @@ var _default = exports["default"] = /*#__PURE__*/function (_Marionette$LayoutVie
       };
     }
   }, {
+    key: "onRender",
+    value: function onRender() {
+      this.bindEscapeKey();
+    }
+  }, {
+    key: "bindEscapeKey",
+    value: function bindEscapeKey() {
+      var _this = this;
+      this.onDocumentKeyDown = function (event) {
+        if ('Escape' === event.key) {
+          _this.onCloseModalClick();
+        }
+      };
+      document.addEventListener('keydown', this.onDocumentKeyDown);
+    }
+  }, {
+    key: "onDestroy",
+    value: function onDestroy() {
+      if (this.onDocumentKeyDown) {
+        document.removeEventListener('keydown', this.onDocumentKeyDown);
+      }
+    }
+  }, {
     key: "templateHelpers",
     value: function templateHelpers() {
       return {
@@ -801,10 +2163,9 @@ var _default = exports["default"] = /*#__PURE__*/function (_Marionette$LayoutVie
   }, {
     key: "onCloseModalClick",
     value: function onCloseModalClick() {
-      var _elementor$config$doc, _elementor$config;
       this._parent._parent._parent.hideModal();
-      var type = (_elementor$config$doc = (_elementor$config = elementor.config) === null || _elementor$config === void 0 || (_elementor$config = _elementor$config.document) === null || _elementor$config === void 0 ? void 0 : _elementor$config.type) !== null && _elementor$config$doc !== void 0 ? _elementor$config$doc : 'default';
-      var customEvent = new CustomEvent("core/modal/close/".concat(type));
+      var documentType = this.getDocumentType();
+      var customEvent = new CustomEvent("core/modal/close/".concat(documentType));
       window.dispatchEvent(customEvent);
       if (this.isFloatingButtonLibraryClose()) {
         $e.internal('document/save/set-is-modified', {
@@ -814,10 +2175,20 @@ var _default = exports["default"] = /*#__PURE__*/function (_Marionette$LayoutVie
       }
     }
   }, {
+    key: "getDocumentType",
+    value: function getDocumentType() {
+      var _elementor$config$doc, _elementor;
+      var DEFAULT_TYPE = 'default';
+      if ('undefined' === typeof window.elementor) {
+        return DEFAULT_TYPE;
+      }
+      return (_elementor$config$doc = (_elementor = elementor) === null || _elementor === void 0 || (_elementor = _elementor.config) === null || _elementor === void 0 || (_elementor = _elementor.document) === null || _elementor === void 0 ? void 0 : _elementor.type) !== null && _elementor$config$doc !== void 0 ? _elementor$config$doc : DEFAULT_TYPE;
+    }
+  }, {
     key: "isFloatingButtonLibraryClose",
     value: function isFloatingButtonLibraryClose() {
-      var _elementor$config2, _elementor$config3;
-      return window.elementor && ((_elementor$config2 = elementor.config) === null || _elementor$config2 === void 0 ? void 0 : _elementor$config2.admin_floating_button_admin_url) && 'floating-buttons' === ((_elementor$config3 = elementor.config) === null || _elementor$config3 === void 0 || (_elementor$config3 = _elementor$config3.document) === null || _elementor$config3 === void 0 ? void 0 : _elementor$config3.type) && (this.$el.closest('.dialog-lightbox-widget-content').find('.elementor-template-library-template-floating_button').length || this.$el.closest('.dialog-lightbox-widget-content').find('#elementor-template-library-preview').length || this.$el.closest('.dialog-lightbox-widget-content').find('#elementor-template-library-templates-empty').length);
+      var _elementor$config, _elementor$config2;
+      return window.elementor && ((_elementor$config = elementor.config) === null || _elementor$config === void 0 ? void 0 : _elementor$config.admin_floating_button_admin_url) && 'floating-buttons' === ((_elementor$config2 = elementor.config) === null || _elementor$config2 === void 0 || (_elementor$config2 = _elementor$config2.document) === null || _elementor$config2 === void 0 ? void 0 : _elementor$config2.type) && (this.$el.closest('.dialog-lightbox-widget-content').find('.elementor-template-library-template-floating_button').length || this.$el.closest('.dialog-lightbox-widget-content').find('#elementor-template-library-preview').length || this.$el.closest('.dialog-lightbox-widget-content').find('#elementor-template-library-templates-empty').length);
     }
   }]);
 }(Marionette.LayoutView);
@@ -1070,6 +2441,188 @@ var _default = exports["default"] = /*#__PURE__*/function (_Marionette$ItemView)
     }
   }]);
 }(Marionette.ItemView);
+
+/***/ }),
+
+/***/ "../core/common/modules/events-manager/assets/js/events-config.js":
+/*!************************************************************************!*\
+  !*** ../core/common/modules/events-manager/assets/js/events-config.js ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var eventsConfig = {
+  triggers: {
+    click: 'Click',
+    accordionClick: 'Accordion Click',
+    toggleClick: 'Toggle Click',
+    dropdownClick: 'Click Dropdown',
+    editorLoaded: 'Editor Loaded',
+    visible: 'Visible',
+    pageLoaded: 'Page Loaded'
+  },
+  locations: {
+    widgetPanel: 'Widget Panel',
+    topBar: 'Top Bar',
+    elementorEditor: 'Elementor Editor',
+    templatesLibrary: {
+      library: 'Templates Library'
+    },
+    app: {
+      import: 'Import Kit',
+      export: 'Export Kit',
+      kitLibrary: 'Kit Library',
+      cloudKitLibrary: 'Cloud Kit Library'
+    },
+    variables: 'Variables Panel',
+    admin: 'WP admin'
+  },
+  secondaryLocations: {
+    layout: 'Layout Section',
+    basic: 'Basic Section',
+    'pro-elements': 'Pro Section',
+    general: 'General Section',
+    'theme-elements': 'Site Section',
+    'theme-elements-single': 'Single Section',
+    'woocommerce-elements': 'WooCommerce Section',
+    wordpress: 'WordPress Section',
+    categories: 'Widgets Tab',
+    global: 'Globals Tab',
+    'whats-new': 'What\'s New',
+    'document-settings': 'Document Settings icon',
+    'preview-page': 'Preview Page',
+    'publish-button': 'Publish Button',
+    'widget-panel': 'Widget Panel Icon',
+    finder: 'Finder',
+    help: 'Help',
+    elementorLogoDropdown: 'top_bar_elementor_logo_dropdown',
+    elementorLogo: 'Elementor Logo',
+    eLogoMenu: 'E-logo Menu',
+    notes: 'Notes',
+    siteSettings: 'Site Settings',
+    structure: 'Structure',
+    documentNameDropdown: 'Document Name dropdown',
+    responsiveControls: 'Responsive controls',
+    launchpad: 'launchpad',
+    checklistHeader: 'Checklist Header',
+    checklistSteps: 'Checklist Steps',
+    userPreferences: 'User Preferences',
+    contextMenu: 'Context Menu',
+    templateLibrary: {
+      saveModal: 'Save to Modal',
+      moveModal: 'Move to Modal',
+      bulkMoveModal: 'Bulk Move to Modal',
+      copyModal: 'Copy to Modal',
+      bulkCopyModal: 'Bulk Copy to Modal',
+      saveModalSelectFolder: 'Save to Modal - select folder',
+      saveModalSelectConnect: 'Save to Modal - connect',
+      saveModalSelectUpgrade: 'Save to Modal - upgrade',
+      importModal: 'Import Modal',
+      newFolderModal: 'New Folder Modal',
+      deleteDialog: 'Delete Dialog',
+      deleteFolderDialog: 'Delete Folder Dialog',
+      renameDialog: 'Rename Dialog',
+      createFolderDialog: 'Create Folder Dialog',
+      applySettingsDialog: 'Apply Settings Dialog',
+      cloudTab: 'Cloud Tab',
+      siteTab: 'Site Tab',
+      cloudTabFolder: 'Cloud Tab - Folder',
+      cloudTabConnect: 'Cloud Tab - Connect',
+      cloudTabUpgrade: 'Cloud Tab - Upgrade',
+      morePopup: 'Context Menu',
+      quotaBar: 'Quota Bar'
+    },
+    kitLibrary: {
+      cloudKitLibrary: 'kits_cloud_library',
+      cloudKitLibraryConnect: 'kits_cloud_library_connect',
+      cloudKitLibraryUpgrade: 'kits_cloud_library_upgrade',
+      kitExportCustomization: 'kit_export_customization',
+      kitExport: 'kit_export',
+      kitExportCustomizationEdit: 'kit_export_customization_edit',
+      kitExportSummary: 'kit_export_summary',
+      kitImportUploadBox: 'kit_import_upload_box',
+      kitImportCustomization: 'kit_import_customization',
+      kitImportSummary: 'kit_import_summary'
+    },
+    variablesPopover: 'Variables Popover',
+    admin: {
+      pluginToolsTab: 'plugin_tools_tab',
+      pluginWebsiteTemplatesTab: 'plugin_website_templates_tab'
+    }
+  },
+  elements: {
+    accordionSection: 'Accordion section',
+    buttonIcon: 'Button Icon',
+    mainCta: 'Main CTA',
+    button: 'Button',
+    link: 'Link',
+    dropdown: 'Dropdown',
+    toggle: 'Toggle',
+    launchpadChecklist: 'Checklist popup'
+  },
+  names: {
+    v1: {
+      layout: 'v1_widgets_tab_layout_section',
+      basic: 'v1_widgets_tab_basic_section',
+      'pro-elements': 'v1_widgets_tab_pro_section',
+      general: 'v1_widgets_tab_general_section',
+      'theme-elements': 'v1_widgets_tab_site_section',
+      'theme-elements-single': 'v1_widgets_tab_single_section',
+      'woocommerce-elements': 'v1_widgets_tab_woocommerce_section',
+      wordpress: 'v1_widgets_tab_wordpress_section',
+      categories: 'v1_widgets_tab',
+      global: 'v1_globals_tab'
+    },
+    topBar: {
+      whatsNew: 'top_bar_whats_new',
+      documentSettings: 'top_bar_document_settings_icon',
+      previewPage: 'top_bar_preview_page',
+      publishButton: 'top_bar_publish_button',
+      widgetPanel: 'top_bar_widget_panel_icon',
+      finder: 'top_bar_finder',
+      help: 'top_bar_help',
+      history: 'top_bar_elementor_logo_dropdown_history',
+      userPreferences: 'top_bar_elementor_logo_dropdown_user_preferences',
+      keyboardShortcuts: 'top_bar_elementor_logo_dropdown_keyboard_shortcuts',
+      exitToWordpress: 'top_bar_elementor_logo_dropdown_exit_to_wordpress',
+      themeBuilder: 'top_bar_elementor_logo_dropdown_theme_builder',
+      notes: 'top_bar_notes',
+      siteSettings: 'top_bar_site_setting',
+      structure: 'top_bar_structure',
+      documentNameDropdown: 'top_bar_document_name_dropdown',
+      responsiveControls: 'top_bar_responsive_controls',
+      launchpadOn: 'top_bar_checklist_icon_show',
+      launchpadOff: 'top_bar_checklist_icon_hide',
+      elementorLogoDropdown: 'open_e_menu',
+      connectAccount: 'connect_account',
+      accountConnected: 'account_connected'
+    },
+    // ChecklistSteps event names are generated dynamically, based on stepId and action type taken: title, action, done, undone, upgrade
+    elementorEditor: {
+      checklist: {
+        checklistHeaderClose: 'checklist_header_close_icon',
+        checklistFirstPopup: 'checklist popup triggered'
+      },
+      userPreferences: {
+        checklistShow: 'checklist_userpreferences_toggle_show',
+        checklistHide: 'checklist_userpreferences_toggle_hide'
+      }
+    },
+    variables: {
+      open: 'open_variables_popover',
+      add: 'add_new_variable',
+      connect: 'connect_variable',
+      save: 'save_new_variable'
+    }
+  }
+};
+var _default = exports["default"] = eventsConfig;
 
 /***/ }),
 
@@ -2651,6 +4204,20 @@ module.exports = _arrayWithHoles, module.exports.__esModule = true, module.expor
 
 /***/ }),
 
+/***/ "../node_modules/@babel/runtime/helpers/arrayWithoutHoles.js":
+/*!*******************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/arrayWithoutHoles.js ***!
+  \*******************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+var arrayLikeToArray = __webpack_require__(/*! ./arrayLikeToArray.js */ "../node_modules/@babel/runtime/helpers/arrayLikeToArray.js");
+function _arrayWithoutHoles(r) {
+  if (Array.isArray(r)) return arrayLikeToArray(r);
+}
+module.exports = _arrayWithoutHoles, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
 /***/ "../node_modules/@babel/runtime/helpers/assertThisInitialized.js":
 /*!***********************************************************************!*\
   !*** ../node_modules/@babel/runtime/helpers/assertThisInitialized.js ***!
@@ -2983,6 +4550,19 @@ module.exports = _isNativeReflectConstruct, module.exports.__esModule = true, mo
 
 /***/ }),
 
+/***/ "../node_modules/@babel/runtime/helpers/iterableToArray.js":
+/*!*****************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/iterableToArray.js ***!
+  \*****************************************************************/
+/***/ ((module) => {
+
+function _iterableToArray(r) {
+  if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+}
+module.exports = _iterableToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
 /***/ "../node_modules/@babel/runtime/helpers/iterableToArrayLimit.js":
 /*!**********************************************************************!*\
   !*** ../node_modules/@babel/runtime/helpers/iterableToArrayLimit.js ***!
@@ -3030,6 +4610,60 @@ function _nonIterableRest() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 module.exports = _nonIterableRest, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
+/***/ "../node_modules/@babel/runtime/helpers/nonIterableSpread.js":
+/*!*******************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/nonIterableSpread.js ***!
+  \*******************************************************************/
+/***/ ((module) => {
+
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+module.exports = _nonIterableSpread, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
+/***/ "../node_modules/@babel/runtime/helpers/objectWithoutProperties.js":
+/*!*************************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/objectWithoutProperties.js ***!
+  \*************************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+var objectWithoutPropertiesLoose = __webpack_require__(/*! ./objectWithoutPropertiesLoose.js */ "../node_modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js");
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+module.exports = _objectWithoutProperties, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
+/***/ "../node_modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js":
+/*!******************************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js ***!
+  \******************************************************************************/
+/***/ ((module) => {
+
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+module.exports = _objectWithoutPropertiesLoose, module.exports.__esModule = true, module.exports["default"] = module.exports;
 
 /***/ }),
 
@@ -3107,6 +4741,23 @@ function _superPropBase(t, o) {
   return t;
 }
 module.exports = _superPropBase, module.exports.__esModule = true, module.exports["default"] = module.exports;
+
+/***/ }),
+
+/***/ "../node_modules/@babel/runtime/helpers/toConsumableArray.js":
+/*!*******************************************************************!*\
+  !*** ../node_modules/@babel/runtime/helpers/toConsumableArray.js ***!
+  \*******************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+var arrayWithoutHoles = __webpack_require__(/*! ./arrayWithoutHoles.js */ "../node_modules/@babel/runtime/helpers/arrayWithoutHoles.js");
+var iterableToArray = __webpack_require__(/*! ./iterableToArray.js */ "../node_modules/@babel/runtime/helpers/iterableToArray.js");
+var unsupportedIterableToArray = __webpack_require__(/*! ./unsupportedIterableToArray.js */ "../node_modules/@babel/runtime/helpers/unsupportedIterableToArray.js");
+var nonIterableSpread = __webpack_require__(/*! ./nonIterableSpread.js */ "../node_modules/@babel/runtime/helpers/nonIterableSpread.js");
+function _toConsumableArray(r) {
+  return arrayWithoutHoles(r) || iterableToArray(r) || unsupportedIterableToArray(r) || nonIterableSpread();
+}
+module.exports = _toConsumableArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
 
 /***/ }),
 
