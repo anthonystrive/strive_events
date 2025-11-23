@@ -13,56 +13,199 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 
 /* Gravity Styles */
 
-.gform-theme--foundation {
-    --gf-form-gap-y: 15px;
-}
-
-.gform-theme--framework .gform_validation_errors {
-	margin-bottom: 50px;
-}
+/* ------------------------------------------------------- */
+/* GLOBAL DEFAULT STYLES — Applied to ALL Gravity Forms    */
+/* ------------------------------------------------------- */
 
 .gform_wrapper {
-    #gform_1, #gform_2, #gform_3, #gform_4, #gform_5, #gform_6 {
-        .gform_body {
-            .gform_fields {
-                .gfield {
-                    input:not([type="checkbox"]):not([type="radio"]) {
-                        padding: 22px;
-                    }
-                    .textarea, .large, .datepicker, .name_first {
-                        border-radius: 25px;
-                    }
-                    .ginput_complex {
-                        .name_first input, .name_last input {
-                            border-radius: 25px;
-                        }
-                    }
-                }
-            } 
-        }
-    
-        .gform_footer {
-           .button {
-                background: #54595F;
-                color: #fff;
-                border-radius: 10px;
-                padding: 15px 20px;
-                font-size: 1rem;
-                box-shadow: none;
-                &:hover {
-                    background: #333;
-                }
-            }
-        
-        }
-    }
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  color: #333;
+  max-width: 100%;
 }
 
-.spc_gftheme_light {
-    .gform-field-label {
-        color: #fff;
-    }
+.gform_wrapper input,
+.gform_wrapper textarea,
+.gform_wrapper select {
+  width: 100%;
+  background: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #333;
+  font-size: 16px;
+  box-sizing: border-box;
 }
+
+.gform_wrapper input:focus,
+.gform_wrapper textarea:focus,
+.gform_wrapper select:focus {
+  outline: none;
+  border-color: #999;
+}
+
+.gform_wrapper input[type="submit"],
+.gform_wrapper button[type="submit"] {
+  background: #0073aa;
+  color: #fff;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.25s ease;
+}
+
+.gform_wrapper input[type="submit"]:hover,
+.gform_wrapper button[type="submit"]:hover {
+  background: #005f8b;
+}
+
+/* Fallback spacing adjustments */
+.gform_wrapper .gfield {
+  margin-bottom: 18px;
+}
+
+.gform_wrapper .gfield_label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------- */
+/* CUSTOM STYLES FOR INDIVIDUAL FORMS                     */
+/* These override DEFAULT styles when present. Change IDs! */
+/* ------------------------------------------------------- */
+
+/* ----------------------------- */
+/* FORM 1 — STYLE SET            */
+/* ----------------------------- */
+/*
+#gform_1 {
+  background: #ffffff;
+  border: 1px solid #ccc;
+}
+
+#gform_1 input,
+#gform_1 textarea,
+#gform_1 select {
+  background: #f7f7f7;
+  border: 1px solid #bbb;
+}
+
+#gform_1 input[type="submit"] {
+  background: #0073aa;
+}
+*/
+
+/* ----------------------------- */
+/* FORM 2 — STYLE SET            */
+/* ----------------------------- */
+/*
+#gform_2 {
+  background: #f7fbff;
+  border-left: 4px solid #0a84ff;
+}
+
+#gform_2 input,
+#gform_2 textarea,
+#gform_2 select {
+  border: 1px solid #bbb;
+}
+
+#gform_2 input[type="submit"] {
+  background: #0a84ff;
+}
+*/
+
+/* ----------------------------- */
+/* FORM 3 — DARK STYLE SET       */
+/* ----------------------------- */
+/*
+#gform_3 {
+  background: #222;
+  color: #eee;
+  border: none;
+}
+
+#gform_3 input,
+#gform_3 textarea,
+#gform_3 select {
+  background: #333;
+  border: 1px solid #444;
+  color: #fff;
+}
+
+#gform_3 input[type="submit"] {
+  background: #ff9800;
+  color: #222;
+}
+*/
+/* ----------------------------- */
+/* FORM 4 — PURPLE STYLE SET     */
+/* ----------------------------- */
+/*
+#gform_4 {
+  background: #faf5ff;
+  border: 1px solid #c9a7ff;
+}
+
+#gform_4 input,
+#gform_4 textarea,
+#gform_4 select {
+  background: #fff;
+  border: 1px solid #c9a7ff;
+  color: #4a3f63;
+}
+
+#gform_4 input[type="submit"] {
+  background: #8b5cf6;
+}
+*/
+/* ----------------------------- */
+/* FORM 5 — GREEN STYLE SET      */
+/* ----------------------------- */
+/*
+#gform_5 {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
+
+#gform_5 input,
+#gform_5 textarea,
+#gform_5 select {
+  background: #fff;
+  border: 1px solid #81c784;
+  color: #2e7d32;
+}
+
+#gform_5 input[type="submit"] {
+  background: #43a047;
+}
+*/
+/* ----------------------------- */
+/* FORM 6 — ORANGE STYLE SET     */
+/* ----------------------------- */
+/*
+#gform_6 {
+  background: #fff7e6;
+  border: 1px solid #ffcc80;
+}
+
+#gform_6 input,
+#gform_6 textarea,
+#gform_6 select {
+  background: #fff;
+  border: 1px solid #ffb74d;
+  color: #e65100;
+}
+
+#gform_6 input[type="submit"] {
+  background: #fb8c00;
+}
+*/
 
 .new-patient_wrapper, .aligner-assessment_wrapper {
 	.gfield--type-image_choice .gfield_checkbox {
