@@ -17,6 +17,10 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 /* GLOBAL DEFAULT STYLES — Applied to ALL Gravity Forms    */
 /* ------------------------------------------------------- */
 
+.gform-theme--foundation {
+    --gf-form-gap-y: 10px !important;
+}
+
 .gform_wrapper {
   background: #ffffff;
   padding: 20px;
