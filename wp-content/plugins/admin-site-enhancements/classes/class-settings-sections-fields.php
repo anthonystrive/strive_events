@@ -224,7 +224,10 @@ class Settings_Sections_Fields {
         $field_id = 'content_order_for';
         $field_slug = 'content-order-for';
         if ( is_array( $asenha_all_post_types ) ) {
-            $inapplicable_post_types = array();
+            $inapplicable_post_types = array(
+                // 'asenha_code_snippet', // ASE code snippets
+                'asenha_redirect',
+            );
             foreach ( $asenha_all_post_types as $post_type_slug => $post_type_label ) {
                 // e.g. $post_type_slug is post, $post_type_label is Posts
                 $is_hierarchical_label = ( is_post_type_hierarchical( $post_type_slug ) ? ' <span class="faded">- Hierarchical</span>' : '' );

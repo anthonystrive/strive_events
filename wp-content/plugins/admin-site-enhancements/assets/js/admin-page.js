@@ -450,6 +450,7 @@
       $('.maintenance-page-background').appendTo('.maintenance-page-type-custom');
       
       $('.maintenance-mode-description').appendTo('.fields-utilities .maintenance-mode .asenha-subfields');
+      
       $('.redirect-404-to-homepage').appendTo('.fields-utilities > table > tbody');
       
       $('.display-system-summary').appendTo('.fields-utilities > table > tbody');
