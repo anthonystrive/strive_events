@@ -7,20 +7,20 @@ namespace The_SEO_Framework\Bootstrap;
 
 \defined( 'THE_SEO_FRAMEWORK_PRESENT' ) or die;
 
-// phpcs:disable, TSF.Performance.Opcodes.ShouldHaveNamespaceEscape -- Too many scoped funcs. Test me once in a while.
+// phpcs:disable TSF.Performance.Opcodes.ShouldHaveNamespaceEscape -- Too many scoped funcs. Test me once in a while.
 
-use \The_SEO_Framework\{
+use The_SEO_Framework\{
 	Admin,
 	Data,
 };
-use \The_SEO_Framework\Helper\{
+use The_SEO_Framework\Helper\{
 	Format\Markdown,
 	Query,
 };
 
 /**
  * The SEO Framework plugin
- * Copyright (C) 2015 - 2024 Sybre Waaijer, CyberWire (https://cyberwire.nl/)
+ * Copyright (C) 2015 - 2025 Sybre Waaijer, CyberWire (https://cyberwire.nl/)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as published
@@ -62,7 +62,9 @@ use \The_SEO_Framework\Helper\{
  * @return string The prior-to-upgrade TSF db version.
  */
 function _previous_db_version() {
+
 	static $memo;
+
 	return $memo ??= \get_option( 'the_seo_framework_upgraded_db_version', '0' );
 }
 
@@ -103,7 +105,7 @@ function _do_upgrade() {
 	if ( \wp_doing_ajax() ) return;
 
 	if ( Query::is_seo_settings_page( false ) ) {
-		// phpcs:ignore, WordPress.Security.SafeRedirect -- self_admin_url() is safe.
+		// phpcs:ignore WordPress.Security.SafeRedirect -- self_admin_url() is safe.
 		\wp_redirect( \self_admin_url() );
 		exit;
 	}
@@ -122,7 +124,7 @@ function _do_upgrade() {
 	\wp_raise_memory_limit( 'tsf_upgrade' );
 
 	$ini_max_execution_time = (int) ini_get( 'max_execution_time' );
-	if ( 0 !== $ini_max_execution_time )
+	if ( 0 !== $ini_max_execution_time && \function_exists( 'set_time_limit' ) )
 		set_time_limit( max( $ini_max_execution_time, $timeout ) );
 
 	/**
@@ -183,7 +185,7 @@ function _do_upgrade() {
  * @param string $previous_version The previous version the site downgraded from, if any.
  * @return string $current_version The current database version.
  */
-function _downgrade( $previous_version ) { // phpcs:ignore,VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
+function _downgrade( $previous_version ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 	// We aren't (currently) expecting issues where downgrading causes mayem. 4051 did cause some, though. This was added later; just set to current.
 	return _set_to_current_version();
 }
@@ -204,7 +206,7 @@ function _upgrade( $previous_version ) {
 
 	$current_version = $previous_version;
 
-	// phpcs:disable, WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine -- readability.
+	// phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine -- readability.
 	// NOTE: From update 3103 henceforth, the upgrade procedures should be backward compatible.
 	// This means no data may be erased for at least 1 major version, or 1 year, whichever is later.
 	// We must manually delete settings that are no longer used; we merge them otherwise.
@@ -214,13 +216,13 @@ function _upgrade( $previous_version ) {
 		'2701', '2802', '2900',
 		'3001', '3103', '3300',
 		'4051', '4103', '4110', '4200', '4270',
-		'5001', '5050', '5100',
+		'5001', '5050', '5100', '5130',
 	];
-	// phpcs:enable, WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine
+	// phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine
 
 	foreach ( $versions as $_version ) {
 		if ( $current_version < $_version ) {
-			( __NAMESPACE__ . "\\_do_upgrade_{$_version}" )();
+			( __NAMESPACE__ . "\_do_upgrade_{$_version}" )();
 			$current_version = _set_version( $_version );
 		}
 	}
@@ -251,6 +253,7 @@ function _get_lock_option() {
  * @return bool False if a lock couldn't be created or if the lock is still valid. True otherwise.
  */
 function _set_upgrade_lock( $release_timeout ) {
+
 	global $wpdb;
 
 	$lock_option = _get_lock_option();
@@ -363,7 +366,7 @@ function _set_to_current_version() {
  */
 function _prepare_downgrade_notice( $previous_version, $current_version ) {
 
-	// phpcs:ignore, WordPress.PHP.StrictComparisons.LooseComparison -- might be mixed types.
+	// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- might be mixed types.
 	if ( $previous_version && $previous_version != $current_version ) { // User successfully downgraded.
 		Admin\Notice\Persistent::register_notice(
 			Markdown::convert(
@@ -414,7 +417,7 @@ function _prepare_downgrade_notice( $previous_version, $current_version ) {
  */
 function _prepare_upgrade_notice( $previous_version, $current_version ) {
 
-	// phpcs:ignore, WordPress.PHP.StrictComparisons.LooseComparison -- might be mixed types.
+	// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- might be mixed types.
 	if ( $previous_version && $previous_version != $current_version ) { // User successfully upgraded.
 		Admin\Notice\Persistent::register_notice(
 			Markdown::convert(
@@ -497,10 +500,10 @@ function _prepare_upgrade_notice( $previous_version, $current_version ) {
 			],
 		];
 
-		$esc_sql_in = function ( $var ) {
-			if ( ! \is_scalar( $var ) )
-				$var = array_filter( (array) $var, 'is_scalar' );
-			return \esc_sql( $var );
+		$esc_sql_in = function ( $val ) {
+			if ( ! \is_scalar( $val ) )
+				$val = array_filter( (array) $val, 'is_scalar' );
+			return \esc_sql( $val );
 		};
 
 		$found_titles = [];
@@ -512,7 +515,7 @@ function _prepare_upgrade_notice( $previous_version, $current_version ) {
 			$table   = \esc_sql( $data['from'] );
 
 			if ( $wpdb->get_var(
-				// phpcs:ignore, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table/$indexes are escaped.
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table/$indexes are escaped.
 				"SELECT 1 FROM `$table` WHERE meta_key IN ('$indexes') LIMIT 1"
 			) ) {
 				$found_titles[] = $data['title'];
@@ -527,7 +530,9 @@ function _prepare_upgrade_notice( $previous_version, $current_version ) {
 						/* translators: 1: SEO plugin name(s), 2: link to guide, in Markdown! */
 						\esc_html__( 'The SEO Framework detected metadata from %1$s. Whenever you are set, read our [migration guide](%2$s).', 'autodescription' ),
 						\esc_html(
-							\count( $found_titles ) > 1 ? \wp_sprintf_l( '%l', $found_titles ) : current( $found_titles )
+							\count( $found_titles ) > 1
+								? \wp_sprintf_l( '%l', $found_titles )
+								: current( $found_titles ),
 						),
 						'https://theseoframework.com/docs/seo-data-migration/',
 					),
@@ -566,7 +571,8 @@ function _prepare_upgrade_notice( $previous_version, $current_version ) {
  * @param string $current_version The current version of the site.
  * @return void Early when already enqueued
  */
-function _prepare_upgrade_suggestion( $previous_version, $current_version ) { // phpcs:ignore, VariableAnalysis.CodeAnalysis.VariableAnalysis
+function _prepare_upgrade_suggestion( $previous_version, $current_version ) { // phpcs:ignore Generic.CodeAnalysis
+
 	// Don't invoke if the user didn't upgrade.
 	if ( ! $previous_version ) return;
 
@@ -587,6 +593,7 @@ function _prepare_upgrade_suggestion( $previous_version, $current_version ) { //
  * @param string $notice The upgrade notice. Doesn't need to be escaped.
  */
 function _add_upgrade_notice( $notice = '' ) {
+
 	Admin\Notice\Persistent::register_notice(
 		"SEO: $notice",
 		'upgrade-' . ( hash( 'md5', $notice ) ?: uniqid( '', true ) ), // if md5 is unregistered, it'll return false
@@ -637,6 +644,7 @@ function _do_upgrade_2701() {
  * @since 2.8.0
  */
 function _do_upgrade_2802() {
+
 	// Delete old values from database. Removes backwards compatibility. 2701 is intentional.
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '2701' )
 		\delete_option( 'autodescription-term-meta' );
@@ -650,12 +658,13 @@ function _do_upgrade_2802() {
  * @since 4.1.1 No longer tests for default options.
  */
 function _do_upgrade_2900() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '2900' ) {
 		$card_type = trim( Data\Plugin::get_option( 'twitter_card' ) );
 		if ( 'photo' === $card_type ) {
 			Data\Plugin::update_option( 'twitter_card', 'summary_large_image' );
 			_add_upgrade_notice(
-				\__( 'Twitter Photo Cards have been deprecated. Your site now uses Summary Cards when applicable.', 'autodescription' )
+				\__( 'Twitter Photo Cards have been deprecated. Your site now uses Summary Cards when applicable.', 'autodescription' ),
 			);
 		}
 	}
@@ -671,13 +680,14 @@ function _do_upgrade_2900() {
  * @since 4.1.1 No longer tests for default options.
  */
 function _do_upgrade_3001() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '3001' ) {
 		// Only show notice if old option exists. Falls back to default upgrader otherwise.
 		$sitemap_timestamps = Data\Plugin::get_option( 'sitemap_timestamps' );
 		if ( '' !== $sitemap_timestamps ) {
 			Data\Plugin::update_option( 'timestamps_format', (string) (int) $sitemap_timestamps );
 			_add_upgrade_notice(
-				\__( 'The previous sitemap timestamp settings have been converted into new global timestamp settings.', 'autodescription' )
+				\__( 'The previous sitemap timestamp settings have been converted into new global timestamp settings.', 'autodescription' ),
 			);
 		} else {
 			Data\Plugin::update_option( 'timestamps_format', '1' );
@@ -703,6 +713,7 @@ function _do_upgrade_3001() {
  * @since 5.0.0 Removed THE_SEO_FRAMEWORK_SITE_CACHE settings registration. (See 5001)
  */
 function _do_upgrade_3103() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '3103' ) {
 		// Transport title separator (option name typo).
 		Data\Plugin::update_option(
@@ -746,6 +757,7 @@ function _do_upgrade_3103() {
  * @since 4.0.5 The upgrader now updates "dash" to "hyphen".
  */
 function _do_upgrade_3300() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '3300' ) {
 		// Remove old rewrite rules.
 		unset(
@@ -767,22 +779,23 @@ function _do_upgrade_3300() {
 		}
 
 		_add_upgrade_notice(
-			\__( 'The positions in the "Meta Title Additions Location" setting for the homepage have been reversed, left to right, but the output has not been changed. If you must downgrade for some reason, remember to switch the location back again.', 'autodescription' )
+			\__( 'The positions in the "Meta Title Additions Location" setting for the homepage have been reversed, left to right, but the output has not been changed. If you must downgrade for some reason, remember to switch the location back again.', 'autodescription' ),
 		);
 	}
 }
 
 /**
  * Registers the `advanced_query_protection` option. 0 for existing sites. 1 for new sites.
- * Registers the `index_the_feed` option, boolean.
+ * Registers the `index_the_feed` option, Boolean.
  * Registers the `baidu_verification` option, string.
- * Registers the `oembed_scripts` option, boolean.
- * Registers the `oembed_remove_author` option, boolean.
+ * Registers the `oembed_scripts` option, Boolean.
+ * Registers the `oembed_remove_author` option, Boolean.
  * Registers the `theme_color` option, string.
  *
  * @since 4.0.5
  */
 function _do_upgrade_4051() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '4051' ) {
 		Data\Plugin::update_option( 'advanced_query_protection', 0 );
 		Data\Plugin::update_option( 'index_the_feed', 0 );
@@ -803,6 +816,7 @@ function _do_upgrade_4051() {
  * @since 4.1.0
  */
 function _do_upgrade_4103() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '4103' ) {
 		Data\Plugin::update_option( 'disabled_taxonomies', [] );
 		Data\Plugin::update_option( 'sitemap_logo_url', '' );
@@ -836,12 +850,13 @@ function _do_upgrade_4103() {
 // category_$r and tag_$r must be deleted at 4.2 or 5.0 (whichever comes);
 
 /**
- * Registers the `oembed_use_og_title` option, boolean.
- * Registers the `oembed_use_social_image` option, boolean. Differs from default option.
+ * Registers the `oembed_use_og_title` option, Boolean.
+ * Registers the `oembed_use_social_image` option, Boolean. Differs from default option.
  *
  * @since 4.1.1
  */
 function _do_upgrade_4110() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '4110' ) {
 		Data\Plugin::update_option( 'oembed_use_og_title', 0 );
 		Data\Plugin::update_option( 'oembed_use_social_image', 0 ); // Defaults to 1 for new sites!
@@ -854,6 +869,7 @@ function _do_upgrade_4110() {
  * @since 4.2.0
  */
 function _do_upgrade_4200() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '4200' )
 		\delete_option( 'the_seo_framework_tested_upgrade_version' );
 }
@@ -864,6 +880,7 @@ function _do_upgrade_4200() {
  * @since 4.2.7
  */
 function _do_upgrade_4270() {
+
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '4270' )
 		Data\Plugin::update_option( 'auto_description_html_method', 'fast' );
 }
@@ -961,9 +978,27 @@ function _do_upgrade_5050() {
 function _do_upgrade_5100() {
 
 	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '5100' ) {
-		Data\Plugin::update_option( 'robotstxt_block_ai', 0 );
-		Data\Plugin::update_option( 'robotstxt_block_seo', 0 );
-		Data\Plugin::update_option( 'homepage_canonical', '' );
-		Data\Plugin::update_option( 'homepage_redirect', '' );
+		Data\Plugin::update_option( [
+			'robotstxt_block_ai'  => 0,
+			'robotstxt_block_seo' => 0,
+			'homepage_canonical'  => '',
+			'homepage_redirect'   => '',
+		] );
 	}
+}
+
+/**
+ * Registers new options 'display_list_edit_options', 'display_term_edit_options',
+ * and 'display_user_edit_options'.
+ *
+ * @since 5.1.3
+ */
+function _do_upgrade_5130() {
+
+	if ( \get_option( 'the_seo_framework_initial_db_version' ) < '5130' )
+		Data\Plugin::update_option( [
+			'display_list_edit_options' => 1,
+			'display_term_edit_options' => 1,
+			'display_user_edit_options' => 1,
+		] );
 }

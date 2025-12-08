@@ -6,20 +6,20 @@
 
 namespace The_SEO_Framework;
 
-\defined( 'THE_SEO_FRAMEWORK_PRESENT' ) and Helper\Template::verify_secret( $secret ) or die;
+( \defined( 'THE_SEO_FRAMEWORK_PRESENT' ) and Helper\Template::verify_secret( $secret ) ) or die;
 
-use \The_SEO_Framework\Admin\Settings\Layout\{
+use The_SEO_Framework\Admin\Settings\Layout\{
 	Form,
 	HTML,
 	Input,
 };
-use \The_SEO_Framework\Helper\Compatibility;
+use The_SEO_Framework\Helper\Compatibility;
 
-// phpcs:disable, WordPress.WP.GlobalVariablesOverride -- This isn't the global scope.
+// phpcs:disable WordPress.WP.GlobalVariablesOverride -- This isn't the global scope.
 
 /**
  * The SEO Framework plugin
- * Copyright (C) 2016 - 2024 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
+ * Copyright (C) 2016 - 2025 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as published
@@ -68,7 +68,7 @@ switch ( $instance ) :
 			 * @since 5.0.0 Removed the 'structure' index and added the 'general' index.
 			 * @param array $defaults The default tabs.
 			 */
-			(array) \apply_filters( 'the_seo_framework_schema_settings_tabs', $tabs )
+			(array) \apply_filters( 'the_seo_framework_schema_settings_tabs', $tabs ),
 		);
 		break;
 
@@ -204,7 +204,7 @@ switch ( $instance ) :
 				</p>
 				<p class=hide-if-no-tsf-js>
 					<?php
-					// phpcs:ignore, WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped.
+					// phpcs:disable WordPress.Security.EscapeOutput -- already escaped.
 					echo Form::get_image_uploader_form( [
 						'id'   => 'knowledge_logo',
 						'data' => [
@@ -220,6 +220,7 @@ switch ( $instance ) :
 							'button_text'  => \__( 'Select Logo', 'autodescription' ),
 						],
 					] );
+					// phpcs:enable WordPress.Security.EscapeOutput
 					?>
 				</p>
 			</div>

@@ -8,14 +8,14 @@ namespace The_SEO_Framework\Data\Plugin;
 
 \defined( 'THE_SEO_FRAMEWORK_PRESENT' ) or die;
 
-use \The_SEO_Framework\{
+use The_SEO_Framework\{
 	Data,
 	Traits\Property_Refresher,
 };
 
 /**
  * The SEO Framework plugin
- * Copyright (C) 2023 - 2024 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
+ * Copyright (C) 2023 - 2025 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as published
@@ -36,6 +36,8 @@ use \The_SEO_Framework\{
  * @since 5.0.0
  * @access protected
  *         Use tsf()->data()->plugin()->setup() instead.
+ *
+ * @NOTE: All static:: calls within this class are intentional due to Property_Refresher trait.
  */
 class Setup {
 	use Property_Refresher;
@@ -134,7 +136,7 @@ class Setup {
 
 		$titleloc = \is_rtl() ? 'left' : 'right';
 
-		// phpcs:disable, WordPress.Arrays.MultipleStatementAlignment -- precision alignment OK.
+		// phpcs:disable WordPress.Arrays.MultipleStatementAlignment -- precision alignment OK.
 		/**
 		 * @since 2.2.7
 		 * @param array $options The default site options.
@@ -150,10 +152,14 @@ class Setup {
 				'alter_search_query_type'  => 'in_query', // Search query type.
 
 				// General. Layout.
-				'display_seo_bar_tables'  => 1, // SEO Bar post-list tables.
-				'display_seo_bar_metabox' => 0, // SEO Bar post SEO Settings.
-				'seo_bar_low_contrast'    => 0, // SEO Bar contrast display settings.
-				'seo_bar_symbols'         => 0, // SEO Bar symbol display settings.
+				'display_seo_bar_tables'   => 1, // SEO Bar post-list tables.
+				'display_seo_bar_metabox'  => 0, // SEO Bar post SEO Settings.
+				'seo_bar_low_contrast'     => 0, // SEO Bar contrast display settings.
+				'seo_bar_symbols'          => 0, // SEO Bar symbol display settings.
+
+				'display_list_edit_options' => 1, // Quick/bulk edit fields in tables.
+				'display_term_edit_options' => 1, // Term edit fields.
+				'display_user_edit_options' => 1, // User edit fields.
 
 				'display_pixel_counter'     => 1, // Pixel counter.
 				'display_character_counter' => 1, // Character counter.
@@ -331,10 +337,10 @@ class Setup {
 				'knowledge_tumblr'     => '', // Tumblr Account.
 
 				// Sitemaps.
-				'sitemaps_output'         => 1,    // Output of sitemap.
+				'sitemaps_output'         => 1,   // Output of sitemap.
 				'sitemap_query_limit'     => 250, // Sitemap post limit.
-				'cache_sitemap'           => 1, // Sitemap transient cache.
-				'sitemap_cron_prerender'  => 0, // Sitemap cron-ping prerender.
+				'cache_sitemap'           => 1,   // Sitemap transient cache.
+				'sitemap_cron_prerender'  => 0,   // Sitemap cron-ping prerender.
 
 				'sitemaps_modified' => 1, // Add sitemap modified time.
 
@@ -353,7 +359,7 @@ class Setup {
 				'index_the_feed'   => 0, // Add backlink to the end of the feed.
 			],
 		);
-		// phpcs:enable, WordPress.Arrays.MultipleStatementAlignment
+		// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
 	}
 
 	/**

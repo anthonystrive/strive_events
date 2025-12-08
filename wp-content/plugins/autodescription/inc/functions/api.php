@@ -9,7 +9,7 @@ namespace {
 
 /**
  * The SEO Framework plugin
- * Copyright (C) 2018 - 2024 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
+ * Copyright (C) 2018 - 2025 Sybre Waaijer, CyberWire B.V. (https://cyberwire.nl/)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as published
@@ -105,7 +105,7 @@ namespace {
 		$atts = shortcode_atts(
 			[
 				'sep'   => '\203A',
-				'home'  => __( 'Home', 'default' ), /* defined in wp_page_menu() */
+				'home'  => __( 'Home', 'default' ), // defined in wp_page_menu()
 				'class' => 'tsf-breadcrumb',
 			],
 			$atts,
@@ -166,7 +166,7 @@ namespace {
 					'list-style:none',
 					'margin-inline-start:0',
 				],
-				"nav.$class ol li"                         => [ // We could combine it the above; but this is easier for other devs.
+				"nav.$class ol li"                         => [ // We could combine with above; but this is easier for other devs.
 					'display:inline',
 				],
 				"nav.$class ol li:not(:last-child)::after" => [
@@ -239,7 +239,7 @@ namespace The_SEO_Framework {
 				\is_array( \THE_SEO_FRAMEWORK_HEADLESS )
 					and $is_headless = array_map(
 						'wp_validate_boolean',
-						array_merge( $is_headless, \THE_SEO_FRAMEWORK_HEADLESS )
+						array_merge( $is_headless, \THE_SEO_FRAMEWORK_HEADLESS ),
 					);
 			} else {
 				$is_headless = [
@@ -396,14 +396,14 @@ namespace The_SEO_Framework {
 
 		static $memo = [];
 
-		// phpcs:ignore, WordPress.PHP.DiscouragedPHPFunctions -- No objects inserted, nor ever unserialized.
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- No objects inserted, nor ever unserialized.
 		$hash = serialize(
 			[
 				'args' => $args,
 				'file' => 0,
 				'line' => 0,
 			]
-			// phpcs:ignore, WordPress.PHP.DevelopmentFunctions -- This is the only efficient way.
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions -- This is the only efficient way.
 			+ debug_backtrace( \DEBUG_BACKTRACE_IGNORE_ARGS, 2 )[1],
 		);
 
@@ -451,7 +451,7 @@ namespace The_SEO_Framework {
 
 		static $memo = [];
 
-		// phpcs:ignore, WordPress.PHP.DiscouragedPHPFunctions -- No objects are inserted, nor is this ever unserialized.
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- No objects are inserted, nor is this ever unserialized.
 		$hash = serialize( [ $key, $args ] );
 
 		if ( isset( $value_to_set ) )
@@ -488,31 +488,31 @@ namespace The_SEO_Framework {
 	 * @see umemo() -- sacrifices cleanliness for performance.
 	 * @ignore We couldn't find a use for this... yet. Probably once we support only PHP7.4+
 	 * @api
-	 * TODO Can we use callables as $fn? If so, adjust docs and apply internally.
+	 * TODO Can we use callables as $func? If so, adjust docs and apply internally.
 	 *
-	 * @param callable $fn The Closure or function to memoize.
-	 *                     The Closure can only be cached properly if it's staticlaly stored.
+	 * @param callable $func The Closure or function to memoize.
+	 *                       The Closure can only be cached properly if it's staticlaly stored.
 	 * @return mixed The cached value if $value_to_set is null.
 	 *               Otherwise, the $value_to_set.
 	 */
-	function fmemo( $fn ) {
+	function fmemo( $func ) {
 
 		static $memo = [];
 
-		// phpcs:ignore, WordPress.PHP.DiscouragedPHPFunctions -- This is never unserialized.
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- This is never unserialized.
 		$hash = serialize(
 			[
 				'file' => '',
 				'line' => 0,
 			]
-			// phpcs:ignore, WordPress.PHP.DevelopmentFunctions -- This is the only efficient way.
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions -- This is the only efficient way.
 			+ debug_backtrace( 0, 2 )[1],
 		);
 
 		// Normally, I try to avoid NOTs for they add (tiny) overhead. Here, I chose readability over performance.
 		if ( ! isset( $memo[ $hash ] ) ) {
 			// Store the result of the function. If that's null/void, store hash.
-			$memo[ $hash ] = \call_user_func( $fn ) ?? $hash;
+			$memo[ $hash ] = \call_user_func( $func ) ?? $hash;
 		}
 
 		return $memo[ $hash ] === $hash ? null : $memo[ $hash ];
