@@ -3390,6 +3390,24 @@ class Settings_Sections_Fields {
                 'class'             => 'asenha-text with-prefix-suffix utilities ' . $field_slug,
             )
         );
+        $field_id = 'password_protection_notes';
+        $field_slug = 'password-protection-notes';
+        add_settings_field(
+            $field_id,
+            '',
+            [$render_field, 'render_description_subfield'],
+            ASENHA_SLUG,
+            'main-section',
+            array(
+                'option_name'       => ASENHA_SLUG_U,
+                'field_description' => sprintf( 
+                    /* translators: %s is URL to the documentation for nocache_headers() */
+                    __( '<div class="asenha-warning">When password protection is enabled and the password input form is displayed, caching is disabled using <a href="%s"><code>nocache_headers()</code></a>. Caching remains disabled after submitting the valid password and seeing the actual page content.</div>', 'admin-site-enhancements' ),
+                    'https://developer.wordpress.org/reference/functions/nocache_headers/'
+                 ),
+                'class'             => 'asenha-description login-logout ' . $field_slug,
+            )
+        );
         // Maintenance Mode
         $field_id = 'maintenance_mode';
         $field_slug = 'maintenance-mode';
