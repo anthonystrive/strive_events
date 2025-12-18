@@ -2,20 +2,61 @@
 # This file is distributed under the same license as the Plugins - The SEO Framework – Fast, Automated, Effortless. - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2024-12-15 23:03:41+0000\n"
+"PO-Revision-Date: 2025-12-15 03:55:53+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: GlotPress/4.0.1\n"
+"X-Generator: GlotPress/4.0.3\n"
 "Language: en_AU\n"
 "Project-Id-Version: Plugins - The SEO Framework – Fast, Automated, Effortless. - Stable (latest release)\n"
+
+#. translators: %s = Documentation URL in Markdown
+#: inc/views/settings/metaboxes/schema.php:347
+msgid "You can also use a shortcode to output breadcrumbs. [Learn more](%s)."
+msgstr "You can also use a shortcode to output breadcrumbs. [Learn more](%s)."
+
+#: inc/views/settings/metaboxes/schema.php:338
+msgid "Meta titles are the custom SEO titles inputted via the SEO settings. If disabled, page titles from the editor will be used."
+msgstr "Meta titles are the custom SEO titles inputted via the SEO settings. If disabled, page titles from the editor will be used."
+
+#: inc/views/settings/metaboxes/schema.php:337
+msgid "Use meta titles for breadcrumbs?"
+msgstr "Use meta titles for breadcrumbs?"
+
+#: inc/views/settings/metaboxes/schema.php:332
+msgid "Breadcrumbs Output Settings"
+msgstr "Breadcrumbs Output Settings"
+
+#: inc/views/settings/metaboxes/general.php:193
+msgid "Note: Hiding option fields does not remove the data once stored in them."
+msgstr "Note: Hiding option fields does not remove the data once stored in them."
+
+#: inc/views/settings/metaboxes/general.php:186
+msgid "Display user-edit option fields?"
+msgstr "Display user-edit option fields?"
+
+#: inc/views/settings/metaboxes/general.php:181
+msgid "Display term-edit option fields?"
+msgstr "Display term-edit option fields?"
+
+#: inc/views/settings/metaboxes/general.php:176
+msgid "Display quick-edit and bulk-edit option fields?"
+msgstr "Display quick-edit and bulk-edit option fields?"
+
+#: inc/views/settings/metaboxes/general.php:167
+msgid "Terms are entries in taxonomies, e.g., Categories and Tags."
+msgstr "Terms are entries in taxonomies, e.g., Categories and Tags."
+
+#: inc/views/settings/metaboxes/general.php:164
+msgid "Option Field Settings"
+msgstr "Option Field Settings"
 
 #: inc/views/settings/metaboxes/social.php:279
 msgid "Sharing posts on X (formerly Twitter) works mostly via Twitter Cards and may fall back to use Open Graph. However, you can also link your Business and Personal X pages, among various other options."
 msgstr "Sharing posts on X (formerly Twitter) works mostly via Twitter Cards and may fall back to use Open Graph. However, you can also link your Business and Personal X pages, among various other options."
 
-#: inc/views/settings/metaboxes/schema.php:244
+#: inc/views/settings/metaboxes/schema.php:253
 msgid "X Profile"
 msgstr "X Profile"
 
@@ -60,16 +101,16 @@ msgstr "When good web crawlers want to visit your site, they will first look for
 msgid "These options can prevent indexing of the selected archives and pages. If you enable this, search engines will be urged to remove the selected archives or pages from their result pages."
 msgstr "These options can prevent indexing of the selected archives and pages. If you enable this, search engines will be urged to remove the selected archives or pages from their result pages."
 
-#: inc/views/settings/metaboxes/homepage.php:633
+#: inc/views/settings/metaboxes/homepage.php:665
 msgid "Warning: No public website should ever apply \"noindex\" or \"nofollow\" to the homepage."
 msgstr "Warning: No public website should ever apply \"noindex\" or \"nofollow\" to the home page."
 
-#: inc/views/settings/metaboxes/homepage.php:147
+#: inc/views/settings/metaboxes/homepage.php:155
 msgid "Note: It is best to only write the site or brand name here. Use additions to decorate the title instead."
 msgstr "Note: It is best to only write the site or brand name here. Use additions to decorate the title instead."
 
 #. translators: backticks are code wraps. Markdown!
-#: inc/views/settings/metaboxes/general.php:398
+#: inc/views/settings/metaboxes/general.php:432
 msgid "Exclusions don't block search engines. If a post type is publicly queryable and shouldn't be indexed, don't exclude it. Instead, consider applying `noindex` via Robots Settings."
 msgstr "Exclusions don't block search engines. If a post type is publicly queryable and shouldn't be indexed, don't exclude it. Instead, consider applying `noindex` via Robots Settings."
 
@@ -82,16 +123,16 @@ msgid "The fields below may be overwritten by the Homepage Settings found on the
 msgstr "The fields below may be overwritten by the Home Page Settings found on the SEO Settings page."
 
 #. translators: %s is the file extension.
-#: inc/classes/admin/script/loader.class.php:643
+#: inc/classes/admin/script/loader.class.php:662
 msgid "The file extension \"%s\" is not supported. Choose a different file."
 msgstr "The file extension \"%s\" is not supported. Choose a different file."
 
 #. translators: %s is the file extension.
-#: inc/classes/admin/script/loader.class.php:641
-msgid "The file extension \"%s\" is not supported on all platforms, preventing your image from being displayed."
-msgstr "The file extension \"%s\" is not supported on all platforms, preventing your image from being displayed."
+#: inc/classes/admin/script/loader.class.php:660
+msgid "The file extension \"%s\" is not supported on all platforms, which could prevent this image from being displayed."
+msgstr "The file extension \"%s\" is not supported on all platforms, which could prevent this image from being displayed."
 
-#: inc/classes/admin/script/loader.class.php:639
+#: inc/classes/admin/script/loader.class.php:658
 msgid "The image file could not be loaded."
 msgstr "The image file could not be loaded."
 
@@ -128,20 +169,20 @@ msgstr "Search engines crawl links to discover all pages and archives without re
 msgid "Paginated archive pages make for lousy landing pages. However, search engines stop looking for links on pages that aren't indexed, and most search engines recognize paginated pages, so keeping them indexed is often useful."
 msgstr "Paginated archive pages make for lousy landing pages. However, search engines stop looking for links on pages that aren't indexed, and most search engines recognise paginated pages, so keeping them indexed is often useful."
 
-#: inc/views/settings/metaboxes/general.php:394
+#: inc/views/settings/metaboxes/general.php:428
 msgid "Check these options to remove meta optimizations, SEO suggestions, and sitemap inclusions for selected post types and taxonomies."
 msgstr "Check these options to remove meta optimisations, SEO suggestions, and sitemap inclusions for selected post types and taxonomies."
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/general.php:319
+#: inc/views/settings/metaboxes/general.php:353
 msgid "Add `rel` link tags to pages?"
 msgstr "Add `rel` link tags to pages?"
 
-#: inc/views/settings/metaboxes/general.php:313
+#: inc/views/settings/metaboxes/general.php:347
 msgid "Enable these options to mitigate duplicated content issues."
 msgstr "Enable these options to mitigate duplicated content issues."
 
-#: inc/views/settings/metaboxes/general.php:311
+#: inc/views/settings/metaboxes/general.php:345
 msgid "Paginated Link Relationship Settings"
 msgstr "Paginated Link Relationship Settings"
 
@@ -167,51 +208,51 @@ msgstr "When you share a link on X (formerly Twitter), an image can appear on th
 msgid "X (formerly Twitter), Discord, LinkedIn, and some other networks make use of these meta tags."
 msgstr "X (formerly Twitter), Discord, LinkedIn, and some other networks make use of these meta tags."
 
-#: inc/views/settings/metaboxes/schema.php:297
+#: inc/views/settings/metaboxes/schema.php:306
 msgid "Leave the fields empty if the social pages are not publicly accessible."
 msgstr "Leave the fields empty if the social pages are not publicly accessible."
 
-#: inc/views/settings/metaboxes/schema.php:188
+#: inc/views/settings/metaboxes/schema.php:196
 msgid "Add logo?"
 msgstr "Add logo?"
 
-#: inc/views/settings/metaboxes/schema.php:179
+#: inc/views/settings/metaboxes/schema.php:187
 msgid "Organization logo"
 msgstr "Organisation logo"
 
-#: inc/views/settings/metaboxes/schema.php:132
+#: inc/views/settings/metaboxes/schema.php:140
 msgid "This tells search engines how to use the site's built-in search engine."
 msgstr "This tells search engines how to use the site's built-in search engine."
 
-#: inc/views/settings/metaboxes/schema.php:117
+#: inc/views/settings/metaboxes/schema.php:125
 msgid "Breadcrumbs help search engines understand the site's hierarchy."
 msgstr "Breadcrumbs help search engines understand the site's hierarchy."
 
-#: inc/views/settings/metaboxes/schema.php:116
+#: inc/views/settings/metaboxes/schema.php:124
 msgid "Add breadcrumbs?"
 msgstr "Add breadcrumbs?"
 
-#: inc/views/settings/metaboxes/schema.php:102
+#: inc/views/settings/metaboxes/schema.php:110
 msgid "This tells search engines about the website ownership, its logo, and its social pages."
 msgstr "This tells search engines about the website ownership, its logo, and its social pages."
 
-#: inc/views/settings/metaboxes/schema.php:101
+#: inc/views/settings/metaboxes/schema.php:109
 msgid "Add authorized presence?"
 msgstr "Add authorised presence?"
 
-#: inc/views/settings/metaboxes/schema.php:91
+#: inc/views/settings/metaboxes/schema.php:99
 msgid "Advanced Structured Data"
 msgstr "Advanced Structured Data"
 
-#: inc/views/settings/metaboxes/schema.php:82
+#: inc/views/settings/metaboxes/schema.php:90
 msgid "Output structured data?"
 msgstr "Output structured data?"
 
-#: inc/views/settings/metaboxes/schema.php:77
+#: inc/views/settings/metaboxes/schema.php:85
 msgid "Output supplementary information about your site and every page, such as the title, description, URLs, and language, using a standard search engines can easily understand."
 msgstr "Output supplementary information about your site and every page, such as the title, description, URLs, and language, using a standard search engines can easily understand."
 
-#: inc/views/settings/metaboxes/schema.php:76
+#: inc/views/settings/metaboxes/schema.php:84
 msgid "Structured Data Output"
 msgstr "Structured Data Output"
 
@@ -224,11 +265,11 @@ msgstr "Editing archive of %s"
 msgid "Select archive to edit:"
 msgstr "Select archive to edit:"
 
-#: inc/views/settings/metaboxes/homepage.php:500
+#: inc/views/settings/metaboxes/homepage.php:532
 msgid "Note: The image placeholder is fetched from the Page SEO Settings on the homepage."
 msgstr "Note: The image placeholder is fetched from the Page SEO Settings on the home page."
 
-#: inc/views/settings/metaboxes/homepage.php:466
+#: inc/views/settings/metaboxes/homepage.php:498
 msgid "Note: The default Twitter Card Type is fetched from the Page SEO Settings on the homepage."
 msgstr "Note: The default Twitter Card Type is fetched from the Page SEO Settings on the home page."
 
@@ -259,18 +300,18 @@ msgstr "@your-personal-username"
 msgid "X profile handle"
 msgstr "X profile handle"
 
-#: inc/views/post/settings.php:406
-#: inc/views/settings/metaboxes/homepage.php:435
-#: inc/views/settings/metaboxes/post-type-archive.php:379
+#: inc/views/post/settings.php:404
+#: inc/views/settings/metaboxes/homepage.php:467
+#: inc/views/settings/metaboxes/post-type-archive.php:398
 #: inc/views/term/settings.php:314
 msgid "The Twitter Card type is used to determine whether an image appears on the side or as a large cover. This affects X, but also other social platforms like Discord."
 msgstr "The Twitter Card type is used to determine whether an image appears on the side or as a large cover. This affects X, but also other social platforms like Discord."
 
-#: inc/functions/api.php:108
+#: inc/functions/api.php:109
 msgid "Home"
 msgstr "Home"
 
-#: inc/compat/plugin-woocommerce.php:477
+#: inc/compat/plugin-woocommerce.php:464
 msgctxt "Page title"
 msgid "Shop"
 msgstr "Shop"
@@ -284,7 +325,7 @@ msgstr "Sitemap is locked temporarily. Try again later."
 msgid "Sitemap is locked for %d seconds. Try again later."
 msgstr "Sitemap is locked for %d seconds. Try again later."
 
-#: inc/classes/meta/title.class.php:788
+#: inc/classes/meta/title.class.php:772
 msgid "Page not found"
 msgstr "Page not found"
 
@@ -317,19 +358,19 @@ msgid "Support"
 msgstr "Support"
 
 #. translators: %s = Plugin name.
-#: inc/compat/plugin-wpforo.php:153
+#: inc/compat/plugin-wpforo.php:149
 msgid "This is managed by plugin \"%s.\""
 msgstr "This is managed by plugin \"%s.\""
 
-#: inc/compat/plugin-wpforo.php:146
+#: inc/compat/plugin-wpforo.php:142
 msgid "Cannot assert."
 msgstr "Cannot assert."
 
-#: inc/compat/plugin-bbpress.php:399
+#: inc/compat/plugin-bbpress.php:354
 msgid "This page is not part of a public forum."
 msgstr "This page is not part of a public forum."
 
-#: inc/compat/plugin-bbpress.php:397
+#: inc/compat/plugin-bbpress.php:352
 msgid "This is not a public forum."
 msgstr "This is not a public forum."
 
@@ -377,7 +418,7 @@ msgid "The meta description suggests text to be used under the title on search e
 msgstr "The meta description suggests text to be used under the title on search engine results pages."
 
 #. translators: 1: SEO plugin name(s), 2: link to guide, in Markdown!
-#: bootstrap/upgrade.php:528
+#: bootstrap/upgrade.php:531
 msgid "The SEO Framework detected metadata from %1$s. Whenever you are set, read our [migration guide](%2$s)."
 msgstr "The SEO Framework detected metadata from %1$s. Whenever you are set, read our [migration guide](%2$s)."
 
@@ -423,7 +464,7 @@ msgstr "Found repeated words."
 msgid "Post Type Archive Settings"
 msgstr "Post Type Archive Settings"
 
-#: inc/compat/plugin-woocommerce.php:290
+#: inc/compat/plugin-woocommerce.php:282
 msgid "WooCommerce recommends not indexing this dynamic page."
 msgstr "WooCommerce recommends not indexing this dynamic page."
 
@@ -431,7 +472,7 @@ msgstr "WooCommerce recommends not indexing this dynamic page."
 msgid "It's built from the page title."
 msgstr "It's built from the page title."
 
-#: inc/views/post/settings.php:200 inc/views/post/settings.php:207
+#: inc/views/post/settings.php:198 inc/views/post/settings.php:205
 #: inc/views/settings/metaboxes/post-type-archive.php:248
 #: inc/views/term/settings.php:171
 msgid "Remove the site title?"
@@ -532,9 +573,9 @@ msgid "The sitemap does not contribute to ranking; [it can only help with indexi
 msgstr "The sitemap does not contribute to ranking; [it can only help with indexing](%s). Search engines process smaller, less complicated sitemaps quicker, which shortens the time required for indexing pages."
 
 #. translators: 1: Option label, 2: [?] option info note, 3: Optional warning
-#: inc/views/settings/metaboxes/homepage.php:587
-#: inc/views/settings/metaboxes/homepage.php:603
 #: inc/views/settings/metaboxes/homepage.php:619
+#: inc/views/settings/metaboxes/homepage.php:635
+#: inc/views/settings/metaboxes/homepage.php:651
 msgctxt "robots setting"
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
@@ -595,31 +636,31 @@ msgstr "Example Page Title Output"
 msgid "Example Post"
 msgstr "Example Post"
 
-#: inc/views/settings/metaboxes/general.php:441
+#: inc/views/settings/metaboxes/general.php:475
 msgid "When taxonomies have all their bound post types excluded, they will inherit their exclusion status."
 msgstr "When taxonomies have all their bound post types excluded, they will inherit their exclusion status."
 
-#: inc/views/settings/metaboxes/general.php:440
+#: inc/views/settings/metaboxes/general.php:474
 msgid "Select taxonomies which should be excluded."
 msgstr "Select taxonomies which should be excluded."
 
-#: inc/views/settings/metaboxes/general.php:439
+#: inc/views/settings/metaboxes/general.php:473
 msgid "Taxonomy Exclusions"
 msgstr "Taxonomy Exclusions"
 
-#: inc/views/settings/metaboxes/general.php:409
+#: inc/views/settings/metaboxes/general.php:443
 msgid "Select post types which should be excluded."
 msgstr "Select post types which should be excluded."
 
-#: inc/views/settings/metaboxes/general.php:408
+#: inc/views/settings/metaboxes/general.php:442
 msgid "Post Type Exclusions"
 msgstr "Post Type Exclusions"
 
-#: inc/views/settings/metaboxes/general.php:403
+#: inc/views/settings/metaboxes/general.php:437
 msgid "Default post types and taxonomies can not be excluded."
 msgstr "Default post types and taxonomies cannot be excluded."
 
-#: inc/views/settings/metaboxes/general.php:393
+#: inc/views/settings/metaboxes/general.php:427
 msgid "Exclusion Settings"
 msgstr "Exclusion Settings"
 
@@ -644,51 +685,51 @@ msgid "This taxonomy is excluded, so this option won't work."
 msgstr "This taxonomy is excluded, so this option won't work."
 
 #. translators: %s: Taxonomy singular name.
-#: inc/classes/admin/script/loader.class.php:484
-#: inc/classes/admin/settings/listedit.class.php:563
-#: inc/classes/meta/title.class.php:553 inc/classes/meta/title.class.php:588
+#: inc/classes/admin/script/loader.class.php:499
+#: inc/classes/admin/settings/listedit.class.php:585
+#: inc/classes/meta/title.class.php:529 inc/classes/meta/title.class.php:564
 msgctxt "taxonomy term archive title prefix"
 msgid "%s:"
 msgstr "%s:"
 
-#: inc/classes/meta/title.class.php:545 inc/classes/meta/title.class.php:594
+#: inc/classes/meta/title.class.php:521 inc/classes/meta/title.class.php:570
 msgctxt "post type archive title prefix"
 msgid "Archives:"
 msgstr "Archives:"
 
-#: inc/classes/meta/title.class.php:521
+#: inc/classes/meta/title.class.php:497
 msgctxt "date archive title prefix"
 msgid "Day:"
 msgstr "Day:"
 
-#: inc/classes/meta/title.class.php:518
+#: inc/classes/meta/title.class.php:494
 msgctxt "date archive title prefix"
 msgid "Month:"
 msgstr "Month:"
 
-#: inc/classes/meta/title.class.php:515
+#: inc/classes/meta/title.class.php:491
 msgctxt "date archive title prefix"
 msgid "Year:"
 msgstr "Year:"
 
-#: inc/classes/meta/title.class.php:511 inc/classes/meta/title.class.php:597
+#: inc/classes/meta/title.class.php:487 inc/classes/meta/title.class.php:573
 msgctxt "author archive title prefix"
 msgid "Author:"
 msgstr "Author:"
 
-#: inc/classes/meta/title.class.php:508 inc/classes/meta/title.class.php:583
+#: inc/classes/meta/title.class.php:484 inc/classes/meta/title.class.php:559
 msgctxt "tag archive title prefix"
 msgid "Tag:"
 msgstr "Tag:"
 
-#: inc/classes/meta/title.class.php:505 inc/classes/meta/title.class.php:580
+#: inc/classes/meta/title.class.php:481 inc/classes/meta/title.class.php:556
 #: inc/views/settings/metaboxes/title.php:59
 msgctxt "category archive title prefix"
 msgid "Category:"
 msgstr "Category:"
 
 #. translators: 1: Title prefix. 2: Title.
-#: inc/classes/meta/title.class.php:434
+#: inc/classes/meta/title.class.php:437
 #: inc/views/settings/metaboxes/title.php:67
 msgctxt "archive title"
 msgid "%1$s %2$s"
@@ -712,7 +753,7 @@ msgid "It's built from the term name."
 msgstr "It's built from the term name."
 
 #. translators: %s = timestamp
-#: inc/classes/sitemap/optimized/base.class.php:190
+#: inc/classes/sitemap/optimized/base.class.php:192
 msgid "Sitemap is prerendered on %s"
 msgstr "Sitemap is prerendered on %s"
 
@@ -767,18 +808,18 @@ msgid "%1$s: %2$s %3$s"
 msgstr "%1$s: %2$s %3$s"
 
 #. translators: %s = Link, markdown.
-#: bootstrap/upgrade.php:455
+#: bootstrap/upgrade.php:458
 msgid "To take full advantage of all SEO features, please follow our [5-minute setup guide](%s)."
 msgstr "To take full advantage of all SEO features, please follow our [5 minute setup guide](%s)."
 
-#: bootstrap/upgrade.php:451
+#: bootstrap/upgrade.php:454
 msgid "The SEO Framework automatically optimizes your website for search engines and social media."
 msgstr "The SEO Framework automatically optimises your website for search engines and social media."
 
 #. translators: %1$s = New, lower version number, surrounded in
 #. markdown-backticks. %2$s = Old, higher version number, surrounded in
 #. markdown-backticks.
-#: bootstrap/upgrade.php:372
+#: bootstrap/upgrade.php:375
 msgid "Your website has been downgraded successfully to use The SEO Framework at database version `%1$s` from `%2$s`."
 msgstr "Your website has been downgraded successfully to use The SEO Framework at database version '%1$s' from '%2$s'."
 
@@ -811,88 +852,88 @@ msgctxt "Plugin pricing"
 msgid "Pricing"
 msgstr "Pricing"
 
-#: inc/compat/plugin-bbpress.php:195
+#: inc/compat/plugin-bbpress.php:150
 msgid "View: %s"
 msgstr "View: %s"
 
-#: inc/compat/plugin-bbpress.php:187
+#: inc/compat/plugin-bbpress.php:146
 msgid "Edit %s's Profile"
 msgstr "Edit %s's Profile"
 
-#: inc/compat/plugin-bbpress.php:182
+#: inc/compat/plugin-bbpress.php:142
 msgid "Edit Your Profile"
 msgstr "Edit Your Profile"
 
 #. translators: user's display name
-#: inc/compat/plugin-bbpress.php:173
+#: inc/compat/plugin-bbpress.php:137
 msgid "%s's Profile"
 msgstr "%s's Profile"
 
-#: inc/compat/plugin-bbpress.php:169
+#: inc/compat/plugin-bbpress.php:133
 msgid "Your Profile"
 msgstr "Your Profile"
 
 #. translators: user's display name
-#: inc/compat/plugin-bbpress.php:163
+#: inc/compat/plugin-bbpress.php:130
 msgid "%s's Subscriptions"
 msgstr "%s's Subscriptions"
 
-#: inc/compat/plugin-bbpress.php:159
+#: inc/compat/plugin-bbpress.php:126
 msgid "Your Subscriptions"
 msgstr "Your Subscriptions"
 
 #. translators: user's display name
-#: inc/compat/plugin-bbpress.php:153
+#: inc/compat/plugin-bbpress.php:122
 msgid "%s's Favorites"
 msgstr "%s's Favourites"
 
-#: inc/compat/plugin-bbpress.php:149
+#: inc/compat/plugin-bbpress.php:118
 msgid "Your Favorites"
 msgstr "Your Favourites"
 
 #. translators: user's display name
-#: inc/compat/plugin-bbpress.php:143
+#: inc/compat/plugin-bbpress.php:114
 msgid "%s's Replies"
 msgstr "%s's Replies"
 
-#: inc/compat/plugin-bbpress.php:139
+#: inc/compat/plugin-bbpress.php:110
 msgid "Your Replies"
 msgstr "Your Replies"
 
 #. translators: user's display name
-#: inc/compat/plugin-bbpress.php:133
+#: inc/compat/plugin-bbpress.php:106
 msgid "%s's Topics"
 msgstr "%s's Topics"
 
-#: inc/compat/plugin-bbpress.php:129
+#: inc/compat/plugin-bbpress.php:102
 msgid "Your Topics"
 msgstr "Your Topics"
 
-#: inc/compat/plugin-bbpress.php:116
+#: inc/compat/plugin-bbpress.php:94
 msgid "Topic Tag: %s"
 msgstr "Topic Tag: %s"
 
-#: inc/compat/plugin-bbpress.php:107
+#: inc/compat/plugin-bbpress.php:89
 msgid "Topic: %s"
 msgstr "Topic: %s"
 
-#: inc/compat/plugin-bbpress.php:102
+#: inc/compat/plugin-bbpress.php:86
 msgid "Forum: %s"
 msgstr "Forum: %s"
 
-#: inc/compat/plugin-bbpress.php:95
+#: inc/compat/plugin-bbpress.php:83
 msgid "Topic Tag Edit: %s"
 msgstr "Topic Tag Edit: %s"
 
-#: inc/compat/plugin-bbpress.php:90
+#: inc/compat/plugin-bbpress.php:80
 msgid "Reply Edit: %s"
 msgstr "Reply Edit: %s"
 
-#: inc/compat/plugin-bbpress.php:85
+#: inc/compat/plugin-bbpress.php:77
 msgid "Topic Edit: %s"
 msgstr "Topic Edit: %s"
 
-#: inc/compat/plugin-bbpress.php:80
+#: inc/compat/plugin-bbpress.php:74
 msgid "Forum Edit: %s"
 msgstr "Forum Edit: %s"
 
@@ -925,7 +966,7 @@ msgstr "Get the Baidu verification code."
 msgid "Baidu Search Resource Platform Code"
 msgstr "Baidu Search Resource Platform Code"
 
-#: inc/views/settings/metaboxes/homepage.php:577
+#: inc/views/settings/metaboxes/homepage.php:609
 msgctxt "Bear with me: the homepage can be edited globally, or via its page. Thus \"homepage page\"."
 msgid "Edit homepage page settings"
 msgstr "Edit homepage page settings"
@@ -998,12 +1039,12 @@ msgstr "None, still image only"
 msgid "This directive also imposes a limit on meta descriptions and structured data, which unintentionally restricts the amount of information you can share. Therefore, it's best to use at least a 320 character limit."
 msgstr "This directive also imposes a limit on meta descriptions and structured data, which unintentionally restricts the amount of information you can share. Therefore, it's best to use at least a 320 character limit."
 
-#: inc/views/list/bulk-post.php:77
-#: inc/views/settings/metaboxes/post-type-archive.php:509
+#: inc/views/list/bulk-post.php:82
+#: inc/views/settings/metaboxes/post-type-archive.php:528
 msgid "Default (unknown)"
 msgstr "Default (unknown)"
 
-#: inc/views/list/bulk-post.php:76
+#: inc/views/list/bulk-post.php:81
 msgid "&mdash; No Change &mdash;"
 msgstr "&ndash; No Change &ndash;"
 
@@ -1011,8 +1052,8 @@ msgstr "&ndash; No Change &ndash;"
 msgid "These directives may urge robots not to display, follow links on, or create a cached copy of this term."
 msgstr "These directives may urge robots not to display, follow links on, or create a cached copy of this term."
 
-#: inc/views/list/bulk-post.php:72 inc/views/list/quick-post.php:112
-#: inc/views/list/quick-term.php:112 inc/views/term/settings.php:366
+#: inc/views/list/bulk-post.php:77 inc/views/list/quick-post.php:117
+#: inc/views/list/quick-term.php:117 inc/views/term/settings.php:366
 msgid "Visibility SEO Settings"
 msgstr "Visibility SEO Settings"
 
@@ -1020,45 +1061,45 @@ msgstr "Visibility SEO Settings"
 msgid "Social SEO Settings"
 msgstr "Social SEO Settings"
 
-#: inc/views/list/quick-post.php:75 inc/views/list/quick-term.php:75
+#: inc/views/list/quick-post.php:80 inc/views/list/quick-term.php:80
 #: inc/views/term/settings.php:110
 msgid "General SEO Settings"
 msgstr "General SEO Settings"
 
-#: inc/views/post/settings.php:726
+#: inc/views/post/settings.php:725
 msgid "Exclude this page from all archive queries on this site."
 msgstr "Exclude this page from all archive queries on this site."
 
-#: inc/views/post/settings.php:717
+#: inc/views/post/settings.php:716
 msgid "Exclude this page from all search queries on this site."
 msgstr "Exclude this page from all search queries on this site."
 
 #. translators: %s = default option value
-#: inc/views/list/quick-post.php:126 inc/views/list/quick-term.php:123
-#: inc/views/post/settings.php:417 inc/views/post/settings.php:669
-#: inc/views/settings/metaboxes/homepage.php:272
-#: inc/views/settings/metaboxes/post-type-archive.php:316
-#: inc/views/settings/metaboxes/post-type-archive.php:508
+#: inc/views/list/quick-post.php:131 inc/views/list/quick-term.php:128
+#: inc/views/post/settings.php:415 inc/views/post/settings.php:668
+#: inc/views/settings/metaboxes/homepage.php:292
+#: inc/views/settings/metaboxes/post-type-archive.php:323
+#: inc/views/settings/metaboxes/post-type-archive.php:527
 #: inc/views/term/settings.php:107
 msgid "Default (%s)"
 msgstr "Default (%s)"
 
-#: inc/views/post/settings.php:648
+#: inc/views/post/settings.php:647
 msgid "Note: A non-default selection here will overwrite the global homepage SEO settings."
 msgstr "Note: a non-default selection here will overwrite the global home page SEO settings."
 
-#: inc/views/post/settings.php:634
+#: inc/views/post/settings.php:633
 msgid "These directives may urge robots not to display, follow links on, or create a cached copy of this page."
 msgstr "These directives may urge robots not to display, follow links on, or create a cached copy of this page."
 
 #: inc/views/list/bulk-post.php:50 inc/views/list/quick-post.php:53
-#: inc/views/post/settings.php:512
-#: inc/views/settings/metaboxes/post-type-archive.php:484
+#: inc/views/post/settings.php:510
+#: inc/views/settings/metaboxes/post-type-archive.php:503
 #: inc/views/term/settings.php:83
 msgid "Link following"
 msgstr "Link following"
 
-#: inc/views/post/settings.php:202
+#: inc/views/post/settings.php:200
 msgid "For the homepage, this option must be managed on the SEO Settings page."
 msgstr "For the home page, this option must be managed on the SEO Settings page."
 
@@ -1098,36 +1139,36 @@ msgid "Output multiple Open Graph image tags?"
 msgstr "Output multiple Open Graph image tags?"
 
 #. translators: %s = Homepage URL markdown
-#: inc/views/settings/metaboxes/homepage.php:661
+#: inc/views/settings/metaboxes/homepage.php:693
 msgid "Note: These options may be overwritten by the [page settings](%s)."
 msgstr "Note: these options may be overwritten by the [page settings](%s)."
 
-#: inc/views/post/settings.php:644
+#: inc/views/post/settings.php:643
 msgid "Warning: No public site should ever apply \"noindex\" or \"nofollow\" to the homepage."
 msgstr "Warning: no public site should ever apply \"noindex\" or \"nofollow\" to the home page."
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/homepage.php:622
+#: inc/views/settings/metaboxes/homepage.php:654
 msgid "Apply `noarchive` to the homepage?"
 msgstr "Apply 'noarchive' to the home page?"
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/homepage.php:606
+#: inc/views/settings/metaboxes/homepage.php:638
 msgid "Apply `nofollow` to the homepage?"
 msgstr "Apply 'nofollow' to the home page?"
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/homepage.php:590
+#: inc/views/settings/metaboxes/homepage.php:622
 msgid "Apply `noindex` to the homepage?"
 msgstr "Apply 'noindex' to the home page?"
 
-#: inc/views/settings/metaboxes/homepage.php:578
+#: inc/views/settings/metaboxes/homepage.php:610
 msgid "Overwritten by page settings"
 msgstr "Overwritten by page settings"
 
-#: inc/views/post/settings.php:455
-#: inc/views/settings/metaboxes/homepage.php:480
-#: inc/views/settings/metaboxes/post-type-archive.php:413
+#: inc/views/post/settings.php:453
+#: inc/views/settings/metaboxes/homepage.php:512
+#: inc/views/settings/metaboxes/post-type-archive.php:432
 #: inc/views/term/settings.php:345
 msgid "The social image URL can be used by search engines and social networks alike. It's best to use an image with a 1.91:1 aspect ratio that is at least 1200px wide for universal support."
 msgstr "The social image URL can be used by search engines and social networks alike. It's best to use an image with a 1.91:1 aspect ratio that is at least 1200px wide for universal support."
@@ -1173,35 +1214,35 @@ msgstr "View the base sitemap."
 msgid "The sitemap is an XML file that lists indexable pages of your website along with optional metadata. It helps search engines find new and updated content quickly."
 msgstr "The sitemap is an XML file that lists indexable pages of your website, along with optional metadata. It helps search engines find new and updated content quickly."
 
-#: inc/views/settings/metaboxes/schema.php:286
+#: inc/views/settings/metaboxes/schema.php:295
 msgid "Tumblr Blog"
 msgstr "Tumblr Blog"
 
-#: inc/views/settings/metaboxes/schema.php:279
+#: inc/views/settings/metaboxes/schema.php:288
 msgid "SoundCloud Profile"
 msgstr "SoundCloud Profile"
 
-#: inc/views/settings/metaboxes/schema.php:272
+#: inc/views/settings/metaboxes/schema.php:281
 msgid "Pinterest Profile"
 msgstr "Pinterest Profile"
 
-#: inc/views/settings/metaboxes/schema.php:265
+#: inc/views/settings/metaboxes/schema.php:274
 msgid "LinkedIn Profile"
 msgstr "LinkedIn Profile"
 
-#: inc/views/settings/metaboxes/schema.php:258
+#: inc/views/settings/metaboxes/schema.php:267
 msgid "Youtube Profile"
 msgstr "YouTube Profile"
 
-#: inc/views/settings/metaboxes/schema.php:251
+#: inc/views/settings/metaboxes/schema.php:260
 msgid "Instagram Profile"
 msgstr "Instagram Profile"
 
-#: inc/views/settings/metaboxes/schema.php:237
+#: inc/views/settings/metaboxes/schema.php:246
 msgid "Facebook Page"
 msgstr "Facebook Page"
 
-#: inc/views/settings/metaboxes/schema.php:296
+#: inc/views/settings/metaboxes/schema.php:305
 msgid "Add links that lead directly to the connected social pages of this website."
 msgstr "Add links that lead directly to the connected social pages of this website."
 
@@ -1299,26 +1340,26 @@ msgstr "Date archives"
 msgid "Author pages"
 msgstr "Author pages"
 
-#: inc/views/settings/metaboxes/general.php:410
+#: inc/views/settings/metaboxes/general.php:444
 #: inc/views/settings/metaboxes/robots.php:339
 msgid "These settings apply to the post type pages and their terms. When terms are shared between post types, all their post types should be checked for this to have an effect."
 msgstr "These settings apply to the post type pages and their terms. When terms are shared between post types, all their post types should be checked for this to have an effect."
 
 #. translators: %s = HTTP or HTTPS
-#: inc/views/settings/metaboxes/general.php:279
+#: inc/views/settings/metaboxes/general.php:313
 msgid "Detect automatically (%s)"
 msgstr "Detect automatically (%s)"
 
-#: inc/views/settings/metaboxes/general.php:269
+#: inc/views/settings/metaboxes/general.php:303
 msgid "If your website is accessible via both HTTP as HTTPS, you may want to set this to HTTPS if not detected automatically. Secure connections are preferred by search engines."
 msgstr "If your website is accessible via both HTTP and HTTPS, you may want to set this to HTTPS if not detected automatically. Secure connections are preferred by search engines."
 
-#: inc/views/settings/metaboxes/general.php:186
+#: inc/views/settings/metaboxes/general.php:220
 msgctxt "Perform query alteration: On the site"
 msgid "On the site"
 msgstr "On the site"
 
-#: inc/views/settings/metaboxes/general.php:185
+#: inc/views/settings/metaboxes/general.php:219
 msgctxt "Perform query alteration: In the database"
 msgid "In the database"
 msgstr "In the database"
@@ -1872,22 +1913,17 @@ msgstr "Estimated from the number of characters found. The pixel counter asserts
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-#: bootstrap/upgrade.php:770
+#: bootstrap/upgrade.php:782
 msgid "The positions in the \"Meta Title Additions Location\" setting for the homepage have been reversed, left to right, but the output has not been changed. If you must downgrade for some reason, remember to switch the location back again."
 msgstr "The positions in the \"Meta Title Additions Location\" setting for the home page have been reversed, left to right, but the output has not been changed. If you must downgrade for some reason, remember to switch the location back again."
 
 #. translators: %s = Version number, surrounded in markdown-backticks.
-#: bootstrap/upgrade.php:423
+#: bootstrap/upgrade.php:426
 msgid "Thank you for updating The SEO Framework! Your website has been upgraded successfully to use The SEO Framework at database version `%s`."
 msgstr "Thank you for updating The SEO Framework! Your website has been upgraded successfully to use The SEO Framework at database version ‘%s’."
 
-#. Author of the plugin
-#: autodescription.php
-msgid "The SEO Framework Team"
-msgstr "The SEO Framework Team"
-
 #. translators: %s = term name
-#: inc/classes/admin/script/loader.class.php:826
+#: inc/classes/admin/script/loader.class.php:854
 msgid "Select primary %s"
 msgstr "Select primary %s"
 
@@ -1966,7 +2002,7 @@ msgstr "Note: Another active sitemap plugin has been detected, so the sitemap fu
 msgid "Metadata"
 msgstr "Metadata"
 
-#: inc/views/settings/metaboxes/schema.php:45
+#: inc/views/settings/metaboxes/schema.php:48
 msgid "Another Schema.org plugin has been detected. These markup settings might conflict."
 msgstr "Another Schema.org plugin has been detected. These markup settings might conflict."
 
@@ -1978,27 +2014,27 @@ msgstr "Warning: No site should enable these options for Posts and Pages."
 msgid "Warning: No public site should ever enable this option."
 msgstr "Warning: No public site should ever enable this option."
 
-#: inc/views/settings/metaboxes/homepage.php:232
+#: inc/views/settings/metaboxes/homepage.php:252
 msgid "Add Meta Title Additions to the homepage title?"
 msgstr "Add Meta Title Additions to the home page title?"
 
-#: inc/views/settings/metaboxes/homepage.php:242
+#: inc/views/settings/metaboxes/homepage.php:262
 msgid "Meta Title Additions Location"
 msgstr "Meta Title Additions Location"
 
-#: inc/views/settings/metaboxes/homepage.php:194
-#: inc/views/settings/metaboxes/homepage.php:384
-#: inc/views/settings/metaboxes/homepage.php:425
+#: inc/views/settings/metaboxes/homepage.php:214
+#: inc/views/settings/metaboxes/homepage.php:410
+#: inc/views/settings/metaboxes/homepage.php:457
 msgid "Note: The description placeholder is fetched from the Page SEO Settings on the homepage."
 msgstr "Note: The description placeholder is fetched from the Page SEO Settings on the home page."
 
-#: inc/views/settings/metaboxes/homepage.php:150
-#: inc/views/settings/metaboxes/homepage.php:364
-#: inc/views/settings/metaboxes/homepage.php:405
+#: inc/views/settings/metaboxes/homepage.php:158
+#: inc/views/settings/metaboxes/homepage.php:387
+#: inc/views/settings/metaboxes/homepage.php:434
 msgid "Note: The title placeholder is fetched from the Page SEO Settings on the homepage."
 msgstr "Note: the title placeholder is fetched from the Page SEO Settings on the home page."
 
-#: inc/views/settings/metaboxes/homepage.php:220
+#: inc/views/settings/metaboxes/homepage.php:240
 msgid "Meta Title Additions"
 msgstr "Meta Title Additions"
 
@@ -2010,59 +2046,59 @@ msgstr "Post Type Settings"
 msgid "Automatically generate descriptions?"
 msgstr "Automatically generate descriptions?"
 
-#: inc/views/settings/metaboxes/post-type-archive.php:501
+#: inc/views/settings/metaboxes/post-type-archive.php:520
 #: inc/views/term/settings.php:100
 msgid "This tells search engines not to save a cached copy of this term."
 msgstr "This tells search engines not to save a cached copy of this term."
 
-#: inc/views/settings/metaboxes/post-type-archive.php:489
+#: inc/views/settings/metaboxes/post-type-archive.php:508
 #: inc/views/term/settings.php:87
 msgid "This tells search engines not to follow links on this term."
 msgstr "This tells search engines not to follow links on this term."
 
-#: inc/views/settings/metaboxes/post-type-archive.php:477
+#: inc/views/settings/metaboxes/post-type-archive.php:496
 #: inc/views/term/settings.php:74
 msgid "This tells search engines not to show this term in their search results."
 msgstr "This tells search engines not to show this term in their search results."
 
-#: inc/views/post/settings.php:451
-#: inc/views/settings/metaboxes/homepage.php:477
-#: inc/views/settings/metaboxes/post-type-archive.php:410
+#: inc/views/post/settings.php:449
+#: inc/views/settings/metaboxes/homepage.php:509
+#: inc/views/settings/metaboxes/post-type-archive.php:429
 #: inc/views/term/settings.php:341
 msgid "Social Image URL"
 msgstr "Social Image URL"
 
-#: inc/views/list/quick-post.php:153 inc/views/list/quick-term.php:148
-#: inc/views/post/settings.php:740
-#: inc/views/settings/metaboxes/homepage.php:693
-#: inc/views/settings/metaboxes/post-type-archive.php:552
+#: inc/views/list/quick-post.php:158 inc/views/list/quick-term.php:153
+#: inc/views/post/settings.php:739
+#: inc/views/settings/metaboxes/homepage.php:725
+#: inc/views/settings/metaboxes/post-type-archive.php:571
 #: inc/views/term/settings.php:461
 msgid "301 Redirect URL"
 msgstr "301 Redirect URL"
 
-#: inc/views/list/quick-post.php:115 inc/views/list/quick-term.php:115
-#: inc/views/post/settings.php:530
-#: inc/views/settings/metaboxes/homepage.php:533
-#: inc/views/settings/metaboxes/post-type-archive.php:439
+#: inc/views/list/quick-post.php:120 inc/views/list/quick-term.php:120
+#: inc/views/post/settings.php:528
+#: inc/views/settings/metaboxes/homepage.php:565
+#: inc/views/settings/metaboxes/post-type-archive.php:458
 #: inc/views/term/settings.php:373
 msgid "Canonical URL"
 msgstr "Canonical URL"
 
-#: inc/views/post/settings.php:209
+#: inc/views/post/settings.php:207
 #: inc/views/settings/metaboxes/post-type-archive.php:240
 #: inc/views/term/settings.php:173
 msgid "Use this when you want to rearrange the title parts manually."
 msgstr "Use this when you want to rearrange the title parts manually."
 
-#: inc/views/post/settings.php:156
+#: inc/views/post/settings.php:154
 #: inc/views/settings/metaboxes/homepage.php:112
 #: inc/views/settings/metaboxes/post-type-archive.php:193
 #: inc/views/term/settings.php:137
 msgid "The meta title can be used to determine the title used on search engine result pages."
 msgstr "The meta title can be used to determine the title used on search engine result pages."
 
-#: inc/views/list/quick-post.php:78 inc/views/list/quick-term.php:78
-#: inc/views/post/settings.php:152
+#: inc/views/list/quick-post.php:83 inc/views/list/quick-term.php:83
+#: inc/views/post/settings.php:150
 #: inc/views/settings/metaboxes/homepage.php:108
 #: inc/views/settings/metaboxes/post-type-archive.php:189
 #: inc/views/term/settings.php:133
@@ -2070,17 +2106,17 @@ msgid "Meta Title"
 msgstr "Meta Title"
 
 #. translators: %s: Page number.
-#: inc/classes/meta/title.class.php:867
+#: inc/classes/meta/title.class.php:852
 msgid "Page %s"
 msgstr "Page %s"
 
 #. translators: %s: search phrase
-#: inc/classes/meta/title.class.php:768
+#: inc/classes/meta/title.class.php:750
 msgid "Search Results for &#8220;%s&#8221;"
 msgstr "Search Results for &#8220;%s&#8221;"
 
 #. translators: %s = Blog page title. Front-end output.
-#: inc/classes/meta/description/excerpt.class.php:151
+#: inc/classes/meta/description/excerpt.class.php:159
 msgid "Latest posts: %s"
 msgstr "Latest posts: %s"
 
@@ -2120,34 +2156,34 @@ msgstr "It's too short and it should have more information."
 msgid "There's no content."
 msgstr "There's no content."
 
-#: inc/views/settings/metaboxes/schema.php:298
+#: inc/views/settings/metaboxes/schema.php:307
 msgid "These settings do not affect sharing behavior with the social networks."
 msgstr "These settings do not affect sharing behaviour with the social networks."
 
-#: inc/views/post/settings.php:381
-#: inc/views/settings/metaboxes/homepage.php:412
-#: inc/views/settings/metaboxes/post-type-archive.php:363
+#: inc/views/post/settings.php:379
+#: inc/views/settings/metaboxes/homepage.php:441
+#: inc/views/settings/metaboxes/post-type-archive.php:379
 #: inc/views/term/settings.php:295
 msgid "Twitter Description"
 msgstr "Twitter Description"
 
-#: inc/views/post/settings.php:362
-#: inc/views/settings/metaboxes/homepage.php:392
-#: inc/views/settings/metaboxes/post-type-archive.php:350
+#: inc/views/post/settings.php:360
+#: inc/views/settings/metaboxes/homepage.php:418
+#: inc/views/settings/metaboxes/post-type-archive.php:363
 #: inc/views/term/settings.php:278
 msgid "Twitter Title"
 msgstr "Twitter Title"
 
-#: inc/views/post/settings.php:345
-#: inc/views/settings/metaboxes/homepage.php:371
-#: inc/views/settings/metaboxes/post-type-archive.php:335
+#: inc/views/post/settings.php:343
+#: inc/views/settings/metaboxes/homepage.php:394
+#: inc/views/settings/metaboxes/post-type-archive.php:345
 #: inc/views/term/settings.php:263
 msgid "Open Graph Description"
 msgstr "Open Graph Description"
 
-#: inc/views/post/settings.php:326
-#: inc/views/settings/metaboxes/homepage.php:351
-#: inc/views/settings/metaboxes/post-type-archive.php:322
+#: inc/views/post/settings.php:324
+#: inc/views/settings/metaboxes/homepage.php:371
+#: inc/views/settings/metaboxes/post-type-archive.php:329
 #: inc/views/term/settings.php:246
 msgid "Open Graph Title"
 msgstr "Open Graph Title"
@@ -2177,11 +2213,11 @@ msgstr "Website Twitter Profile"
 msgid "Authors can override this option on their profile page."
 msgstr "Authors can override this option on their profile page."
 
-#: inc/views/settings/metaboxes/schema.php:308
+#: inc/views/settings/metaboxes/schema.php:317
 msgid "View your profile."
 msgstr "View your profile."
 
-#: inc/views/settings/metaboxes/schema.php:295
+#: inc/views/settings/metaboxes/schema.php:304
 msgid "Connected Social Pages"
 msgstr "Connected Social Pages"
 
@@ -2189,40 +2225,40 @@ msgstr "Connected Social Pages"
 msgid "Setting a logo requires JavaScript."
 msgstr "Setting a logo requires JavaScript."
 
-#: inc/views/settings/metaboxes/schema.php:198
+#: inc/views/settings/metaboxes/schema.php:206
 #: inc/views/settings/metaboxes/sitemaps.php:366
 msgid "Logo URL"
 msgstr "Logo URL"
 
-#: inc/views/settings/metaboxes/schema.php:131
+#: inc/views/settings/metaboxes/schema.php:139
 msgctxt "Sitelinks Search Box is a product name"
 msgid "Add Sitelinks Search Box?"
 msgstr "Add Sitelinks Search Box?"
 
-#: inc/views/settings/metaboxes/schema.php:94
-#: inc/views/settings/metaboxes/schema.php:109
-#: inc/views/settings/metaboxes/schema.php:124
-#: inc/views/settings/metaboxes/schema.php:181
+#: inc/views/settings/metaboxes/schema.php:102
+#: inc/views/settings/metaboxes/schema.php:117
+#: inc/views/settings/metaboxes/schema.php:132
+#: inc/views/settings/metaboxes/schema.php:189
 msgid "Learn how this data is used."
 msgstr "Learn how this data is used."
 
-#: inc/views/settings/metaboxes/general.php:382
+#: inc/views/settings/metaboxes/general.php:416
 msgid "This outputs the complete date including hours, minutes, seconds, and time zone."
 msgstr "This outputs the complete date including hours, minutes, seconds, and time zone."
 
-#: inc/views/settings/metaboxes/general.php:371
+#: inc/views/settings/metaboxes/general.php:405
 msgid "This outputs the complete date."
 msgstr "This outputs the complete date."
 
-#: inc/views/settings/metaboxes/general.php:362
+#: inc/views/settings/metaboxes/general.php:396
 msgid "This setting determines how specific the timestamp is."
 msgstr "This setting determines how specific the timestamp is."
 
-#: inc/views/settings/metaboxes/general.php:356
+#: inc/views/settings/metaboxes/general.php:390
 msgid "Timestamps help indicate when a page has been published and modified."
 msgstr "Timestamps help indicate when a page has been published and modified."
 
-#: inc/views/settings/metaboxes/general.php:355
+#: inc/views/settings/metaboxes/general.php:389
 msgid "Timestamp Settings"
 msgstr "Timestamp Settings"
 
@@ -2246,14 +2282,14 @@ msgstr "The pixel counter computes whether the input will fit on search engine r
 msgid "Counter Settings"
 msgstr "Counter Settings"
 
-#: inc/views/post/settings.php:534
-#: inc/views/settings/metaboxes/homepage.php:537
-#: inc/views/settings/metaboxes/post-type-archive.php:443
+#: inc/views/post/settings.php:532
+#: inc/views/settings/metaboxes/homepage.php:569
+#: inc/views/settings/metaboxes/post-type-archive.php:462
 #: inc/views/term/settings.php:377
 msgid "This urges search engines to go to the outputted URL."
 msgstr "This urges search engines to go to the outputted URL."
 
-#: bootstrap/upgrade.php:680
+#: bootstrap/upgrade.php:690
 msgid "The previous sitemap timestamp settings have been converted into new global timestamp settings."
 msgstr "The previous sitemap timestamp settings have been converted into new global timestamp settings."
 
@@ -2265,81 +2301,81 @@ msgstr "Facebook profile page"
 msgid "Settings"
 msgstr "Settings"
 
-#: inc/classes/admin/script/loader.class.php:618
+#: inc/classes/admin/script/loader.class.php:633
 msgctxt "Frame title"
 msgid "Select Logo"
 msgstr "Select Logo"
 
-#: inc/classes/admin/script/loader.class.php:616
+#: inc/classes/admin/script/loader.class.php:631
 msgid "Remove Logo"
 msgstr "Remove Logo"
 
-#: inc/classes/admin/script/loader.class.php:615
+#: inc/classes/admin/script/loader.class.php:630
 msgid "Change Logo"
 msgstr "Change Logo"
 
-#: inc/classes/admin/script/loader.class.php:613
-#: inc/views/settings/metaboxes/schema.php:220
+#: inc/classes/admin/script/loader.class.php:628
+#: inc/views/settings/metaboxes/schema.php:228
 #: inc/views/settings/metaboxes/sitemaps.php:389
 msgid "Select Logo"
 msgstr "Select Logo"
 
 #. translators: Pixel counter. 1: number (value), 2: number (guideline)
-#: inc/classes/admin/script/loader.class.php:910
+#: inc/classes/admin/script/loader.class.php:951
 msgid "%1$d out of %2$d pixels are used."
 msgstr "%1$d out of %2$d pixels are used."
 
-#: inc/views/settings/metaboxes/general.php:252
+#: inc/views/settings/metaboxes/general.php:286
 msgid "This allows you to exclude pages from on-site archive listings."
 msgstr "This allows you to exclude pages from on-site archive listings."
 
-#: inc/views/settings/metaboxes/general.php:251
+#: inc/views/settings/metaboxes/general.php:285
 msgid "Enable archive query alteration?"
 msgstr "Enable archive query alteration?"
 
-#: inc/views/settings/metaboxes/general.php:239
+#: inc/views/settings/metaboxes/general.php:273
 msgid "This allows you to exclude pages from on-site search results."
 msgstr "This allows you to exclude pages from on-site search results."
 
-#: inc/views/settings/metaboxes/general.php:238
+#: inc/views/settings/metaboxes/general.php:272
 msgid "Enable search query alteration?"
 msgstr "Enable search query alteration?"
 
-#: inc/views/settings/metaboxes/general.php:212
+#: inc/views/settings/metaboxes/general.php:246
 msgid "Perform alteration:"
 msgstr "Perform alteration:"
 
-#: inc/views/settings/metaboxes/general.php:179
+#: inc/views/settings/metaboxes/general.php:213
 msgid "Altering the query on the site is much faster, but can lead to inconsistent pagination. It can also lead to 404 error messages if all queried pages have been excluded."
 msgstr "Altering the query on the site is much faster, but can lead to inconsistent pagination. It can also lead to 404 error messages if all queried pages have been excluded."
 
-#: inc/views/settings/metaboxes/general.php:177
+#: inc/views/settings/metaboxes/general.php:211
 msgid "Altering the query in the database is more accurate, but can increase database query time."
 msgstr "Altering the query in the database is more accurate, but can increase database query time."
 
-#: inc/views/settings/metaboxes/general.php:173
+#: inc/views/settings/metaboxes/general.php:207
 msgid "If your website has thousands of pages, these options can greatly affect database performance."
 msgstr "If your website has thousands of pages, these options can greatly affect database performance."
 
-#: inc/views/settings/metaboxes/general.php:171
+#: inc/views/settings/metaboxes/general.php:205
 msgid "Altering the query allows for more control of the site's hierarchy."
 msgstr "Altering the query allows for more control of the site's hierarchy."
 
-#: inc/views/settings/metaboxes/general.php:169
+#: inc/views/settings/metaboxes/general.php:203
 msgid "Query Alteration Settings"
 msgstr "Query Alteration Settings"
 
-#: inc/views/settings/metaboxes/general.php:164
+#: inc/views/settings/metaboxes/general.php:198
 msgid "Depending on your server's configuration, adjusting these settings can affect performance."
 msgstr "Depending on your server's configuration, adjusting these settings can affect performance."
 
 #: inc/classes/admin/script/ajax.class.php:162
 #: inc/classes/admin/script/ajax.class.php:169
-#: inc/classes/admin/script/ajax.class.php:250
+#: inc/classes/admin/script/ajax.class.php:249
 msgid "Image could not be processed."
 msgstr "Image could not be processed."
 
-#: inc/views/post/settings.php:708
+#: inc/views/post/settings.php:707
 msgid "Archive Settings"
 msgstr "Archive Settings"
 
@@ -2348,7 +2384,7 @@ msgid "No Archive"
 msgstr "No Archive"
 
 #: inc/classes/admin/plugintable.class.php:63 inc/views/settings/wrap.php:44
-#: inc/views/settings/wrap.php:50
+#: inc/views/settings/wrap.php:51
 msgctxt "Plugin extensions"
 msgid "Extensions"
 msgstr "Extensions"
@@ -2358,7 +2394,7 @@ msgstr "Extensions"
 msgid "There has been an error redirecting. Refresh the page or follow [this link](%s)."
 msgstr "There has been an error redirecting. Refresh the page or follow [this link](%s)."
 
-#: inc/views/settings/metaboxes/homepage.php:473
+#: inc/views/settings/metaboxes/homepage.php:505
 msgid "A social image can be displayed when your homepage is shared. It is a great way to grab attention."
 msgstr "A social image can be displayed when your home page is shared. It is a great way to grab attention."
 
@@ -2370,21 +2406,21 @@ msgstr "The shortlink tag can be manually used for microblogging services like T
 msgid "Add link to source below the feed entry content?"
 msgstr "Add link to source below the feed entry content?"
 
-#: inc/views/post/settings.php:71 inc/views/settings/metaboxes/homepage.php:83
+#: inc/views/post/settings.php:69 inc/views/settings/metaboxes/homepage.php:83
 #: inc/views/settings/metaboxes/post-type-archive.php:104
 msgid "Social"
 msgstr "Social"
 
-#: inc/views/post/settings.php:76 inc/views/settings/metaboxes/homepage.php:88
+#: inc/views/post/settings.php:74 inc/views/settings/metaboxes/homepage.php:88
 #: inc/views/settings/metaboxes/post-type-archive.php:110
 msgid "Visibility"
 msgstr "Visibility"
 
-#: bootstrap/upgrade.php:658
+#: bootstrap/upgrade.php:667
 msgid "Twitter Photo Cards have been deprecated. Your site now uses Summary Cards when applicable."
 msgstr "Twitter Photo Cards have been deprecated. Your site now uses Summary Cards when applicable."
 
-#: inc/classes/admin/script/loader.class.php:609
+#: inc/classes/admin/script/loader.class.php:624
 msgctxt "Frame title"
 msgid "Select Social Image"
 msgstr "Select Social Image"
@@ -2397,7 +2433,7 @@ msgstr "Social Image Fallback URL"
 msgid "A social image can be displayed when a link to your website is shared. It is a great way to grab attention."
 msgstr "A social image can be displayed when a link to your website is shared. It is a great way to grab attention."
 
-#: inc/views/settings/metaboxes/homepage.php:472
+#: inc/views/settings/metaboxes/homepage.php:504
 #: inc/views/settings/metaboxes/social.php:161
 msgid "Social Image Settings"
 msgstr "Social Image Settings"
@@ -2458,32 +2494,32 @@ msgstr "Sitemap Styling Settings"
 msgid "Style"
 msgstr "Style"
 
-#: inc/views/settings/metaboxes/schema.php:58
+#: inc/views/settings/metaboxes/schema.php:61
 msgid "Presence"
 msgstr "Presence"
 
-#: inc/views/settings/metaboxes/schema.php:49
+#: inc/views/settings/metaboxes/schema.php:52
 msgid "This is also known as the \"Knowledge Graph\" and \"Structured Data\", which is under heavy active development by several search engines. Therefore, the usage of the outputted markup is not guaranteed."
 msgstr "This is also known as the \"Knowledge Graph\" and \"Structured Data\", which is under heavy active development by several search engines. Therefore, the usage of the outputted markup is not guaranteed."
 
-#: inc/views/settings/metaboxes/general.php:300
+#: inc/views/settings/metaboxes/general.php:334
 msgctxt "= Detect Automatically, HTTPS, HTTP"
 msgid "Preferred canonical URL scheme:"
 msgstr "Preferred canonical URL scheme:"
 
-#: inc/views/settings/metaboxes/general.php:268
+#: inc/views/settings/metaboxes/general.php:302
 msgid "Scheme Settings"
 msgstr "Scheme Settings"
 
-#: inc/views/settings/metaboxes/general.php:264
+#: inc/views/settings/metaboxes/general.php:298
 msgid "If the canonical URL meta tag represents the visited page, then the search engine will crawl the visited page. Otherwise, the search engine may go to the outputted URL."
 msgstr "If the canonical URL meta tag represents the visited page, then the search engine will crawl the visited page. Otherwise, the search engine may go to the outputted URL."
 
-#: inc/views/settings/metaboxes/general.php:263
+#: inc/views/settings/metaboxes/general.php:297
 msgid "The canonical URL meta tag urges search engines to go to the outputted URL."
 msgstr "The canonical URL meta tag urges search engines to go to the outputted URL."
 
-#: inc/views/settings/metaboxes/general.php:262
+#: inc/views/settings/metaboxes/general.php:296
 msgid "Canonical URL Settings"
 msgstr "Canonical URL Settings"
 
@@ -2500,8 +2536,8 @@ msgid "SEO Bar Settings"
 msgstr "SEO Bar Settings"
 
 #: inc/views/settings/metaboxes/general.php:88
-msgid "SEO hints can be visually displayed throughout the dashboard."
-msgstr "SEO hints can be visually displayed throughout the dashboard."
+msgid "SEO hints and options are displayed throughout the dashboard."
+msgstr "SEO hints and options are displayed throughout the dashboard."
 
 #: inc/views/settings/metaboxes/general.php:87
 msgid "Administrative Layout Settings"
@@ -2523,7 +2559,7 @@ msgstr "Transient Cache Settings"
 msgid "To improve performance, generated output can be stored in the database as transient cache."
 msgstr "To improve performance, generated output can be stored in the database as transient cache."
 
-#: inc/views/settings/metaboxes/general.php:163
+#: inc/views/settings/metaboxes/general.php:197
 msgid "Performance Settings"
 msgstr "Performance Settings"
 
@@ -2539,20 +2575,20 @@ msgstr "Layout"
 msgid "Performance"
 msgstr "Performance"
 
-#: inc/classes/admin/script/loader.class.php:610
-#: inc/classes/admin/script/loader.class.php:619
+#: inc/classes/admin/script/loader.class.php:625
+#: inc/classes/admin/script/loader.class.php:634
 msgid "Use this image"
 msgstr "Use this image"
 
-#: inc/classes/admin/script/loader.class.php:607
+#: inc/classes/admin/script/loader.class.php:622
 msgid "Remove Image"
 msgstr "Remove Image"
 
-#: inc/classes/admin/script/loader.class.php:606
+#: inc/classes/admin/script/loader.class.php:621
 msgid "Change Image"
 msgstr "Change Image"
 
-#: inc/classes/admin/script/loader.class.php:604
+#: inc/classes/admin/script/loader.class.php:619
 #: inc/classes/admin/settings/layout/form.class.php:253
 msgid "Select Image"
 msgstr "Select Image"
@@ -2588,7 +2624,7 @@ msgstr "%1$s is %2$s since version %3$s of The SEO Framework! Use %4$s instead."
 msgid "General Settings"
 msgstr "General Settings"
 
-#: inc/views/settings/metaboxes/homepage.php:626
+#: inc/views/settings/metaboxes/homepage.php:658
 msgid "This tells search engines not to save a cached copy of this page."
 msgstr "This tells search engines not to save a cached copy of this page."
 
@@ -2597,23 +2633,27 @@ msgstr "This tells search engines not to save a cached copy of this page."
 msgid "An automated, advanced, accessible, unbranded and extremely fast SEO solution for your WordPress website."
 msgstr "An automated, advanced, accessible, unbranded and extremely fast SEO solution for your WordPress website."
 
-#: inc/views/settings/metaboxes/schema.php:48
+#: inc/views/settings/metaboxes/schema.php:66
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+#: inc/views/settings/metaboxes/schema.php:51
 msgid "When your web pages include structured data markup, search engines can use that data to index your content better, present it more prominently in search results, and use it in several different applications."
 msgstr "When your web pages include structured data markup, search engines can use that data to index your content better, present it more prominently in search results, and use it in several different applications."
 
-#: inc/views/settings/metaboxes/schema.php:47
+#: inc/views/settings/metaboxes/schema.php:50
 msgid "The Schema.org markup is a standard way of annotating structured data for search engines. This markup is represented within hidden scripts throughout the website."
 msgstr "The Schema.org markup is a standard way of annotating structured data for search engines. This markup is represented within hidden scripts throughout the website."
 
-#: inc/views/settings/metaboxes/schema.php:42
+#: inc/views/settings/metaboxes/schema.php:45
 msgid "Schema.org Output Settings"
 msgstr "Schema.org Output Settings"
 
-#: inc/views/settings/metaboxes/general.php:361
+#: inc/views/settings/metaboxes/general.php:395
 msgid "Timestamp Format Settings"
 msgstr "Timestamp Format Settings"
 
-#: inc/views/settings/metaboxes/schema.php:229
+#: inc/views/settings/metaboxes/schema.php:238
 msgctxt "No spaces. E.g. https://facebook.com/RelatedProfile"
 msgid "RelatedProfile"
 msgstr "RelatedProfile"
@@ -2627,7 +2667,7 @@ msgid "Yandex Webmaster Verification Code"
 msgstr "Yandex Webmaster Verification Code"
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/general.php:339
+#: inc/views/settings/metaboxes/general.php:373
 msgid "Add `rel` link tags to the homepage?"
 msgstr "Add ‘rel’ link tags to the home page?"
 
@@ -2636,15 +2676,15 @@ msgid "Social Meta Tags Settings"
 msgstr "Social Meta Tags Settings"
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/homepage.php:681
+#: inc/views/settings/metaboxes/homepage.php:713
 msgid "Apply `noindex` to every second or later page on the homepage?"
 msgstr "Apply ‘noindex’ to every second or later page on the home page?"
 
-#: inc/views/settings/metaboxes/homepage.php:674
+#: inc/views/settings/metaboxes/homepage.php:706
 msgid "If your homepage is paginated and outputs content that's also found elsewhere on the website, enabling this option may prevent duplicate content."
 msgstr "If your home page is paginated and outputs content that's also found elsewhere on the website, enabling this option may prevent duplicate content."
 
-#: inc/views/settings/metaboxes/homepage.php:673
+#: inc/views/settings/metaboxes/homepage.php:705
 msgid "Homepage Pagination Robots Settings"
 msgstr "Home Page Pagination Robots Settings"
 
@@ -2690,9 +2730,9 @@ msgstr "The page title is prominently shown within the browser tab as well as wi
 msgid "Automated Title Settings"
 msgstr "Automated Title Settings"
 
-#: inc/views/post/settings.php:745
-#: inc/views/settings/metaboxes/homepage.php:697
-#: inc/views/settings/metaboxes/post-type-archive.php:556
+#: inc/views/post/settings.php:744
+#: inc/views/settings/metaboxes/homepage.php:729
+#: inc/views/settings/metaboxes/post-type-archive.php:575
 #: inc/views/term/settings.php:465
 msgid "This will force visitors to go to another URL."
 msgstr "This will force visitors to go to another URL."
@@ -2707,7 +2747,7 @@ msgid "Good"
 msgstr "Good"
 
 #. translators: %s = timestamp
-#: inc/classes/sitemap/optimized/base.class.php:192
+#: inc/classes/sitemap/optimized/base.class.php:194
 msgid "Sitemap is generated on %s"
 msgstr "Sitemap is generated on %s"
 
@@ -2767,11 +2807,11 @@ msgstr "Output shortlink tag?"
 msgid "Note: Only use this option if you are aware of its SEO effects."
 msgstr "Note: Only use this option if you are aware of its SEO effects."
 
-#: inc/views/post/settings.php:105 inc/views/term/settings.php:118
+#: inc/views/post/settings.php:103 inc/views/term/settings.php:118
 msgid "Doing it Right"
 msgstr "Doing it Right"
 
-#: inc/classes/front/meta/head.class.php:269
+#: inc/classes/front/meta/head.class.php:234
 msgid "by Sybre Waaijer"
 msgstr "by Sybre Waaijer"
 
@@ -2785,16 +2825,21 @@ msgid "Feed Settings"
 msgstr "Feed Settings"
 
 #. translators: %s: Private post title.
-#: inc/classes/admin/script/loader.class.php:683
-#: inc/classes/meta/title.class.php:935
+#: inc/classes/admin/script/loader.class.php:702
+#: inc/classes/meta/title.class.php:922
 msgid "Private: %s"
 msgstr "Private: %s"
 
 #. translators: %s: Protected post title.
-#: inc/classes/admin/script/loader.class.php:685
-#: inc/classes/meta/title.class.php:914
+#: inc/classes/admin/script/loader.class.php:704
+#: inc/classes/meta/title.class.php:901
 msgid "Protected: %s"
 msgstr "Protected: %s"
+
+#. Author of the plugin
+#: autodescription.php
+msgid "Sybre Waaijer"
+msgstr "Sybre Waaijer"
 
 #. Plugin Name of the plugin
 #: autodescription.php
@@ -2830,24 +2875,24 @@ msgstr "Sitemap Integration Settings"
 msgid "Timestamps"
 msgstr "Time stamps"
 
-#: inc/views/settings/metaboxes/schema.php:170
+#: inc/views/settings/metaboxes/schema.php:178
 msgid "The organization or personal name"
 msgstr "The organisation or personal name"
 
-#: inc/views/settings/metaboxes/schema.php:153
+#: inc/views/settings/metaboxes/schema.php:161
 msgid "A Person"
 msgstr "A person"
 
-#: inc/views/settings/metaboxes/schema.php:152
+#: inc/views/settings/metaboxes/schema.php:160
 msgid "An Organization"
 msgstr "An Organisation"
 
-#: inc/views/settings/metaboxes/schema.php:146
+#: inc/views/settings/metaboxes/schema.php:154
 msgctxt "...Organization or Person."
 msgid "This website represents:"
 msgstr "This website represents:"
 
-#: inc/views/settings/metaboxes/schema.php:143
+#: inc/views/settings/metaboxes/schema.php:151
 msgid "About this website"
 msgstr "About this website"
 
@@ -2876,11 +2921,11 @@ msgid "Webmaster Integration Settings"
 msgstr "Webmaster Integration Settings"
 
 #. translators: the backticks are Markdown! Preserve them as-is!
-#: inc/views/settings/metaboxes/general.php:329
+#: inc/views/settings/metaboxes/general.php:363
 msgid "Add `rel` link tags to archives?"
 msgstr "Add ‘rel’ link tags to archives?"
 
-#: inc/views/settings/metaboxes/general.php:312
+#: inc/views/settings/metaboxes/general.php:346
 msgid "Some search engines look for relations between the content of your pages. If you have pagination on a post or page, or have archives indexed, these options will help search engines look for the right page to display in the search results."
 msgstr "Some search engines look for relations between the content of your pages. If you have pagination on a post or page, or have archives indexed, these options will help search engines look for the right page to display in the search results."
 
@@ -2893,9 +2938,9 @@ msgstr "Post Date Settings"
 msgid "Find your @username."
 msgstr "Find your @username."
 
-#: inc/views/post/settings.php:402
-#: inc/views/settings/metaboxes/homepage.php:432
-#: inc/views/settings/metaboxes/post-type-archive.php:376
+#: inc/views/post/settings.php:400
+#: inc/views/settings/metaboxes/homepage.php:464
+#: inc/views/settings/metaboxes/post-type-archive.php:395
 #: inc/views/settings/metaboxes/social.php:285 inc/views/term/settings.php:310
 msgid "Twitter Card Type"
 msgstr "Twitter Card Type"
@@ -2929,8 +2974,8 @@ msgid "https://www.facebook.com/YourPersonalProfile"
 msgstr "https://www.facebook.com/YourPersonalProfile"
 
 #: inc/views/settings/metaboxes/social.php:120
-msgid "Output Twitter meta tags?"
-msgstr "Output Twitter meta tags?"
+msgid "Output Twitter Card meta tags?"
+msgstr "Output Twitter Card meta tags?"
 
 #: inc/views/settings/metaboxes/social.php:110
 msgid "Output Facebook meta tags?"
@@ -2956,8 +3001,8 @@ msgstr "Site Shortlink Settings"
 msgid "Post Dates"
 msgstr "Post Dates"
 
-#: inc/views/post/settings.php:225
-#: inc/views/settings/metaboxes/homepage.php:161
+#: inc/views/post/settings.php:223
+#: inc/views/settings/metaboxes/homepage.php:169
 #: inc/views/settings/metaboxes/post-type-archive.php:265
 #: inc/views/term/settings.php:186
 msgid "The meta description can be used to determine the text used under the title on search engine results pages."
@@ -2998,8 +3043,8 @@ msgstr "Paginated Archive Settings"
 #: inc/classes/admin/seobar/builder/term.class.php:867
 #: inc/classes/admin/seobar/builder/term.class.php:876
 #: inc/views/list/bulk-post.php:57 inc/views/list/quick-post.php:60
-#: inc/views/list/quick-term.php:60 inc/views/post/settings.php:520
-#: inc/views/settings/metaboxes/post-type-archive.php:496
+#: inc/views/list/quick-term.php:60 inc/views/post/settings.php:518
+#: inc/views/settings/metaboxes/post-type-archive.php:515
 #: inc/views/settings/metaboxes/robots.php:116 inc/views/term/settings.php:96
 msgid "Archiving"
 msgstr "Archiving"
@@ -3019,16 +3064,16 @@ msgstr "Following"
 #: inc/classes/admin/seobar/builder/term.class.php:591
 #: inc/classes/admin/seobar/builder/term.class.php:600
 #: inc/views/list/bulk-post.php:43 inc/views/list/quick-post.php:46
-#: inc/views/list/quick-term.php:46 inc/views/post/settings.php:504
-#: inc/views/settings/metaboxes/post-type-archive.php:472
+#: inc/views/list/quick-term.php:46 inc/views/post/settings.php:502
+#: inc/views/settings/metaboxes/post-type-archive.php:491
 #: inc/views/settings/metaboxes/robots.php:94 inc/views/term/settings.php:70
 msgid "Indexing"
 msgstr "Indexing"
 
-#: inc/views/post/settings.php:66 inc/views/settings/metaboxes/homepage.php:73
+#: inc/views/post/settings.php:64 inc/views/settings/metaboxes/homepage.php:73
 #: inc/views/settings/metaboxes/post-type-archive.php:98
 #: inc/views/settings/metaboxes/robots.php:88
-#: inc/views/settings/metaboxes/schema.php:53
+#: inc/views/settings/metaboxes/schema.php:56
 #: inc/views/settings/metaboxes/sitemaps.php:48
 #: inc/views/settings/metaboxes/social.php:47
 #: inc/views/settings/metaboxes/title.php:165
@@ -3047,102 +3092,102 @@ msgstr "These options can prevent links from being followed on the selected arch
 msgid "Search pages"
 msgstr "Search pages"
 
-#: inc/views/settings/metaboxes/homepage.php:258
+#: inc/views/settings/metaboxes/homepage.php:278
 #: inc/views/settings/metaboxes/title.php:288
 msgid "Right:"
 msgstr "Right:"
 
-#: inc/views/settings/metaboxes/homepage.php:248
+#: inc/views/settings/metaboxes/homepage.php:268
 #: inc/views/settings/metaboxes/title.php:278
 msgid "Left:"
 msgstr "Left:"
 
-#: inc/views/settings/metaboxes/homepage.php:610
+#: inc/views/settings/metaboxes/homepage.php:642
 msgid "This tells search engines not to follow links on this page."
 msgstr "This tells search engines not to follow links on this page."
 
-#: inc/views/settings/metaboxes/homepage.php:594
+#: inc/views/settings/metaboxes/homepage.php:626
 msgid "This tells search engines not to show this page in their search results."
 msgstr "This tells search engines not to show this page in their search results."
 
-#: inc/views/list/quick-post.php:95 inc/views/list/quick-term.php:95
-#: inc/views/post/settings.php:221
-#: inc/views/settings/metaboxes/homepage.php:157
+#: inc/views/list/quick-post.php:100 inc/views/list/quick-term.php:100
+#: inc/views/post/settings.php:219
+#: inc/views/settings/metaboxes/homepage.php:165
 #: inc/views/settings/metaboxes/post-type-archive.php:261
 #: inc/views/term/settings.php:182
 msgid "Meta Description"
 msgstr "Meta Description"
 
 #. translators: 1 = The SEO Framework, 2 = 'by Sybre Waaijer
-#: inc/classes/front/meta/head.class.php:261
+#: inc/classes/front/meta/head.class.php:226
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
-#: inc/classes/meta/title.class.php:541
+#: inc/classes/meta/title.class.php:517
 msgctxt "post format archive title"
 msgid "Chats"
 msgstr "Chats"
 
-#: inc/classes/meta/title.class.php:539
+#: inc/classes/meta/title.class.php:515
 msgctxt "post format archive title"
 msgid "Audio"
 msgstr "Audio"
 
-#: inc/classes/meta/title.class.php:537
+#: inc/classes/meta/title.class.php:513
 msgctxt "post format archive title"
 msgid "Statuses"
 msgstr "Statuses"
 
-#: inc/classes/meta/title.class.php:535
+#: inc/classes/meta/title.class.php:511
 msgctxt "post format archive title"
 msgid "Links"
 msgstr "Links"
 
-#: inc/classes/meta/title.class.php:533
+#: inc/classes/meta/title.class.php:509
 msgctxt "post format archive title"
 msgid "Quotes"
 msgstr "Quotes"
 
-#: inc/classes/meta/title.class.php:531
+#: inc/classes/meta/title.class.php:507
 msgctxt "post format archive title"
 msgid "Videos"
 msgstr "Videos"
 
-#: inc/classes/meta/title.class.php:529
+#: inc/classes/meta/title.class.php:505
 msgctxt "post format archive title"
 msgid "Images"
 msgstr "Images"
 
-#: inc/classes/meta/title.class.php:527
+#: inc/classes/meta/title.class.php:503
 msgctxt "post format archive title"
 msgid "Galleries"
 msgstr "Galleries"
 
-#: inc/classes/meta/title.class.php:525
+#: inc/classes/meta/title.class.php:501
 msgctxt "post format archive title"
 msgid "Asides"
 msgstr "Asides"
 
-#: inc/classes/meta/title.class.php:520
+#: inc/classes/meta/title.class.php:496
 msgctxt "daily archives date format"
 msgid "F j, Y"
 msgstr "F j, Y"
 
-#: inc/classes/meta/title.class.php:517
+#: inc/classes/meta/title.class.php:493
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr "F Y"
 
-#: inc/classes/meta/title.class.php:514
+#: inc/classes/meta/title.class.php:490
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr "Y"
 
-#: inc/classes/meta/title.class.php:500 inc/classes/meta/title.class.php:572
+#: inc/classes/meta/title.class.php:476 inc/classes/meta/title.class.php:548
 msgid "Archives"
 msgstr "Archives"
 
-#: inc/classes/meta/title.class.php:755
+#: inc/classes/meta/title.class.php:736
 msgid "Untitled"
 msgstr "Untitled"
 
@@ -3200,8 +3245,8 @@ msgstr "Sitemap Settings"
 msgid "Webmaster Meta Settings"
 msgstr "Webmaster Meta Settings"
 
-#: inc/views/post/settings.php:630
-#: inc/views/settings/metaboxes/homepage.php:583
+#: inc/views/post/settings.php:629
+#: inc/views/settings/metaboxes/homepage.php:615
 #: inc/views/settings/metaboxes/robots.php:333 inc/views/term/settings.php:423
 msgid "Robots Meta Settings"
 msgstr "Robots Meta Settings"
@@ -3231,19 +3276,19 @@ msgstr "SEO"
 msgid "SEO Settings"
 msgstr "SEO Settings"
 
-#: inc/views/settings/wrap.php:64
+#: inc/views/settings/wrap.php:66
 msgid "Reset Settings"
 msgstr "Reset Settings"
 
-#: inc/views/settings/wrap.php:55
+#: inc/views/settings/wrap.php:57
 msgid "Save Settings"
 msgstr "Save Settings"
 
-#: inc/views/settings/wrap.php:62
+#: inc/views/settings/wrap.php:64
 msgid "Are you sure you want to reset all SEO settings to their defaults?"
 msgstr "Are you sure you want to reset all SEO settings to their defaults?"
 
-#: inc/classes/admin/script/loader.class.php:303
+#: inc/classes/admin/script/loader.class.php:310
 msgid "The changes you made will be lost if you navigate away from this page."
 msgstr "The changes you made will be lost if you navigate away from this page."
 
