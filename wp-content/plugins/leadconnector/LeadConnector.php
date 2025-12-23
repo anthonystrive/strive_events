@@ -16,7 +16,7 @@
  * Plugin Name:       LeadConnector
  * Plugin URI:        https://www.leadconnectorhq.com/wp_plugin
  * Description:       This plugin helps you to add the lead connector widgets to your website.
- * Version:           3.0.16
+ * Version:           3.0.17
  * Author:            LeadConnector
  * Author URI:        https://www.leadconnectorhq.com
  * License:           GPL-2.0+
@@ -59,6 +59,7 @@ if (file_exists(__DIR__ . '/config.php')) {
 function lead_connector_add_custom_query_vars($vars) {
     $vars[] = 'code';
     $vars[] = 'lc_code';
+    $vars[] = 'elementor_highlight';
     // Add any additional custom parameters here
     return $vars;
 }
@@ -101,6 +102,8 @@ register_deactivation_hook(__FILE__, 'deactivate_lead_connector');
 require plugin_dir_path(__FILE__) . 'includes/class-lc.php';
 require plugin_dir_path(__FILE__) . 'includes/lc-update-functions.php';
 
+// Add Elementor CLI
+require plugin_dir_path(__FILE__) . 'includes/lc-elementor-cli.php';
 require plugin_dir_path(__FILE__) . 'includes/SeoOverrides/seo-overrides.php';
 
 /**
@@ -142,3 +145,17 @@ function lead_connector_uninstall_plugin() {
     
     // Clean up options and other data if needed
 }
+
+function custom_elementor_styles() {
+    // Register the CSS file
+    wp_register_style(
+        'elementor-overrides',
+        plugin_dir_url(__FILE__) . 'assets/css/custom-elementor.css',
+        array(),
+        '1.0.0'
+    );
+
+    wp_enqueue_style('elementor-overrides');
+}
+add_action('wp_enqueue_scripts', 'custom_elementor_styles');
+

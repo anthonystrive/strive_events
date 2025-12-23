@@ -4,7 +4,7 @@ Tags: crm, lead connector
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 3.0.16
+Stable tag: 3.0.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ The LeadConnector plugin helps you install the text to chat widget to your wordp
 
 == Changelog ==
 
+== 3.0.17 - 2025-12-08
+* Feature : Enhancements
+
 == 3.0.16 - 2025-11-25
 * Enhancement: Added support to include WordPress Header and Footer in Funnels via HTML Embed
 * Minor copy changes
@@ -61,11 +64,11 @@ The LeadConnector plugin helps you install the text to chat widget to your wordp
 == 3.0.12 - 2025-10-28 ==
 * Feature : LeadConnector powered SEO capabilities
 
-== 3.0.10.5 - 2025-09-22 ==
-* Resolved : Plugin breaking issue with Advanced Custom Fields
-
 == 3.0.11 - 2025-09-11 ==
 * Implements Added a new feature that allows integration of custom values into WordPress.
+
+== 3.0.10.5 - 2025-09-22 ==
+* Resolved : Plugin breaking issue with Advanced Custom Fields
 
 = 3.0.10.4 - 2025-08-26 =
 * Added support for Right-to-Left (RTL) languages in plugin
