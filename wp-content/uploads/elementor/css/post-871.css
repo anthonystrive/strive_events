@@ -1,0 +1,277 @@
+.elementor-kit-871{--e-global-color-primary:#6C4993;--e-global-color-secondary:#BC8C98;--e-global-color-text:#E4DBEF;--e-global-color-accent:#FFD9D2;--e-global-color-aa59df5:#FFFFFF;--e-global-color-bb2f7df:#E4E4E4;--e-global-color-dbdaf27:#E9E8EA;--e-global-color-dea0463:#000000;--e-global-color-0760b3c:#6C4993;--e-global-typography-primary-font-family:"Roboto";--e-global-typography-primary-font-weight:600;--e-global-typography-secondary-font-family:"Roboto";--e-global-typography-secondary-font-weight:400;--e-global-typography-text-font-family:"Open Sans";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"Open Sans";--e-global-typography-accent-font-weight:500;--e-global-typography-26aebae-font-family:"Lovelo";--e-global-typography-26aebae-font-size:clamp(2.5rem, -0.4297rem + 9.375vw, 6.25rem);--e-global-typography-ae0508b-font-family:"Lovelo";--e-global-typography-ae0508b-font-size:clamp(2.4rem, 2.1231rem + 1.2308vw, 3rem);--e-global-typography-da44ae1-font-family:"Lovelo";--e-global-typography-da44ae1-font-size:clamp(2.1rem, 1.9154rem + 0.8205vw, 2.5rem);--e-global-typography-d8ece4e-font-family:"Lovelo";--e-global-typography-d8ece4e-font-size:clamp(1.8rem, 1.7077rem + 0.4103vw, 2rem);--e-global-typography-adefcd9-font-family:"Lovelo";--e-global-typography-adefcd9-font-size:clamp(1.6rem, 1.5308rem + 0.3077vw, 1.75rem);--e-global-typography-4392371-font-family:"Lovelo";--e-global-typography-4392371-font-size:clamp(1.4rem, 1.3538rem + 0.2051vw, 1.5rem);--e-global-typography-0c67e69-font-family:"PT Sans";--e-global-typography-0c67e69-font-size:1.2rem;--e-global-typography-de119c4-font-family:"PT Sans";--e-global-typography-de119c4-font-size:clamp(1rem, 0.9091rem + 0.303vw, 1.125rem);--e-global-typography-de119c4-line-height:1.6rem;--e-global-typography-6d68e5a-font-family:"PT Sans";--e-global-typography-6d68e5a-font-size:clamp(1rem, 0.9091rem + 0.303vw, 1.125rem);--e-global-typography-6d68e5a-font-weight:bold;--e-global-typography-d9babf7-font-family:"PT Sans";--e-global-typography-d9babf7-font-size:clamp(1.125rem, 0.9297rem + 0.625vw, 1.375rem);--e-global-typography-f277fd4-font-family:"PT Sans";--e-global-typography-f277fd4-font-size:clamp(1.125rem, 0.9297rem + 0.625vw, 1.375rem);--e-global-typography-f277fd4-font-weight:bold;--e-global-typography-88fe650-font-family:"PT Sans";--e-global-typography-88fe650-font-size:clamp(0.875rem, 0.7841rem + 0.303vw, 1rem);--e-global-typography-88fe650-line-height:1.2rem;--e-global-typography-634d9e0-font-family:"PT Sans";--e-global-typography-634d9e0-font-size:clamp(0.875rem, 0.7841rem + 0.303vw, 1rem);--e-global-typography-634d9e0-font-weight:bold;--e-global-typography-109de73-font-family:"PT Sans";--e-global-typography-109de73-font-size:0.7rem;--e-global-typography-109de73-font-weight:300;color:var( --e-global-color-dea0463 );font-family:"Roboto", Sans-serif;font-weight:500;}.elementor-kit-871 button,.elementor-kit-871 input[type="button"],.elementor-kit-871 input[type="submit"],.elementor-kit-871 .elementor-button{background-color:var( --e-global-color-dea0463 );font-family:var( --e-global-typography-de119c4-font-family ), Sans-serif;font-size:var( --e-global-typography-de119c4-font-size );line-height:var( --e-global-typography-de119c4-line-height );color:var( --e-global-color-aa59df5 );border-radius:5px 5px 5px 5px;padding:15px 20px 15px 20px;}.elementor-kit-871 button:hover,.elementor-kit-871 button:focus,.elementor-kit-871 input[type="button"]:hover,.elementor-kit-871 input[type="button"]:focus,.elementor-kit-871 input[type="submit"]:hover,.elementor-kit-871 input[type="submit"]:focus,.elementor-kit-871 .elementor-button:hover,.elementor-kit-871 .elementor-button:focus{background-color:var( --e-global-color-primary );color:var( --e-global-color-aa59df5 );}.elementor-kit-871 e-page-transition{background-color:#FFBC7D;}.elementor-kit-871 a{color:var( --e-global-color-primary );font-family:"PT Sans", Sans-serif;font-weight:400;}.elementor-kit-871 a:hover{color:var( --e-global-color-secondary );}.elementor-kit-871 h1{font-family:"Lato", Sans-serif;font-size:clamp(3rem, 2.5385rem + 2.0513vw, 4rem);font-weight:600;}.elementor-kit-871 h2{font-family:"Lato", Sans-serif;}.elementor-kit-871 h3{color:var( --e-global-color-primary );font-family:"Lovelo", Sans-serif;font-size:1.6rem;line-height:24px;}.elementor-kit-871 h4{font-family:"Lato", Sans-serif;}.elementor-kit-871 h5{font-family:"Lato", Sans-serif;}.elementor-kit-871 h6{font-family:"Lato", Sans-serif;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1140px;}.e-con{--container-max-width:1140px;--container-default-padding-top:0;--container-default-padding-right:5%;--container-default-padding-bottom:0;--container-default-padding-left:5%;}.elementor-widget:not(:last-child){--kit-widget-spacing:20px;}.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}{}h1.entry-title{display:var(--page-title-display);}@media(max-width:1024px){.elementor-kit-871 button,.elementor-kit-871 input[type="button"],.elementor-kit-871 input[type="submit"],.elementor-kit-871 .elementor-button{font-size:var( --e-global-typography-de119c4-font-size );line-height:var( --e-global-typography-de119c4-line-height );}}@media(max-width:768px){.elementor-kit-871 h3{font-size:1.2rem;}.elementor-kit-871 button,.elementor-kit-871 input[type="button"],.elementor-kit-871 input[type="submit"],.elementor-kit-871 .elementor-button{font-size:var( --e-global-typography-de119c4-font-size );line-height:var( --e-global-typography-de119c4-line-height );}}@media(max-width:480px){.elementor-kit-871 button,.elementor-kit-871 input[type="button"],.elementor-kit-871 input[type="submit"],.elementor-kit-871 .elementor-button{font-size:var( --e-global-typography-de119c4-font-size );line-height:var( --e-global-typography-de119c4-line-height );}}/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 200;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Thin.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 200;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-ThinItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 300;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Light.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 300;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-LightItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 400;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Medium.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 400;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-MediumItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 500;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 500;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Italic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Italic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 600;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-SemiBold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 600;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-SemiBoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 700;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Bold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Bold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 700;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 800;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-ExtraBold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 800;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-ExtraBoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 900;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-Black.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 900;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Roboto-BlackItalic.ttf') format('truetype');
+}
+/* End Custom Fonts CSS */
+/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Lovelo';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/02/Lovelo-Black.ttf') format('truetype');
+}
+/* End Custom Fonts CSS */
+/* Start Custom Fonts CSS */@font-face {
+	font-family: 'PT Sans';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/02/PTSans-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'PT Sans';
+	font-style: normal;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/02/PTSans-Bold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'PT Sans';
+	font-style: italic;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/02/PTSans-Italic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'PT Sans';
+	font-style: italic;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/02/PTSans-BoldItalic.ttf') format('truetype');
+}
+/* End Custom Fonts CSS */
+/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 100;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Thin.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: 100;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-ThinItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 200;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Light.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: 200;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-LightItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 500;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: 500;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Italic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: normal;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Italic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 700;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Bold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: 700;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Bold.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: bold;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: 900;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-Black.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-weight: 900;
+	font-display: auto;
+	src: url('http://strive-events.local/wp-content/uploads/2025/01/Lato-BlackItalic.ttf') format('truetype');
+}
+/* End Custom Fonts CSS */

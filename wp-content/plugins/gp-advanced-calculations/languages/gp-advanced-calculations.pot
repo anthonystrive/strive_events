@@ -1,0 +1,308 @@
+# Copyright (C) 2025 Gravity Wiz
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: GP Advanced Calculations 1.1.20\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cloned-perk-kMEgs8Zo55\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-11-20T17:40:46+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: gp-advanced-calculations\n"
+
+#. Plugin Name of the plugin
+#: gp-advanced-calculations.php
+msgid "GP Advanced Calculations"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: gp-advanced-calculations.php
+msgid "https://gravitywiz.com/documentation/gravity-forms-advanced-calculations/"
+msgstr ""
+
+#. Description of the plugin
+#: gp-advanced-calculations.php
+msgid "Perform advanced calculations with mathematical functions, conditionals, and a powerful formula editor."
+msgstr ""
+
+#. Author of the plugin
+#: gp-advanced-calculations.php
+msgid "Gravity Wiz"
+msgstr ""
+
+#. Author URI of the plugin
+#: gp-advanced-calculations.php
+msgid "https://gravitywiz.com/"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:93
+msgid "Formula Cheatsheet"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:94
+msgid "GP Advanced Calculations Formula Cheatsheet"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:95
+msgid "🚫️ There appears to be a problem with the formula."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:96
+msgid "✅ The formula appears to be valid."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:960
+msgid "Rules"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:963
+msgid "Numbers must be entered as decimal dot format (good: <code>5.20</code>) and cannot include thousands separators (bad: <code>1,000</code>) or currency symbols (bad: <code>$10</code>)."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:964
+msgid "Fields referenced in variables must be positioned before the calculation field and must not be hidden by conditional logic."
+msgstr ""
+
+#. translators: placeholder is a URL to Gravity Forms documentation
+#: class-gp-advanced-calculations.php:970
+msgid "For a more exhaustive list of rules, see the official <a href=\"%s\" target=\"_blank\">Gravity Forms documentation</a>."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:974
+msgid "Arithmetic"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:979
+#: class-gp-advanced-calculations.php:1075
+msgid "Operator"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:980
+#: class-gp-advanced-calculations.php:1076
+#: class-gp-advanced-calculations.php:1113
+msgid "Description"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:986
+msgid "Add"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:990
+msgid "Subtract"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:994
+msgid "Multiply"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:998
+msgid "Divide"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1002
+msgid "Parenthesis; enclose parts of the formula to be calculated first."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1006
+msgid "Modulo; returns the remainder of a division."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1010
+msgid "Exponentiation; raise a number to the power of an exponent."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1015
+msgid "Field Variables"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1017
+msgid "Use values from other fields in your calculations. Fields may be referenced in various ways but they functionally identical. Use the style that makes your formula most readable."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1022
+msgid "Style"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1023
+msgid "Examples"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1028
+msgid "Shorthand"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1032
+msgid "Merge Tag"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1036
+msgid "Abbreviated Merge Tag"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1042
+msgid "<strong>Tip:</strong> Hover over shorthand and abbreviated merge tag variables in the formula editor to see the field's label."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1044
+msgid "Conditional Statements"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1046
+msgid "Use conditional statements to specify different formulas to be used when different conditions are met. Conditions are evaluated from left to right, top to bottom. Multiple expressions/statements are allowed per block."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1048
+msgid "if/else"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1057
+msgid "if/elseif/else"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1068
+msgid "<strong>Tip:</strong> You may use as many elseif statements as needed."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1070
+msgid "Conditional Operators"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1082
+msgid "Equal to"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1086
+msgid "Not equal to"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1090
+msgid "Greater than"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1094
+msgid "Less than"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1098
+msgid "Greater than or equal to"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1102
+msgid "Less than or equal to"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1107
+msgid "Functions"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1112
+msgid "Function/Usage"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1119
+msgid "abs( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1121
+msgid "Returns absolute value of a number"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1125
+msgid "average( value1, [value2, ...] )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1127
+msgid "Returns the average value in the args"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1131
+msgid "ceil( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1133
+msgid "Rounds number up to the next largest integer"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1137
+msgid "exp( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1139
+msgid "Returns e^x, where e is Euler's number and x is the provided argument"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1143
+msgid "floor( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1145
+msgid "Returns the largest integer less than or equal to a number"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1149
+msgid "fv( rate, numberOfPeriods, paymentAmount, presentValue, [endOrBeginning] )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1151
+msgid "Returns the future value of an investment based on a constant interest rate"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1155
+msgid "ln( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1157
+msgid "Returns the logarithm of a number, base e"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1161
+msgid "log( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1163
+msgid "Returns the logarithm of a number, base 10"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1167
+msgid "max( value1, [value2, ...] )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1169
+msgid "Returns the largest value in the list of arguments"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1173
+msgid "min( value1, [value2, ...] )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1175
+msgid "Returns the smallest value in the list of arguments"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1179
+msgid "round( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1181
+msgid "Rounds a number to the nearest integer"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1185
+msgid "pi()"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1187
+msgid "Returns pi (&pi;) to 20 decimal places."
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1191
+msgid "sqrt( value )"
+msgstr ""
+
+#: class-gp-advanced-calculations.php:1193
+msgid "Returns square root of a number"
+msgstr ""

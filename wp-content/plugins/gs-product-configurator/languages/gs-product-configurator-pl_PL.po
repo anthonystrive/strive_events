@@ -1,0 +1,514 @@
+# Copyright (C) 2025 Gravity Wiz
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: GS Product Configurator 1.0-beta-2.35\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cloned-perk-"
+"FDQ6HtFxZg\n"
+"POT-Creation-Date: 2025-07-23T23:15:00+00:00\n"
+"PO-Revision-Date: 2025-08-12 18:35+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Domain: gs-product-configurator\n"
+
+#. Plugin Name of the plugin
+#: gs-product-configurator.php class-gs-product-configurator.php:827
+msgid "GS Product Configurator"
+msgstr "Konfigurator Produktu GS"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: gs-product-configurator.php
+msgid "https://gravitywiz.com/"
+msgstr "https://gravitywiz.com/"
+
+#. Description of the plugin
+#: gs-product-configurator.php
+msgid "Customizable WooCommerce products powered by Gravity Forms."
+msgstr "Personalizowane produkty WooCommerce z obsługą Gravity Forms."
+
+#. Author of the plugin
+#: gs-product-configurator.php
+msgid "Gravity Wiz"
+msgstr "Gravity Wiz"
+
+#. translators: %s is the name of the WooCommerce Product Attribute.
+#: class-gs-product-configurator.php:468
+msgid "WooCommerce Product Variation: %s"
+msgstr "Wariant produktu WooCommerce: %s"
+
+#. translators: %s is the name of the WooCommerce Product Attribute.
+#: class-gs-product-configurator.php:469
+msgid "WooCommerce Quantity"
+msgstr "WooCommerce - Ilość"
+
+#: class-gs-product-configurator.php:743
+msgid "Added to WooCommerce Cart"
+msgstr "Dodano do koszyka WooCommerce"
+
+#: class-gs-product-configurator.php:744
+msgid "WooCommerce Payment Pending"
+msgstr "Płatność oczekująca WooCommerce"
+
+#: class-gs-product-configurator.php:746
+msgid "WooCommerce Payment Processing (Paid)"
+msgstr "Przetwarzanie płatności WooCommerce (Zapłacono)"
+
+#: class-gs-product-configurator.php:748
+msgid "WooCommerce Order Completed (Fulfilled)"
+msgstr "Zamówienie WooCommerce gotowe (Zrealizowane)"
+
+#: class-gs-product-configurator.php:749
+msgid "WooCommerce Payment Cancelled"
+msgstr "Płatność WooCommerce anulowana"
+
+#: class-gs-product-configurator.php:750
+msgid "WooCommerce Payment Refunded"
+msgstr "Płatność WooCommerce zwrócona"
+
+#: class-gs-product-configurator.php:751
+msgid "WooCommerce Payment Failed"
+msgstr "Płatność WooCommerce nie powiodła się"
+
+#: class-gs-product-configurator.php:787
+msgid ""
+"This notification event is not triggered when a form is attached to a "
+"WooCommerce product."
+msgstr ""
+"To powiadomienie nie pojawia się, gdy formularz jest podłączony do produktu "
+"WooCommerce."
+
+#: class-gs-product-configurator.php:789
+msgid "Learn more."
+msgstr "Zobacz więcej."
+
+#: class-gs-product-configurator.php:830
+msgid "This entry belongs to a WooCommerce cart item pending checkout."
+msgstr ""
+"Ten wpis jest zależny od zamówienia oczekującego w koszyku WooCommerce."
+
+#. translators: %1$s is the URL to the WooCommerce order, %2$d is the order ID.
+#: class-gs-product-configurator.php:836
+msgid "This entry belongs to <a href=\"%1$s\">WooCommerce Order #%2$d</a>."
+msgstr ""
+"Ten wpis jest zależny od <a href=\"%1$s\">zamówienia nr #%2$d w sklepie "
+"WooCommerce</a>."
+
+#: class-gs-product-configurator.php:878
+msgid "Order Total"
+msgstr "Wartość zamówienia"
+
+#: class-gs-product-configurator.php:902
+msgid "In Cart"
+msgstr "W koszyku"
+
+#: class-gs-product-configurator.php:903
+msgid "On Hold"
+msgstr "Oczekująca"
+
+#: class-gs-product-configurator.php:1090
+msgid "License Key"
+msgstr "Klucz licencyjny"
+
+#: class-gs-product-configurator.php:1092
+msgid ""
+"A valid license key is required for access to automatic plugin upgrades and "
+"product support."
+msgstr ""
+"Aby otrzymywać aktualizacje i wsparcie, wymagana jest aktywna licencja."
+
+#: class-gs-product-configurator.php:1096
+msgid "Paste Your License Key Here"
+msgstr "Tutaj wklej swój klucz licencyjny"
+
+#: class-gs-product-configurator.php:1105
+msgid "Your license key is valid."
+msgstr "Klucz licencyjny jest prawidłowy."
+
+#: class-gs-product-configurator.php:1146
+msgid "WooCommerce Products"
+msgstr "Produkty WooCommerce"
+
+#: class-gs-product-configurator.php:1151
+msgid "The following products are using this form."
+msgstr "Ten formularz jest używany przez poniższe produkty."
+
+#: class-gs-product-configurator.php:1161
+msgid "WooCommerce Display"
+msgstr "Wyświetlanie WooCommerce"
+
+#: class-gs-product-configurator.php:1166
+#: class-gs-product-configurator.php:1167
+msgid "Display Price"
+msgstr "Wyświetlana cena"
+
+#. translators: %s is a list of merge tags
+#: class-gs-product-configurator.php:1170
+msgid ""
+"Often time with forms, the price is dependent on\n"
+"\t\t\t\t\t\t                   what is selected in fields or not the same as "
+"the price set on the product\n"
+"\t\t\t\t\t\t                   (e.g. deposit). This field will replace the "
+"price displayed by WooCommerce. It accepts the following merge tags: %s"
+msgstr ""
+"Używając formularzy, często cena zależy od\n"
+"\t\t\t\t\t\t                   tego, co wybrano w polach, lub cena różni się "
+"od tej ustawionej w produkcie\n"
+"\t\t\t\t\t\t                   (np depozytu). To pole zastąpi cenę "
+"wyświetlaną w WooCommerce. Pole akceptuje następujące znaczniki łączenia: %s"
+
+#: class-gs-product-configurator.php:1180
+#: class-gs-product-configurator.php:1181
+msgid "Item Meta Display"
+msgstr "Wyświetlanie metadanych przedmiotu"
+
+#: class-gs-product-configurator.php:1181
+msgid ""
+"Select how the item meta should be displayed in the cart and order details."
+msgstr ""
+"Wybierz, jak będą wyświetlane metadane w Koszyku i szczegółach zamówienia."
+
+#: class-gs-product-configurator.php:1184
+msgid "Default"
+msgstr "Standardowo"
+
+#: class-gs-product-configurator.php:1188
+msgid "Custom"
+msgstr "Niestandardowo"
+
+#: class-gs-product-configurator.php:1198
+msgid "Item Meta Fields"
+msgstr "Pola metadanych przedmiotu"
+
+#: class-gs-product-configurator.php:1201
+msgid "Include all fields"
+msgstr "Dołącz wszystkie pola"
+
+#: class-gs-product-configurator.php:1205
+msgid "Include all fields except"
+msgstr "Dołącz wszystkie pola oprócz"
+
+#: class-gs-product-configurator.php:1209
+msgid "Exclude all fields except"
+msgstr "Wyklucz wszystkie pola oprócz"
+
+#: class-gs-product-configurator.php:1247
+#: class-gs-product-configurator.php:1249
+msgid "Item Meta Template"
+msgstr "Szablon metadanych przedmiotu"
+
+#: class-gs-product-configurator.php:1247
+msgid ""
+"Enter the template to use for displaying the item meta in the cart and order "
+"details."
+msgstr ""
+"Wprowadź szablon do wyświetlania metadanych przedmiotu w koszyku oraz w "
+"szczegółach zamówienia."
+
+#: class-gs-product-configurator.php:1287
+msgid "Entries"
+msgstr "Wpisy"
+
+#: class-gs-product-configurator.php:1292
+msgid "Entry Quantity Mode"
+msgstr "Tryb ilości wpisów"
+
+#: class-gs-product-configurator.php:1297
+msgid "Entry per quantity (Deprecated; does not support cart item editing)"
+msgstr ""
+"Wpis na jednostkę ilości (przestarzałe; nie obsługuje edycji pozycji w "
+"koszyku)"
+
+#: class-gs-product-configurator.php:1298
+msgid "Match the number of entries created to the quantity entered."
+msgstr "Dopasuj liczbę utworzonych wpisów do wprowadzonej ilości."
+
+#: class-gs-product-configurator.php:1302
+msgid "Entry per line item"
+msgstr "Wpis na każdą pozycję w wierszu"
+
+#: class-gs-product-configurator.php:1303
+msgid "Create one entry per line item no matter the quantity."
+msgstr ""
+"Utwórz jeden wpis na każdą pozycję w zamówieniu, niezależnie od ilości."
+
+#: class-gs-product-configurator.php:1313
+msgid "Form to Product Map"
+msgstr "Mapowanie formularza na produkt"
+
+#: class-gs-product-configurator.php:1336
+#: class-gs-product-configurator.php:1342
+msgid "Weight"
+msgstr "Waga"
+
+#: class-gs-product-configurator.php:1342
+msgid ""
+"Map a field value to the weight of the product, which can be used for "
+"shipping calculations."
+msgstr ""
+"Przypisz wartość pola do wagi produktu, która może być użyta do obliczeń "
+"kosztów wysyłki."
+
+#: class-gs-product-configurator.php:1346
+#: class-gs-product-configurator.php:1352
+msgid "Length"
+msgstr "Długość"
+
+#: class-gs-product-configurator.php:1352
+msgid ""
+"Map a field value to the length of the product, which can be used for "
+"shipping calculations."
+msgstr ""
+"Przypisz wartość pola do długości produktu, która może być użyta do obliczeń "
+"kosztów wysyłki."
+
+#: class-gs-product-configurator.php:1356
+#: class-gs-product-configurator.php:1362
+msgid "Width"
+msgstr "Szerokość"
+
+#: class-gs-product-configurator.php:1362
+msgid ""
+"Map a field value to the width of the product, which can be used for "
+"shipping calculations."
+msgstr ""
+"Przypisz wartość pola do szerokości produktu, która może być użyta do "
+"obliczeń kosztów wysyłki."
+
+#: class-gs-product-configurator.php:1366
+#: class-gs-product-configurator.php:1372
+msgid "Height"
+msgstr "Wysokość"
+
+#: class-gs-product-configurator.php:1372
+msgid ""
+"Map a field value to the height of the product, which can be used for "
+"shipping calculations."
+msgstr ""
+"Przypisz wartość pola do wysokości produktu, która może być użyta do "
+"obliczeń kosztów wysyłki."
+
+#: class-gs-product-configurator.php:1376
+#: class-gs-product-configurator.php:1382
+#: includes/perk-compatibility/class-populate-anything.php:77
+msgid "Product Image"
+msgstr "Obraz produktu"
+
+#: class-gs-product-configurator.php:1382
+msgid ""
+"Map a file upload field to be used as the product image when displayed in "
+"the cart, receipt, and more."
+msgstr ""
+"Przypisz pole przesyłania pliku, które będzie używane jako obraz produktu "
+"wyświetlany w koszyku, na paragonie i innych miejscach."
+
+#: class-gs-product-configurator.php:1386
+#: class-gs-product-configurator.php:1388
+msgid "Quantity"
+msgstr "Ilość"
+
+#: class-gs-product-configurator.php:1388
+msgid "Map a number field to replace the default WooCommerce quantity input."
+msgstr ""
+"Przypisz pole liczbowe, które zastąpi domyślne pole ilości WooCommerce."
+
+#: class-gs-product-configurator.php:1396
+msgid "Product Structured Data"
+msgstr "Dane strukturalne produktu"
+
+#: class-gs-product-configurator.php:1401
+msgid ""
+"Products with attached forms will likely have prices that differ\n"
+"\t\t\t\t\t\t\tfrom the regular price of the product. Enable this option to "
+"specify custom prices to be\n"
+"\t\t\t\t\t\t\tused in structured data."
+msgstr ""
+"Produkty z dołączonymi formularzami będą prawdopodobnie miały ceny różniące "
+"się\n"
+"\t\t\t\t\t\t\tod standardowej ceny produktu. Włącz tę opcję, aby określić "
+"niestandardowe ceny\n"
+"\t\t\t\t\t\t\tużywane w danych strukturalnych."
+
+#: class-gs-product-configurator.php:1404
+msgid "Note, if you use an SEO plugin, these settings may be overwritten."
+msgstr ""
+"Uwaga, jeśli używasz wtyczki SEO, te ustawienia mogą zostać przez nią "
+"nadpisane."
+
+#: class-gs-product-configurator.php:1407
+msgid "Override Structured Data"
+msgstr "Nadpisz dane strukturalne"
+
+#: class-gs-product-configurator.php:1414
+msgid "Price Type"
+msgstr "Typ ceny"
+
+#: class-gs-product-configurator.php:1429
+msgid "Flat Price"
+msgstr "Cena stała"
+
+#: class-gs-product-configurator.php:1433
+msgid "Price Range"
+msgstr "Zakres cen"
+
+#: class-gs-product-configurator.php:1442
+msgid "Price"
+msgstr "Cena"
+
+#: class-gs-product-configurator.php:1457
+msgid "Minimum Price"
+msgstr "Cena minimalna"
+
+#: class-gs-product-configurator.php:1472
+msgid "Maximum Price"
+msgstr "Cena maksymalna"
+
+#: class-gs-product-configurator.php:1486
+msgid ""
+"Any prices here will be added on top of the product (or variation) price(s)."
+msgstr "Wszystkie ceny zostaną dodane do cen(y) produktu (lub wariantów)."
+
+#: class-gs-product-configurator.php:1609
+msgid "Select a Number Field"
+msgstr "Wybierz pole numeryczne"
+
+#: class-gs-product-configurator.php:1668
+msgid "No products found."
+msgstr "Nie znaleziono produktów."
+
+#: class-gs-product-configurator.php:1696
+msgid "Name"
+msgstr "Nazwa"
+
+#: class-gs-product-configurator.php:1697
+msgid "Products"
+msgstr "Produkty"
+
+#: includes/class-entry-lifecycle.php:157
+#: includes/class-entry-lifecycle.php:234
+msgid "Payment could not be captured by WooCommerce."
+msgstr "WooCommerce nie mógł pobrać płatności."
+
+#: includes/class-entry-lifecycle.php:210
+msgid "Payment pending in WooCommerce."
+msgstr "Płatność oczekuje w WooCommerce."
+
+#: includes/class-entry-lifecycle.php:220
+msgid "Payment on hold in WooCommerce."
+msgstr "Płatność wstrzymana przez WooCommerce."
+
+#: includes/class-entry-lifecycle.php:242
+#: includes/class-entry-lifecycle.php:277
+msgid "Payment captured by WooCommerce."
+msgstr "Płatność pobrana przez WooCommerce."
+
+#: includes/class-entry-lifecycle.php:291
+msgid "Order completed in WooCommerce."
+msgstr "Zamówienie gotowe w WooCommerce."
+
+#: includes/class-entry-lifecycle.php:307
+msgid "Payment cancelled in WooCommerce."
+msgstr "Płatność anulowana w WooCommerce."
+
+#: includes/class-entry-lifecycle.php:314
+msgid "Payment refunded in WooCommerce."
+msgstr "Płatność zwrócona w WooCommerce."
+
+#: includes/class-importer-wcgfpa.php:54
+msgid "WCGFPA Importer"
+msgstr "Importer WCGFPA"
+
+#: includes/class-importer-wcgfpa.php:55
+msgid "Import WCGFPA configurations into GS Product Configurator."
+msgstr "Zaimportuj konfigurację WCGFPA do Konfiguratora Produktów GS."
+
+#: includes/class-product-form-lookup.php:349
+msgid "Product is already attached to a form."
+msgstr "Produkt jest już podłączony do formularza."
+
+#: includes/class-wc-admin.php:67
+msgid "Gravity Forms"
+msgstr "Gravity Forms"
+
+#: includes/class-wc-admin.php:99
+msgid "Form"
+msgstr "Formularz"
+
+#: includes/class-wc-admin.php:100
+msgid "Select a Form"
+msgstr "Wybierz formularz"
+
+#: includes/class-wc-admin.php:118
+msgid "Open Product Configurator Settings"
+msgstr "Otwórz ustawienia Konfiguratora Produktu"
+
+#: includes/class-wc-admin.php:126
+msgid "Save this product to configure Product Configurator on the form."
+msgstr ""
+"Zapisz ten produkt, aby skonfigurować Konfigurator Produktu w formularzu."
+
+#: includes/class-wc-admin.php:133
+msgid ""
+"The Regular Price is not configured on this product. The form may not show "
+"until it\n"
+"\t\t\t\t\thas been set. If you are basing the price off of the form total, "
+"set the Regular Price to 0."
+msgstr ""
+"Cena regularna nie jest skonfigurowana dla tego produktu. Formularz może się "
+"nie wyświetlać, dopóki\n"
+"\t\t\t\t\tnie zostanie ustawiona. Jeśli cena ma być oparta na łącznej "
+"wartości formularza, ustaw cenę regularną na 0."
+
+#. translators: %s: Feed edit URL.
+#: includes/class-wc-admin.php:201
+msgid "Product Configurator has created a new feed for this product. %s"
+msgstr ""
+"Konfigurator Produktu utworzył nowe źródło danych dla tego produktu. %s"
+
+#: includes/class-wc-admin.php:215 includes/class-wc-admin.php:244
+msgid "Configure the feed"
+msgstr "Skonfiguruj źródło danych"
+
+#. translators: %s: Feed edit URL.
+#: includes/class-wc-admin.php:230
+msgid "Product Configurator has attached this product to an existing feed. %s"
+msgstr ""
+"Konfigurator Produktu dołączył ten produkt do istniejącego źródła danych. %s"
+
+#: includes/class-wc-admin.php:348
+msgid "View Gravity Forms Entry"
+msgstr "Zobacz wpis Gravity Forms"
+
+#: includes/class-wc-admin.php:363
+msgid "View Gravity Forms Entries"
+msgstr "Zobacz wpisy Gravity Forms"
+
+#: includes/class-wc-cart-item-editing.php:150
+msgid "Edit"
+msgstr "Edytuj"
+
+#: includes/class-wc-cart-item-editing.php:290
+msgid "Update cart"
+msgstr "Zaktualizuj koszyk"
+
+#: includes/class-wc-cart.php:96
+msgid "Please choose product options."
+msgstr "Wybierz opcje produktu."
+
+#: includes/class-wc-cart.php:441
+msgid "Select options"
+msgstr "Wybierz opcje"
+
+#: includes/class-wc-rest.php:38
+msgid "Gravity Form ID to attach to the product."
+msgstr "ID Gravity Form, który ma być przypisany do produktu."
+
+#: includes/perk-compatibility/class-inventory.php:254
+msgid "The item you added to your cart exceeded the available inventory."
+msgstr ""
+"Przedmiot, który dodałeś do koszyka, przekroczył dostępną ilość w magazynie."

@@ -1,0 +1,26 @@
+{
+    "open sans": {
+        "normal": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/OpenSans-Normal",
+        "bold": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/OpenSans-Bold",
+        "italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/OpenSans-Italic",
+        "bold_italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/OpenSans-BoldItalic"
+    },
+    "segoe": {
+        "normal": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/Segoe-Normal",
+        "bold": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/Segoe-Bold",
+        "italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/Segoe-Italic",
+        "bold_italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/Segoe-BoldItalic"
+    },
+    "roboto slab": {
+        "normal": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/RobotoSlab-Normal",
+        "bold": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/RobotoSlab-Bold",
+        "italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/RobotoSlab-Italic",
+        "bold_italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/RobotoSlab-BoldItalic"
+    },
+    "currencies": {
+        "normal": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/currencies",
+        "bold": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/currencies",
+        "italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/currencies",
+        "bold_italic": "\/home\/customer\/www\/conference.strivepracticeconsulting.com.au\/public_html\/wp-content\/uploads\/wpo_wcpdf_5260a67ae8892d71d0db3db62dd345f7\/fonts\/currencies"
+    }
+}

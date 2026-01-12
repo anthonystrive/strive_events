@@ -1,0 +1,9 @@
+#woocommerce-product-data ul.wc-tabs li.gs-product-configurator_tab a::before {
+	content: "\f174";
+}
+
+#gspc_product_form_id_notice,
+#gspc_no_price_configured_notice {
+	display: none;
+	margin: 15px;
+}

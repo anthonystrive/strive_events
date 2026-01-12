@@ -13,335 +13,152 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 
 /* Gravity Styles */
 
-/* ------------------------------------------------------- */
-/* GLOBAL DEFAULT STYLES — Applied to ALL Gravity Forms    */
-/* ------------------------------------------------------- */
-
-.gform-theme--foundation {
-    --gf-form-gap-y: 10px !important;
-}
-
 .gform_wrapper {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  color: #333;
-  max-width: 100%;
-}
-
-.gform_wrapper input,
-.gform_wrapper textarea,
-.gform_wrapper select {
-  width: 100%;
-  background: #f9f9f9;
-  border: 1px solid #ccc;
-  padding: 10px 12px;
-  border-radius: 6px;
-  color: #333;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-
-.gform_wrapper input:focus,
-.gform_wrapper textarea:focus,
-.gform_wrapper select:focus {
-  outline: none;
-  border-color: #999;
-}
-
-.gform_wrapper input[type="submit"],
-.gform_wrapper button[type="submit"] {
-  background: #0073aa;
-  color: #fff;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.25s ease;
-}
-
-.gform_wrapper input[type="submit"]:hover,
-.gform_wrapper button[type="submit"]:hover {
-  background: #005f8b;
-}
-
-/* Fallback spacing adjustments */
-.gform_wrapper .gfield {
-  margin-bottom: 18px;
-}
-
-.gform_wrapper .gfield_label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-/* ------------------------------------------------------- */
-/* CUSTOM STYLES FOR INDIVIDUAL FORMS                     */
-/* These override DEFAULT styles when present. Change IDs! */
-/* ------------------------------------------------------- */
-
-/* ----------------------------- */
-/* FORM 1 — STYLE SET            */
-/* ----------------------------- */
-/*
-#gform_1 {
-  background: #ffffff;
-  border: 1px solid #ccc;
-}
-
-#gform_1 input,
-#gform_1 textarea,
-#gform_1 select {
-  background: #f7f7f7;
-  border: 1px solid #bbb;
-}
-
-#gform_1 input[type="submit"] {
-  background: #0073aa;
-}
-*/
-
-/* ----------------------------- */
-/* FORM 2 — STYLE SET            */
-/* ----------------------------- */
-/*
-#gform_2 {
-  background: #f7fbff;
-  border-left: 4px solid #0a84ff;
-}
-
-#gform_2 input,
-#gform_2 textarea,
-#gform_2 select {
-  border: 1px solid #bbb;
-}
-
-#gform_2 input[type="submit"] {
-  background: #0a84ff;
-}
-*/
-
-/* ----------------------------- */
-/* FORM 3 — DARK STYLE SET       */
-/* ----------------------------- */
-/*
-#gform_3 {
-  background: #222;
-  color: #eee;
-  border: none;
-}
-
-#gform_3 input,
-#gform_3 textarea,
-#gform_3 select {
-  background: #333;
-  border: 1px solid #444;
-  color: #fff;
-}
-
-#gform_3 input[type="submit"] {
-  background: #ff9800;
-  color: #222;
-}
-*/
-/* ----------------------------- */
-/* FORM 4 — PURPLE STYLE SET     */
-/* ----------------------------- */
-/*
-#gform_4 {
-  background: #faf5ff;
-  border: 1px solid #c9a7ff;
-}
-
-#gform_4 input,
-#gform_4 textarea,
-#gform_4 select {
-  background: #fff;
-  border: 1px solid #c9a7ff;
-  color: #4a3f63;
-}
-
-#gform_4 input[type="submit"] {
-  background: #8b5cf6;
-}
-*/
-/* ----------------------------- */
-/* FORM 5 — GREEN STYLE SET      */
-/* ----------------------------- */
-/*
-#gform_5 {
-  background: #e8f5e9;
-  border: 1px solid #a5d6a7;
-}
-
-#gform_5 input,
-#gform_5 textarea,
-#gform_5 select {
-  background: #fff;
-  border: 1px solid #81c784;
-  color: #2e7d32;
-}
-
-#gform_5 input[type="submit"] {
-  background: #43a047;
-}
-*/
-/* ----------------------------- */
-/* FORM 6 — ORANGE STYLE SET     */
-/* ----------------------------- */
-/*
-#gform_6 {
-  background: #fff7e6;
-  border: 1px solid #ffcc80;
-}
-
-#gform_6 input,
-#gform_6 textarea,
-#gform_6 select {
-  background: #fff;
-  border: 1px solid #ffb74d;
-  color: #e65100;
-}
-
-#gform_6 input[type="submit"] {
-  background: #fb8c00;
-}
-*/
-
-.new-patient_wrapper, .aligner-assessment_wrapper {
-	.gfield--type-image_choice .gfield_checkbox {
-		justify-content: center;
-	}
-	.ginput_container {
-		justify-content: center;
-		display: flex;
-	}
-	.gf_page_steps {
-		justify-content: center;
-		.gf_step_active {
-			span.gf_step_number {
-				background: var(--e-global-color-primary);
-				color: #fff;
-			}
-		}
-		.gf_step_pending {
-			span.gf_step_number {
-				border: 2px solid var(--e-global-color-primary);
-				color: var(--e-global-color-primary);
-			}
-		}
-		.gf_step_completed {
-			span.gf_step_number::after {
-				background: var(--e-global-color-secondary);
-				color: #fff;
-				border: none;
-			}
-		}
-	}
-
-	.gform_body {
-		.gform_page {
-			.gform_fields {
-				.subsection {
-					h3 {
-						font-size: 24px;
-					}
-				}
-				.gfield_select {
-					height: 50px;
-					align-items: center;
-				}
-				.gform-field-label {
-					font-size: 1rem;
-					text-align: center;
-				}
-
-				.gfield-choice-input {
-					border-radius: 50px;
-					border: 2px solid var(--e-global-color-secondary);
-				}
-
-				.gfield--type-image_choice.gfield--image-choice-appearance-card .gchoice:where(:has(input:checked))::after {
-					background: var(--e-global-color-primary);
-					color: #fff;
-				}
-
-				.gfield--type-image_choice.gfield--image-choice-appearance-card .gchoice:focus-within {
-					border-color: var(--e-global-color-primary);
-					outline-color: var(--e-global-color-primary);
-				}
-
-				.gfield {
-                    margin-top: 20px;
-					input:not([type="checkbox"]):not([type="radio"]) {
-						padding: 22px;
-						border: 2px solid var(--e-global-color-secondary);
-					}
-					.gfield_validation_message {
-						text-align: center;
-					}
-					.textarea,
-					.large,
-					.datepicker,
-					.gform_drop_area {
-						border-radius: 10px;
-						border: 2px solid var(--e-global-color-secondary);
-					}
-
-					.ginput_complex {
-						.name_first input,
-						.name_last input {
-							border-radius: 10px;
-						}
-					}
-				}
-			}
-
-			.gform-page-footer {
-				justify-content: center;
-                flex-direction: column;
-                max-width: 250px;
-                margin: 25px auto;
-                .gform_save_link.button {
-                    background: #F7F4EA !important;
-                    color: var(--e-global-color-primary) !important;
-                    &::before {
-                        color: var(--e-global-color-primary) !important;
+    .rsvp {
+        .ginput_container_total {
+        background: #c1edc1;
+        border-radius: 10px;
+        }
+        button.single_add_to_cart_button.button.alt {
+            background: #000 !important;
+            color: #fff !important;
+            border-radius: 10px !important;
+            padding: 15px 20px !important;
+            font-size: 1rem !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            box-shadow: none !important;
+            &:hover {
+                background: #6C4993 !important;
+            }
+        }
+    }
+    #gform_1, #gform_2, #gform_3, #gform_4, #gform_5, #gform_6, #gform_7 {
+        .gform_body {
+            .gform_fields {
+                .gfield {
+                    input:not([type="checkbox"]):not([type="radio"]) {
+                        padding: 22px;
+                        border-radius: 25px;
                     }
-                    &:hover {
-                        color: #fff !important;
-                        &::before {
-                        color: #fff !important;
+                    .textarea, .large, .datepicker, .name_first {
+                        border-radius: 25px;
+                    }
+                    .ginput_complex {
+                        .name_first input, .name_last input {
+                            border-radius: 25px;
                         }
                     }
                 }
-				.gform_next_button, .gform_button{
-					background: #333 !important;
-					color: #fff !important;
-					border-radius: 10px !important;
-					padding: 15px 20px !important;
-					font-size: 1rem !important;
-					box-shadow: none !important;
-
-					&:hover {
-						background: var(--e-global-color-primary) !important;
-					}
-				}
-
-				.gform_previous_button, .gform-theme-button--secondary {
-					color: #000 !important;
-					font-size: 1rem !important;
-					border: none !important;
-					box-shadow: none !important;
-					border-radius: 10px !important;
-					&:hover {
-						color: #333 !important;
-					}
-				}
-			}
-		}
-	}
+                .gform-field-label {
+                    font-weight: bold;
+                }
+                .gfield_description {
+                    color: #000;
+                }
+            } 
+        }
+    
+        .gform_footer {
+           .button {
+                background: #000;
+                color: #fff;
+                border-radius: 10px;
+                padding: 15px 20px;
+                font-size: 1rem;
+                font-weight: bold;
+                text-transform: uppercase;
+                box-shadow: none;
+                &:hover {
+                    background: #6C4993;
+                }
+            }
+        
+        }
+    }
 }
+
+input#coupon_code {
+    padding: 1em;
+}
+
+.spc_gftheme_light {
+    .gform-field-label {
+        color: #fff;
+    }
+}
+
+.alert--invoice, .alert--pay {
+    padding: 25px;
+    background: #ffd9d2;
+    border-radius: 10pc;
+    border: 1px solid #000;
+    text-align: center;
+    p {
+        margin-bottom: 0;
+    }
+}
+
+#gf_coupon_button {
+    background: #000;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px 20px !important;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: none;
+    &:hover {
+        background: #6C4993;
+    }
+}
+
+/* WooCommerce Styles */
+
+span.price {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 20px 0;
+    color: #2fbf2f;
+}
+
+.postid-2061 {
+    div.quantity {
+        margin-top: 18px;
+    }
+}
+
+
+.woocommerce-error {
+    border-top-color: #bc8c98;
+}
+.woocommerce-error::before {
+    color: #bc8c98;
+}
+
+.woocommerce-info {
+    border-top-color: #6c4993;
+}
+
+.woocommerce-info::before {
+    color: #6c4993;
+}
+
+.woocommerce-message {
+    border-top-color: #6c4993;
+}
+
+.woocommerce-message::before {
+    color: #6c4993;
+}
+
+.quantity-label {
+    font-size: 16px;
+    color: #555; /* Adjust the color as needed */
+    vertical-align: middle; /* Align the label with the quantity input */
+}
+
+.gform-theme--framework .gfield--type-product .ginput_container_singleproduct .ginput_product_price_wrapper {
+    display: none;
+}
+

@@ -1,0 +1,23 @@
+/**
+ * Prevent editing of item meta on GSPC items as it's dynamic.
+ */
+.woocommerce_order_items_wrapper tr.gspc-order-item td.name .view {
+	display: block !important;
+}
+
+.woocommerce_order_items_wrapper tr.gspc-order-item td.name .edit {
+	display: none !important;
+}
+
+/**
+ * Styles if the item meta template is using "custom" template.
+ */
+.woocommerce_order_items_wrapper .gs-product-configurator-item-meta-template {
+	font-size: .95em !important;
+	color: #888;
+	margin: 0.5rem 0;
+}
+
+.woocommerce_order_items_wrapper tr.gspc-order-item td.name .gs-product-configurator-item-meta-template + div.view {
+	display: none !important;
+}
